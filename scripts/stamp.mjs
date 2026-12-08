@@ -38,11 +38,13 @@ if (!full) {
 // lastmod again. Careers and Book a demo keep their copy in the component,
 // so those two are listed.
 const PAGES = {
-  "/": ["src/app/(site)/page.tsx", "src/lib/case-studies-data.ts", "src/lib/published-picks.json"],
-  "/services": ["src/lib/services-data.ts"],
+  "/": ["src/app/(home)/page.tsx", "src/lib/site-copy.ts", "src/lib/case-studies-data.ts", "src/lib/published-picks.json"],
+  "/story": ["src/lib/site-copy.ts"],
+  "/services": ["src/lib/site-copy.ts", "src/lib/services-data.ts"],
   "/services/*": ["src/lib/services-data.ts"],
   "/film/*": ["src/lib/case-studies-data.ts", "src/lib/films.ts", "src/lib/published-picks.json"],
-  "/portfolio": ["src/lib/published.json"],
+  "/work": ["src/app/(site)/work/page.tsx", "src/lib/films.ts", "src/lib/case-studies-data.ts", "src/lib/published-picks.json", "src/lib/published.json"],
+  "/case-studies": ["src/app/(site)/case-studies/page.tsx", "src/lib/films.ts", "src/lib/case-studies-data.ts", "src/lib/testimonials.ts"],
   "/careers": ["src/components/CareersPage.tsx"],
   "/book-demo": ["src/components/BookDemoPage.tsx"],
   "/apply/*": ["src/lib/apply-data.ts"],

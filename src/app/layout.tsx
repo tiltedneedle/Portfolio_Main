@@ -1,39 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { FilmGrain } from "@/components/FilmGrain";
-import { TopMark } from "@/components/room/TopMark";
-import { Cursor } from "@/components/room/Cursor";
 import { CutOverlay } from "@/components/room/CutOverlay";
+import { Tracker } from "@/components/track/Tracker";
 import { MotionProvider } from "@/components/MotionProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Four faces, all vendored as woff2 so the build needs no network, all SIL OFL.
+// Four faces, all vendored as woff2 so the build needs no network, all SIL OFL,
+// the same four the studio's site has always used, in the same roles:
+// condensed display, quiet body, serif italic accent, mono readouts.
 //
 // Each declares a `--font-*-face` variable; globals.css maps those into the
 // Tailwind theme (`--font-display` etc). The two names are deliberately
 // different so the theme variable never references itself.
-//
-// The reference sites use commercial faces (PP Neue Montreal, PP Migra). These
-// four are chosen for the same roles: condensed display, quiet body, serif
-// italic accent, mono readouts. Swapping a licensed face in later is a
-// one-file change here.
-const sans = localFont({
-  src: "./fonts/instrument-sans-var.woff2",
-  weight: "400 700",
-  style: "normal",
-  variable: "--font-sans-face",
-  display: "swap",
-  adjustFontFallback: "Arial",
-});
-
 const display = localFont({
   src: "./fonts/big-shoulders-display-var.woff2",
   weight: "300 900",
   style: "normal",
   variable: "--font-display-face",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
+
+const sans = localFont({
+  src: "./fonts/instrument-sans-var.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-sans-face",
   display: "swap",
   adjustFontFallback: "Arial",
 });
@@ -60,7 +55,7 @@ const mono = localFont({
 // instruction, 2026-10-12).
 const TITLE = "Tilted Needle | Cut for the scroll";
 const DESCRIPTION =
-  "A short-form production studio in London and Dubai. Eight films, 5B+ views, $250M+ in revenue for the people in them.";
+  "A short-form production studio in London and Dubai. Eight films, 5B+ views, $500M+ in client sales supported.";
 
 export const metadata: Metadata = {
   // The same address robots.txt, the sitemap and the structured data use.
@@ -119,8 +114,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // suppressHydrationWarning: the home page's inline script may set
-    // data-slate on <html> before React hydrates it (see app/(site)/page.tsx).
+    // suppressHydrationWarning: the page-change wipe (lib/cut.ts) sets
+    // data-wipe on <html>, and a wipe can still be running as React hydrates.
     // en-GB, as the share cards and structured data already say: a screen
     // reader picks its voice and spellings from this.
     // data-scroll-behavior: globals.css makes scrolling smooth (for the
@@ -132,15 +127,14 @@ export default function RootLayout({
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
-      className={`${sans.variable} ${display.variable} ${serif.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">
-        <FilmGrain />
+        <div className="paper" aria-hidden="true" />
         <MotionProvider>{children}</MotionProvider>
-        <TopMark />
-        <Cursor />
         <CutOverlay />
+        <Tracker />
         <JsonLd data={[organizationSchema, websiteSchema]} />
       </body>
     </html>

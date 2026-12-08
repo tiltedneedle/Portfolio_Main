@@ -55,7 +55,7 @@ export function BookDemoPage() {
           <p className="enter-rise mono mb-8">
             Book a demo <span className="text-[color:var(--ink-faint)]">/</span> Free 30-minute strategy session
           </p>
-          <h1 className="enter-rise display max-w-[12ch] text-[clamp(56px,9.5vw,150px)]" style={{ animationDelay: "0.08s" }}>
+          <h1 className="enter-rise display max-w-[12ch] text-[clamp(68px,11.4vw,180px)]" style={{ animationDelay: "0.08s" }}>
             Let&apos;s plan your <span className="em-serif">next cut.</span>
           </h1>
           <p className="enter-rise mt-10 max-w-[48ch] text-[19px] leading-relaxed text-[color:var(--ink-soft)] md:text-[21px]" style={{ animationDelay: "0.16s" }}>
@@ -64,10 +64,10 @@ export function BookDemoPage() {
           </p>
 
           {/* Each label sits under its figure at every width, as on the home
-              page's title card. Side by side, "Revenue generated" ran off
+              page's title card. Side by side, the middle label ran off
               the edge of a 320px phone. The columns are as wide as their
               figures, not thirds of a 900px row: five billion at 64px is
-              350px wide, and in a 300px column it ran into the revenue
+              350px wide, and in a 300px column it ran into the figure
               beside it on every desktop. */}
           <div className="enter-rise mt-12 grid grid-cols-1 border-t border-[color:var(--rule)] sm:grid-cols-[auto_auto_auto] sm:gap-x-10 md:gap-x-14" style={{ animationDelay: "0.24s" }}>
             <div className="border-b border-[color:var(--rule)] py-6 last:border-b-0 sm:border-b-0">
@@ -80,10 +80,10 @@ export function BookDemoPage() {
             <div className="border-b border-[color:var(--rule)] py-6 last:border-b-0 sm:border-b-0">
               <span className="display tabular flex items-start text-[clamp(32px,4.5vw,64px)] leading-none">
                 <span className="odo-sep text-[color:var(--ink-mid)]">$</span>
-                <Odometer value={250000000} />
+                <Odometer value={500000000} />
                 <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
               </span>
-              <span className="mono mt-3 block">Revenue generated</span>
+              <span className="mono mt-3 block">Client sales supported</span>
             </div>
             <div className="border-b border-[color:var(--rule)] py-6 last:border-b-0 sm:border-b-0">
               <span className="display tabular flex items-start text-[clamp(32px,4.5vw,64px)] leading-none">

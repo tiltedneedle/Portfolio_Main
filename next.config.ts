@@ -30,8 +30,8 @@ const securityHeaders = [
 const OLD_SITE: Array<[string, string]> = [
   ["/home", "/"],
   ["/what-we-do", "/services"],
-  ["/our-work", "/portfolio"],
-  ["/new-page", "/#contact"], // "Work with us": the contact form
+  ["/our-work", "/work"],
+  ["/new-page", "/apply"], // "Work with us"
   ["/form", "/careers#apply"], // "Join our team": the application form
   ["/positions", "/careers#roles"],
   // one page per open role on the old site; the roles are listed on /careers
@@ -42,6 +42,8 @@ const OLD_SITE: Array<[string, string]> = [
   ["/scriptwriter", "/careers#roles"],
   ["/videographer", "/careers#roles"],
   ["/videographer-2", "/careers#roles"],
+  // this site's own library page, folded into Our work
+  ["/portfolio", "/work#library"],
 ];
 
 // The vercel.app address served the whole site before the domain moved, so
@@ -78,6 +80,7 @@ const ONE_HOST =
 // It leaves /_next and the site's files alone too: a page on the
 // subdomain loads its scripts, fonts and images from the same host.
 const ON_APPLY = { has: [{ type: "host" as const, value: APPLY_HOST }] };
+const ON_WWW = { has: [{ type: "host" as const, value: new URL(SITE_URL).host }] };
 const APPLY_REWRITES = [
   { source: "/", destination: "/apply", ...ON_APPLY },
   { source: "/enquiry", destination: "/apply/enquiry", ...ON_APPLY },
@@ -91,9 +94,11 @@ const APPLY_REDIRECTS = [
     permanent: true,
     ...ON_APPLY,
   },
-  { source: "/apply", destination: APPLY_URL, permanent: true },
-  { source: "/apply/enquiry", destination: APPLY_URL + "/enquiry", permanent: true },
-  { source: "/apply/referral", destination: APPLY_URL + "/referral", permanent: true },
+  // Only on the production address: on localhost and on a preview build the
+  // funnel is served where it is, so trying it never lands on production.
+  { source: "/apply", destination: APPLY_URL, permanent: true, ...ON_WWW },
+  { source: "/apply/enquiry", destination: APPLY_URL + "/enquiry", permanent: true, ...ON_WWW },
+  { source: "/apply/referral", destination: APPLY_URL + "/referral", permanent: true, ...ON_WWW },
 ];
 
 const nextConfig: NextConfig = {

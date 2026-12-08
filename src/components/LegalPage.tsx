@@ -98,7 +98,7 @@ export function LegalPage({ title, lastUpdated, sections }: Props) {
               Motion props they waited for hydration, and the first section's
               paragraph is the page's largest paint. Later sections keep their
               reveal on scroll. */}
-          <h1 className="enter-rise display text-[clamp(48px,8vw,120px)]">
+          <h1 className="enter-rise display text-[clamp(56px,9.6vw,144px)]">
             <LastWordSerif text={title} />
           </h1>
           <p className="enter-rise mono mt-6" style={{ animationDelay: "0.1s" }}>

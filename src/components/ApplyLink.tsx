@@ -10,12 +10,23 @@ import { useOnApplyHost } from "@/lib/use-on-apply-host";
  * path, so the /apply pages still link among themselves on www and in a
  * build served from localhost. See lib/apply-host.ts.
  */
-export function ApplyLink({ step, className, children }: { step: "" | "enquiry" | "referral"; className?: string; children: React.ReactNode }) {
+export function ApplyLink({
+  step,
+  className,
+  children,
+  track,
+}: {
+  step: "" | "enquiry" | "referral";
+  className?: string;
+  children: React.ReactNode;
+  /** Its name in the site's own analytics (data-track). */
+  track?: string;
+}) {
   const onApply = useOnApplyHost();
   const here = "/" + step;
   const site = "/apply" + (step ? "/" + step : "");
   return (
-    <CutLink href={onApply ? here : site} own className={className} data-cursor="Cut">
+    <CutLink href={onApply ? here : site} own className={className} data-track={track}>
       {children}
     </CutLink>
   );

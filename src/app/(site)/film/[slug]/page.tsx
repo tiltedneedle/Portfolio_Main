@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FilmPage } from "@/components/room/FilmPage";
+import { FilmDetail } from "@/components/tn/work/FilmDetail";
 import { JsonLd } from "@/components/JsonLd";
 import { filmBySlug, films, nextFilm } from "@/lib/films";
+import { PLATFORM_LABEL } from "@/lib/published";
+import { filmCards } from "@/lib/tn-data";
 import { pageMeta } from "@/lib/page-meta";
 import { breadcrumbSchema } from "@/lib/structured-data";
 
@@ -23,14 +25,20 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const film = filmBySlug(slug);
   if (!film) notFound();
+  const cards = filmCards();
+  const card = cards.find((c) => c.slug === film.slug)!;
+  const next = cards.find((c) => c.slug === nextFilm(film).slug)!;
   return (
     <>
-      <FilmPage film={film} next={nextFilm(film)} />
-      {/* The trail a result can show in place of "› film › the-jet-broker":
-          the nav's Work, which is the films on the home page, then the film. */}
+      <FilmDetail
+        film={card}
+        next={next}
+        embedId={film.embedId}
+        post={film.post ? { url: film.post.url, platform: PLATFORM_LABEL[film.post.platform] } : undefined}
+      />
       <JsonLd
         data={breadcrumbSchema([
-          { name: "Work", path: "/#work" },
+          { name: "Our work", path: "/work" },
           { name: film.title, path: `/film/${film.slug}` },
         ])}
       />

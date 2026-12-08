@@ -10,3 +10,6 @@ npm-debug.log*
 .vercel
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# the tracker store, local only (lib/track/store.ts)
+.data/

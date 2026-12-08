@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 const readouts = [
   { value: "5B+", label: "ORGANIC VIEWS" },
-  { value: "$250M+", label: "REVENUE GENERATED" },
+  { value: "$500M+", label: "CLIENT SALES SUPPORTED" },
   { value: "11+", label: "FLAGSHIP CLIENTS" },
 ];
 

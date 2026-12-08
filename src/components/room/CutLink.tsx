@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ComponentProps, MouseEvent } from "react";
 import { useReducedMotion } from "framer-motion";
-import { beginCut } from "@/lib/cut";
+import { beginCut, wipeLabel } from "@/lib/cut";
 import { siteHref } from "@/lib/apply-host";
 import { useOnApplyHost } from "@/lib/use-on-apply-host";
 
@@ -15,17 +15,19 @@ type Props = ComponentProps<typeof Link> & {
    * is sent to www as an ordinary link (lib/apply-host).
    */
   own?: boolean;
+  /** What the sheet says on the way (lib/cut.ts); the page's name by default. */
+  label?: string;
 };
 
 /**
- * A next/link that cuts. Plain clicks drop the black frame and push the
+ * A next/link that wipes. Plain clicks raise the red sheet and push the
  * route; modified clicks (new tab), hash links and external URLs behave like
- * any link. Under reduced motion the cut is skipped: the frame is a motion.
+ * any link. Under reduced motion the wipe is skipped: the sheet is a motion.
  *
  * A link to the page already showing does not cut either: the pathname would
  * never change, so nothing would lift the frame until the safety timer.
  */
-export function CutLink({ href, onClick, onPointerEnter, own, ...rest }: Props) {
+export function CutLink({ href, onClick, onPointerEnter, own, label, ...rest }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const reduced = useReducedMotion();
@@ -52,10 +54,10 @@ export function CutLink({ href, onClick, onPointerEnter, own, ...rest }: Props) 
       return;
     }
     e.preventDefault();
-    beginCut();
-    // One frame of black before the route starts changing, so the cut lands
-    // on a painted black frame rather than mid-render.
-    requestAnimationFrame(() => router.push(target));
+    beginCut(label ?? wipeLabel(target));
+    // The route loads while the sheet rises; it is drawn off only once the
+    // new page has committed (CutOverlay).
+    router.push(target);
   };
 
   return <Link href={target === given ? href : target} onClick={handle} onPointerEnter={warm} {...rest} />;

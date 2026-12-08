@@ -7,14 +7,6 @@ import { EASE_OUT_EXPO, SETTLED, lifted } from "@/lib/design-tokens";
 import { cn } from "@/lib/utils";
 import { HONEYPOT } from "@/lib/honeypot";
 import { Honeypot } from "@/components/Honeypot";
-import { AmbientVideo } from "@/components/room/AmbientVideo";
-
-// Stock footage (Pexels), not the studio's own: swap in a real shoot when
-// there is one. Under the hero's gradient a quarter of it shows, so 960px
-// (4.5 MB) holds up on a laptop where the 1080p file was 14 MB. Phones get
-// none: even the 640px file (1.6 MB) became the page's largest paint at
-// 5.3s on a slow connection, for a texture the gradient mostly hides.
-const CAREERS_REEL = "https://videos.pexels.com/video-files/3045163/3045163-sd_960_540_25fps.mp4";
 
 const perks = [
   {
@@ -74,9 +66,10 @@ const roles: Role[] = [
 
 const roleOptions = [...roles.map((r) => r.title), "Open application"];
 
-// Underline-only fields, the same treatment as the end slate.
+// The room's boxed fields: a raised well, a hairline that lights on focus,
+// the same treatment as the apply funnel's forms (ApplyForm).
 const inputClass =
-  "w-full rounded-none border-0 border-b border-[color:var(--rule-strong)] bg-transparent px-0 py-3 text-[17px] text-[color:var(--ink)] outline-none transition-colors duration-300 placeholder:text-[color:var(--ink-faint)] focus:border-[color:var(--ink)]";
+  "w-full rounded-[2px] border border-[color:var(--rule-strong)] bg-[color:var(--stage-2)] px-4 py-3 text-[17px] text-[color:var(--ink)] outline-none transition-colors duration-300 placeholder:text-[color:var(--ink-mid)] focus:border-[color:var(--ink)]";
 
 function ApplicationForm({ role, onRoleChange }: { role: string; onRoleChange: (value: string) => void }) {
   const reduced = useReducedMotion();
@@ -172,18 +165,18 @@ function ApplicationForm({ role, onRoleChange }: { role: string; onRoleChange: (
                 onChange={(e) => onRoleChange(e.target.value)}
                 className={cn(
                   inputClass,
-                  "cursor-pointer appearance-none pr-8 bg-transparent [&>option]:bg-[#141416] [&>option]:text-[#f2efe9] [&>option]:py-2"
+                  "cursor-pointer appearance-none pr-8 [&>option]:bg-[color:var(--stage-2)] [&>option]:text-[color:var(--ink)] [&>option]:py-2"
                 )}
               >
                 {roleOptions.map((option) => (
-                  <option key={option} value={option} className="bg-[#141416] text-[#f2efe9] py-2">
+                  <option key={option} value={option} className="bg-[color:var(--stage-2)] py-2 text-[color:var(--ink)]">
                     {option}
                   </option>
                 ))}
               </select>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[12px] text-[color:var(--ink-mid)]"
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[12px] text-[color:var(--ink-mid)]"
               >
                 &#9662;
               </span>
@@ -213,7 +206,7 @@ function ApplicationForm({ role, onRoleChange }: { role: string; onRoleChange: (
               {submitting ? "Sending" : "Send application"}
             </button>
             <span className={submitting ? "lamp" : "hidden"} aria-hidden="true" />
-            <p aria-live="polite" className="text-[13px] text-[color:var(--ink-mid)]">
+            <p aria-live="polite" className="text-[13px] text-[color:var(--tally-ink)]">
               {error}
             </p>
           </div>
@@ -235,7 +228,7 @@ function RoleRow({ role, index, onApply }: { role: Role; index: number; onApply:
           aria-expanded={open}
           aria-controls={"role-panel-" + index}
           id={"role-trigger-" + index}
-          className="grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-6 py-7 text-left md:gap-x-12 md:py-9"
+          className="group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-6 py-7 text-left md:gap-x-12 md:py-9"
         >
           <span className="mono pl-1">{String(index + 1).padStart(2, "0")}</span>
           <span>
@@ -246,7 +239,7 @@ function RoleRow({ role, index, onApply }: { role: Role; index: number; onApply:
           </span>
           <span
             aria-hidden="true"
-            className="pr-1 text-[21px] text-[color:var(--ink-mid)] transition-transform duration-300"
+            className="pr-1 text-[21px] text-[color:var(--ink-mid)] transition-[transform,color] duration-300 group-hover:text-[color:var(--ink)]"
             style={{ transform: open ? "rotate(45deg)" : "none" }}
           >
             +
@@ -295,34 +288,7 @@ export function CareersPage() {
   };
 
   return (
-    <div className="bg-[color:var(--stage)]">
-      <section className="relative min-h-[85vh] flex flex-col justify-end overflow-hidden pb-16 pt-32 md:min-h-[90vh] md:pb-24 md:pt-40">
-        {/* Background video layer covering entire hero */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-          {/* No label: the layer is decoration (aria-hidden above), and the old
-              one called stock footage a Tilted Needle shoot. */}
-          <AmbientVideo src={CAREERS_REEL} className="h-full w-full object-cover" />
-          {/* Gradients ensuring strong text contrast and cinematic stage grounding */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--stage)] via-[rgba(11,11,12,0.72)] to-[rgba(11,11,12,0.78)]" />
-        </div>
-
-        {/* Content overlaid on top of the background. The entrances are CSS
-            (globals.css, .enter-rise) so they start with the first paint; as
-            Framer Motion props the headline waited for hydration. */}
-        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-14">
-          <p className="enter-rise mono mb-6 md:mb-8 text-[color:var(--ink-soft)]">
-            Crew call <span className="text-[color:var(--ink-faint)]">/</span>{" "}London &middot; Dubai
-          </p>
-          <h1 className="enter-rise display max-w-[12ch] text-[clamp(56px,9.5vw,150px)] text-[color:var(--ink)]" style={{ animationDelay: "0.08s" }}>
-            The team behind the <span className="em-serif">views.</span>
-          </h1>
-          <p className="enter-rise mt-8 max-w-[52ch] text-[19px] leading-relaxed text-[color:var(--ink-soft)] md:mt-10 md:text-[21px]" style={{ animationDelay: "0.16s" }}>
-            A social-media production company working with world-class brands and creators.
-            If your bar is as high as ours, we should talk.
-          </p>
-        </div>
-      </section>
-
+    <div>
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-[1600px] px-6 md:px-14">
           <h2 className="mono">Life here</h2>
@@ -361,7 +327,7 @@ export function CareersPage() {
       <section id="apply" ref={applyRef} className="scroll-mt-16 py-16 md:py-24">
         <div className="mx-auto max-w-[1600px] px-6 md:px-14">
           <p className="mono">Apply</p>
-          <h2 className="display mb-12 mt-6 max-w-[14ch] text-[clamp(44px,7vw,110px)]">
+          <h2 className="display mb-12 mt-6 max-w-[14ch] text-[clamp(54px,8.6vw,134px)]">
             Send us your <span className="em-serif">reel.</span>
           </h2>
           <div className="max-w-[900px]">

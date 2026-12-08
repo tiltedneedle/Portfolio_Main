@@ -9,6 +9,7 @@ import { HONEYPOT } from "@/lib/honeypot";
 import { submitForm } from "@/lib/submit-form";
 import { EASE_OUT_EXPO, SETTLED, lifted } from "@/lib/design-tokens";
 import { DIAL_CODES, ENQUIRY, REFERRAL } from "@/lib/apply-data";
+import { trackEvent } from "@/lib/track/client";
 import { cn } from "@/lib/utils";
 
 /**
@@ -16,14 +17,14 @@ import { cn } from "@/lib/utils";
  * whose budget fits (name, email, phone, Instagram, brand, goals) and the
  * referral request from someone whose does not (name, email, phone). The
  * words are the old apply site's (lib/apply-data); the fields are the
- * site's underline fields, as on the contact form and the careers form.
- * The phone is a dialling code and a number, because the studio replies
- * on WhatsApp. "Back" is a cut to the question.
+ * room's boxed fields (a raised well, a hairline that lights on focus), as
+ * on the careers form. The phone is a dialling code and a number, because
+ * the studio replies on WhatsApp. "Back" is a cut to the question.
  */
 const fieldClass =
-  "w-full rounded-none border-0 border-b border-[color:var(--rule-strong)] bg-transparent px-0 py-3 text-[17px] text-[color:var(--ink)] outline-none transition-colors duration-300 placeholder:text-[color:var(--ink-faint)] focus:border-[color:var(--ink)]";
+  "w-full rounded-[2px] border border-[color:var(--rule-strong)] bg-[color:var(--stage-2)] px-4 py-3 text-[17px] text-[color:var(--ink)] outline-none transition-colors duration-300 placeholder:text-[color:var(--ink-mid)] focus:border-[color:var(--ink)]";
 const labelClass = "mono mb-3 block";
-const selectClass = cn(fieldClass, "cursor-pointer appearance-none pr-8 [&>option]:bg-[#141416] [&>option]:py-2 [&>option]:text-[#f2efe9]");
+const selectClass = cn(fieldClass, "cursor-pointer appearance-none pr-8 [&>option]:bg-[color:var(--stage-2)] [&>option]:py-2 [&>option]:text-[color:var(--ink)]");
 
 export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
   const copy = kind === "enquiry" ? ENQUIRY : REFERRAL;
@@ -56,6 +57,9 @@ export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
     if (result.ok) {
       setHandedOff(result.handedOff);
       setSent(true);
+      // The site's own analytics: the funnel's last step. A mailto hand-off
+      // is counted apart, since nothing has been sent yet.
+      trackEvent(kind + (result.handedOff ? "-handed-off" : "-sent"));
     } else setError(result.error);
   };
 
@@ -68,9 +72,9 @@ export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
           initial={lifted(16, reduced)}
           animate={SETTLED}
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-          className="border-t border-[color:var(--rule)] py-14"
+          className="py-6"
         >
-          <h2 className="display text-[clamp(40px,5vw,72px)]">
+          <h2 className="display text-[clamp(48px,6vw,88px)]">
             {handedOff ? (
               <span>
                 Almost <span className="em-serif">there.</span>
@@ -102,7 +106,7 @@ export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
           initial={lifted(16, reduced)}
           animate={SETTLED}
           transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-          className="grid grid-cols-1 gap-x-10 gap-y-7 border-t border-[color:var(--rule)] pt-12 md:grid-cols-2"
+          className="grid grid-cols-1 gap-x-10 gap-y-7 md:grid-cols-2"
         >
           <Honeypot />
           <div>
@@ -123,7 +127,7 @@ export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
             </label>
             <input id="ap-email" name="email" type="email" required autoComplete="email" placeholder="alex@brand.com" className={fieldClass} />
           </div>
-          <div className="grid grid-cols-[minmax(0,9.5rem)_1fr] gap-x-6 md:col-span-2 md:grid-cols-[minmax(0,11rem)_1fr] md:gap-x-10">
+          <div className="grid grid-cols-[minmax(0,7.5rem)_1fr] gap-x-3 md:col-span-2 md:grid-cols-[minmax(0,11rem)_1fr] md:gap-x-10">
             <div>
               <label htmlFor="ap-code" className={labelClass}>
                 Code
@@ -139,7 +143,7 @@ export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
                     </option>
                   ))}
                 </select>
-                <span aria-hidden="true" className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[12px] text-[color:var(--ink-mid)]">
+                <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[12px] text-[color:var(--ink-mid)]">
                   &#9662;
                 </span>
               </div>
@@ -182,7 +186,7 @@ export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
             <ApplyLink step="" className="slate-link text-[13px]">
               &larr; Back
             </ApplyLink>
-            <p aria-live="polite" className="text-[13px] text-[color:var(--ink-mid)]">
+            <p aria-live="polite" className="text-[13px] text-[color:var(--tally-ink)]">
               {error}
             </p>
           </div>

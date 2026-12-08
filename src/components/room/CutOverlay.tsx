@@ -2,12 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { HOLD_MS, endCut, isCutting } from "@/lib/cut";
+import { endCut, isCutting } from "@/lib/cut";
 
 /**
- * The black frame that every cut passes through. Rendered once in the root
- * layout; it does nothing until CutLink drops the frame, then clears it a
- * beat after the pathname changes.
+ * The sheet that every page change passes under (lib/cut.ts): a raised frame
+ * of the room carrying the destination's name, with the lamp cueing below it
+ * while it waits. Rendered once in the root layout; it does nothing until
+ * CutLink raises it, then draws it off once the new pathname has committed.
  */
 export function CutOverlay() {
   const pathname = usePathname();
@@ -19,7 +20,8 @@ export function CutOverlay() {
       return;
     }
     if (!isCutting()) return;
-    // The new scene has committed. Hold the black for one beat, then reveal.
+    // The new page has committed: put it at its top (or its anchor) while
+    // the sheet still covers it, then draw the sheet off.
     const hash = window.location.hash.slice(1);
     const targetEl = hash ? document.getElementById(hash) : null;
     if (targetEl) {
@@ -27,8 +29,7 @@ export function CutOverlay() {
     } else {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
-    const t = setTimeout(endCut, HOLD_MS);
-    return () => clearTimeout(t);
+    endCut();
   }, [pathname]);
 
   // A back/forward navigation never goes through CutLink; make sure the frame
@@ -68,9 +69,10 @@ export function CutOverlay() {
 
   return (
     <div className="cut-frame" aria-hidden="true">
+      <p className="cut-label" data-cut-label="" />
       <p className="cut-cue mono">
         <span className="lamp" />
-        Cueing
+        Loading
       </p>
     </div>
   );

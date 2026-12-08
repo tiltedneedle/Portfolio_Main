@@ -6,26 +6,33 @@
   --font-display: var(--font-display-face), "Arial Narrow", Impact, sans-serif;
   --font-serif: var(--font-serif-face), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-mono-face), "SFMono-Regular", Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ============================================================== design system
-   THE EDITING ROOM. A single dark visual world: the site behaves like the suite
-   where a reel is assembled. Four faces, three greys, one lamp.
+   THE EDITING ROOM, as the studio's site has always been: one dark room, the
+   suite where a reel is assembled. Four faces, three greys, one lamp. The
+   redesign keeps the room and puts four reels in it, each a door to a page
+   and each moving its own way.
 
    Rules that carry the look. Breaking any one of them breaks it:
      1. Display type is the condensed face, heavy, UPPERCASE, tight leading.
         One word of a statement drops to the serif italic, lowercase.
      2. The only interface colour is the tally lamp, and it means STATE
-        (playing, live, error). It never sits on a button.
+        (playing, live, here, error). It never sits on a button.
      3. Labels are mono, small, uppercase, tracked. Numbers are tabular.
-     4. Corners are square (2px) or pill. Nothing between.
+     4. Reels are 9:16 with a phone's corner; everything else is square or
+        pill. Nothing floats in a dark room: things glow.
    ========================================================================== */
 
 :root {
   /* the room */
   --stage: #0b0b0c;
-  --stage-2: #141416; /* raised: wells, panels */
-  --stage-3: #1d1d20; /* hover, pressed, rules-as-surfaces */
+  --stage-2: #141416; /* raised: wells, panels, cards */
+  --stage-3: #1d1d20; /* hover, pressed, a second card */
 
   /* ink: warm white, never pure */
   --ink: #f2efe9;
@@ -41,9 +48,16 @@
   --rule: rgba(242, 239, 233, 0.1);
   --rule-strong: rgba(242, 239, 233, 0.24);
 
-  /* legacy aliases: inner pages were built on the paper system and read these */
+  /* The names the redesign's pages were first written against, mapped into
+     the room: bone is the light that sits on a dark or lit surface, the
+     paper is a raised panel, the deep red is the lamp's ground. */
+  --bone: var(--ink);
+  --bone-2: var(--stage-3);
+  --bone-3: #26262a;
   --paper: var(--stage);
-  --paper-pure: #000000;
+  --paper-pure: var(--stage-2);
+  --tally-ink: #ef5b43; /* the lamp as small text: 5.6:1 on the room */
+  --tally-deep: #bf2e1a; /* a lamp-red ground: warm white reads at 4.7:1 */
   --tint: var(--stage-2);
   --slab: var(--stage-2);
   --slab-deep: #000000;
@@ -52,28 +66,13 @@
   --slab-ink-mid: var(--ink-mid);
   --rule-inverse: var(--rule);
 
-  /* radii: square or pill, nothing between */
   --r-sharp: 2px;
-  --r-pill: 100px;
+  --r-reel: 16px;
+  --r-pill: 999px;
 
-  /* motion: cuts are instant, moves are long */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-cut: 0ms;
-  --dur-fast: 200ms;
-  --dur-base: 400ms;
-  --dur-slow: 700ms;
-
-  /* elevation is absent: nothing floats in a dark room, things glow */
-  --lift: none;
-  --lift-hover: 0 0 0 1px var(--rule-strong);
-
-  /* gutters and measures */
-  --gutter: 24px;
-  --gutter-lg: 56px;
-  --measure-wide: 1600px;
-  --measure: 1440px;
-  --measure-text: 1140px;
+  --dur-wipe: 560ms;
 }
 
 /* ==================================================================== base */
@@ -88,12 +87,11 @@ html {
   color-scheme: dark;
 }
 
+/* Transparent, so the room (fixed, behind everything) shows through. */
 body {
-  background: var(--stage);
+  background: transparent;
   color: var(--ink-soft);
   font-family: var(--font-sans-face), "Helvetica Neue", Arial, sans-serif;
-  font-weight: 400;
-  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -107,10 +105,9 @@ body {
 select {
   color-scheme: dark;
 }
-
 select option {
-  background-color: var(--stage-2, #141416);
-  color: var(--ink, #f2efe9);
+  background-color: var(--stage-2);
+  color: var(--ink);
 }
 
 ::-webkit-scrollbar {
@@ -128,284 +125,281 @@ select option {
   background: rgba(242, 239, 233, 0.32);
 }
 
-/* Unlayered, so the ring shows even where a control's utilities say
-   outline-none. */
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
-/* The house corner on a ring, as a default only. Unlayered it beat every
-   rounded-* utility and squared the library's round zoom buttons whenever
-   they took focus; in the base layer the control's own shape wins. */
-@layer base {
-  :focus-visible {
-    border-radius: var(--r-sharp);
-  }
-}
+/* ================================================================== the room
+   Lit a little from above the middle, falling off to black at the edges,
+   with a fine moving grain. Fixed behind everything, so it never scrolls. */
 
-/* A control that fills a box which clips (a film card in the strip, the
-   film well's Play, the library board): the ring outside it was cut off
-   whole, and those three showed no focus at all. Drawn inside instead, as
-   the last thing painted over the still, with a dark edge so it reads on a
-   bright frame. A border, not a shadow, so it survives forced colours. */
-.focus-inset:focus-visible {
-  outline: none;
-}
-.focus-inset:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 2px solid var(--ink);
-  border-radius: var(--r-sharp);
-  box-shadow: 0 0 0 4px rgba(11, 11, 12, 0.7);
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
+  background: radial-gradient(110% 80% at 50% 30%, #161618 0%, var(--stage) 58%, #050506 100%);
 }
-
-/* ============================================================== typography */
-
-/* Statements and titles. Condensed, heavy, upright, uppercase. */
-.display {
-  font-family: var(--font-display-face), "Arial Narrow", Impact, sans-serif;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-/* The signature move: one word of a statement drops to the serif italic. */
-.em-serif {
-  font-family: var(--font-serif-face), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  line-height: inherit;
-}
-
-/* Slates, timecodes, readouts, labels. */
-.mono {
-  font-family: var(--font-mono-face), Consolas, monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-mid);
-  font-variant-numeric: tabular-nums;
-}
-
-.mono-lg {
-  font-family: var(--font-mono-face), Consolas, monospace;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Timecode: the room's clock. Ink, not mid. */
-.tc {
-  font-family: var(--font-mono-face), Consolas, monospace;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  color: var(--ink);
-}
-
-/* Older sections still call these; keep them meaningful in the new system. */
-.eyebrow {
-  font-family: var(--font-mono-face), Consolas, monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-mid);
-}
-
-.eyebrow-serif {
-  font-family: var(--font-serif-face), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 17px;
-  letter-spacing: normal;
-  text-transform: none;
-  color: var(--ink-mid);
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
-
-/* ================================================================ surfaces */
-
-.slab {
-  background: var(--stage-2);
-  color: var(--ink-soft);
-}
-
-.slab-deep {
-  background: #000;
-  color: var(--ink-soft);
-}
-
-.rule {
-  border-color: var(--rule);
-}
-
-/* The lamp. A dot that means "this is live". Its glow breathes on a layer
-   of its own, by fading and shrinking: breathing the box-shadow itself
-   repainted the lamp on the main thread every frame for as long as
-   something played. */
-.lamp {
-  position: relative;
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--tally);
-}
-.lamp::after {
+.paper::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  box-shadow: 0 0 10px 2px var(--tally-glow);
-  animation: lamp-breathe 2.4s ease-in-out infinite;
+  opacity: 0.07;
+  mix-blend-mode: screen;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* the glow at its fullest, then about the 4px it used to shrink to */
-@keyframes lamp-breathe {
-  50% {
-    opacity: 0.6;
-    transform: scale(0.6);
+
+@layer components {
+  /* ============================================================ typography */
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-wrap: balance;
   }
-}
-.lamp-off {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink-faint);
-}
 
-/* ================================================================= controls */
-
-.pill {
-  border-radius: var(--r-pill);
-  font-weight: 500;
-  letter-spacing: normal;
-  transition:
-    background-color var(--dur-base) var(--ease-out-expo),
-    color var(--dur-base) var(--ease-out-expo),
-    border-color var(--dur-base) var(--ease-out-expo);
-}
-
-.pill-solid {
-  background: var(--ink);
-  color: var(--stage);
-}
-/* Hover styles only where there is a pointer that hovers (Tailwind's own
-   hover: utilities already work this way). A tap on a touch screen leaves
-   the tapped element in :hover until the next tap somewhere else, so a pill
-   stayed lit after a tap, and on Android the client-logo strip, which
-   pauses on hover, stopped dead at a tap and stayed stopped. */
-@media (hover: hover) {
-  .pill-solid:hover {
-    background: #ffffff;
+  /* The display face for a line that sets its own size and colour. */
+  .face {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
   }
-}
 
-.pill-outline {
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--rule-strong);
-}
-@media (hover: hover) {
-  .pill-outline:hover {
+  /* The signature move: one word of a statement drops to the serif italic. */
+  .em-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    font-variant-numeric: tabular-nums;
+  }
+  .mono-lg {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Timecode: the room's clock. Ink, not mid. */
+  .tc {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .lede {
+    font-size: clamp(18px, 1.5vw, 21px);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 54ch;
+    text-wrap: pretty;
+  }
+
+  /* ============================================================== controls */
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    border-radius: var(--r-pill);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s var(--ease-out-expo),
+      color 0.3s var(--ease-out-expo),
+      box-shadow 0.3s var(--ease-out-expo),
+      transform 0.3s var(--ease-out-expo);
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+  .pill-solid {
     background: var(--ink);
     color: var(--stage);
-    border-color: var(--ink);
   }
-}
-
-/* A rule that draws itself in on hover, used on editorial links. */
-.underline-draw {
-  position: relative;
-}
-.underline-draw::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-base) var(--ease-out-expo);
-}
-@media (hover: hover) {
-  .underline-draw:hover::after {
-    transform: scaleX(1);
+  .pill-outline {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--rule-strong);
   }
-}
+  @media (hover: hover) {
+    .pill-solid:hover {
+      background: #ffffff;
+    }
+    .pill-outline:hover {
+      background: var(--ink);
+      color: var(--stage);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+  }
 
-/* A mono link. */
-.slate-link {
-  font-family: var(--font-mono-face), Consolas, monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-mid);
-  transition: color var(--dur-fast) var(--ease-out-expo);
-}
-@media (hover: hover) {
-  .slate-link:hover {
+  .slate-link {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-bottom: 3px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.45s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .slate-link:hover {
+      background-size: 0 1px;
+      background-position: 100% 100%;
+    }
+  }
+
+  .underline-draw {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.45s var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .underline-draw:hover {
+      background-size: 100% 1px;
+    }
+  }
+
+  /* REC: the one thing that blinks. */
+  .lamp {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tally);
+    box-shadow: 0 0 10px var(--tally-glow);
+    vertical-align: middle;
+    animation: lamp-blink 1.2s steps(1, end) infinite;
+  }
+  /* The lamp lit and still: "you are here". */
+  .lamp-on {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tally);
+    box-shadow: 0 0 10px var(--tally-glow);
+    vertical-align: middle;
+  }
+
+  /* ============================================================== surfaces */
+
+  .well {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    background: var(--stage-2);
+    overflow: hidden;
+    border-radius: var(--r-reel);
+  }
+
+  /* A panel in the room: raised one step, edged with a hairline. */
+  .panel {
+    background: var(--stage-2);
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(242, 239, 233, 0.05);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(242, 239, 233, 0.08), transparent);
+    transform: translateX(-100%);
+    animation: skeleton-sweep 1.4s ease-in-out infinite;
+  }
+
+  /* A reel: 9:16 with a phone's corner, a hairline, and the room's dark
+     falling away under it. */
+  .reel {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--r-reel);
+    overflow: hidden;
+    background: var(--stage-2);
+    box-shadow:
+      0 0 0 1px rgba(242, 239, 233, 0.12),
+      0 24px 44px -22px rgba(0, 0, 0, 0.9),
+      0 0 60px -30px rgba(242, 239, 233, 0.18);
+  }
+
+  /* The sticker on a reel that names its page. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    border-radius: var(--r-pill);
+    padding: 8px 13px 7px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--stage);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--rule-strong);
+    transition:
+      background-color 0.3s var(--ease-out-expo),
+      color 0.3s var(--ease-out-expo),
+      box-shadow 0.3s var(--ease-out-expo);
+  }
+  .tag-solid {
+    background: var(--ink);
+    color: var(--stage);
+    box-shadow: none;
+  }
+
+  /* ============================================================ the menu */
+  .menu-link {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.88;
     color: var(--ink);
   }
 }
 
-/* ============================================================== media wells */
-
-.plate {
-  position: relative;
-  border-radius: var(--r-sharp);
-  overflow: hidden;
-  background: var(--stage-2);
-  box-shadow: var(--lift);
-  transition: box-shadow var(--dur-slow) var(--ease-out-expo);
-}
-@media (hover: hover) {
-  .plate:hover {
-    box-shadow: var(--lift-hover);
+@keyframes lamp-blink {
+  50% {
+    opacity: 0.15;
   }
-}
-
-/* A 9:16 film well. */
-.well {
-  position: relative;
-  aspect-ratio: 9 / 16;
-  background: var(--stage-2);
-  overflow: hidden;
-  border-radius: var(--r-sharp);
-}
-
-/* A loading bar with a light passing along it, left to right. The light is
-   a layer that slides (it used to be a background whose position was
-   animated, repainted every frame while the scheduler loaded). */
-.skeleton {
-  position: relative;
-  overflow: hidden;
-  background: rgba(242, 239, 233, 0.04);
-}
-.skeleton::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(242, 239, 233, 0.04), transparent);
-  transform: translateX(-100%);
-  animation: skeleton-sweep 1.4s ease-in-out infinite;
 }
 
 @keyframes skeleton-sweep {
@@ -414,298 +408,9 @@ select option {
   }
 }
 
-/* ============================================================== film grain
-   One SVG feTurbulence tile, stepped through a few offsets. On a dark ground
-   it is blended with SCREEN; multiply would vanish into the black. Opacity is
-   low; grain should be felt rather than seen.
-   ====================================================================== */
-
-.grain {
-  position: fixed;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
-  pointer-events: none;
-  z-index: 9990;
-  opacity: 0.085;
-  mix-blend-mode: screen;
-  background-repeat: repeat;
-  background-size: 180px 180px;
-  will-change: transform;
-  animation: grain-shift 700ms steps(1) infinite;
-}
-
-@keyframes grain-shift {
-  0% {
-    transform: translate(0, 0);
-  }
-  20% {
-    transform: translate(-3%, 2%);
-  }
-  40% {
-    transform: translate(2%, -4%);
-  }
-  60% {
-    transform: translate(-2%, -2%);
-  }
-  80% {
-    transform: translate(3%, 3%);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-
-/* ============================================================== the cut
-   Route changes are cuts, not fades: one black frame, held for a beat, then
-   the next scene is simply there. body.is-cutting is set by CutLink and
-   cleared by CutOverlay once the new route has committed.
-   ====================================================================== */
-
-.cut-frame {
-  position: fixed;
-  inset: 0;
-  background: #000;
-  z-index: 9995;
-  opacity: 0;
-  pointer-events: none;
-  transition: none;
-}
-body.is-cutting .cut-frame {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* A cut that has to wait for the network says so: if the black has held
-   for 400ms (a cut proper is gone in about 150), the lamp and CUEING come
-   up in the middle of it. They go with the frame, at once. */
-.cut-cue {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-}
-body.is-cutting .cut-cue {
-  opacity: 1;
-  transition: opacity 200ms linear 400ms;
-}
-/* its lamp breathes only while there is a cut to wait for */
-.cut-cue .lamp::after {
-  animation: none;
-}
-body.is-cutting .cut-cue .lamp::after {
-  animation: lamp-breathe 2.4s ease-in-out infinite;
-}
-
-/* ============================================================== the cursor
-   On fine pointers the native arrow is replaced by a small ring that names
-   what a click will do (PLAY, OPEN, CUT). Touch devices never see it.
-   ====================================================================== */
-
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
-}
-/* Inside an iframe the ring cannot follow; keep the native cursor there. */
-html.has-cursor iframe {
-  cursor: auto !important;
-}
-
-.cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 9999;
-  pointer-events: none;
-  will-change: transform;
-}
-.cursor-ring {
-  position: absolute;
-  left: -6px;
-  top: -6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1.5px solid var(--ink);
-  transition:
-    width var(--dur-fast) var(--ease-out-expo),
-    height var(--dur-fast) var(--ease-out-expo),
-    left var(--dur-fast) var(--ease-out-expo),
-    top var(--dur-fast) var(--ease-out-expo),
-    border-color var(--dur-fast) var(--ease-out-expo),
-    background-color var(--dur-fast) var(--ease-out-expo);
-}
-.cursor[data-mode="link"] .cursor-ring {
-  left: -14px;
-  top: -14px;
-  width: 28px;
-  height: 28px;
-}
-.cursor[data-mode="label"] .cursor-ring {
-  left: -4px;
-  top: -4px;
-  width: 8px;
-  height: 8px;
-  background: var(--tally);
-  border-color: var(--tally);
-}
-.cursor-label {
-  position: absolute;
-  left: 14px;
-  top: -7px;
-  white-space: nowrap;
-  font-family: var(--font-mono-face), Consolas, monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition:
-    opacity var(--dur-fast) var(--ease-out-expo),
-    transform var(--dur-fast) var(--ease-out-expo);
-}
-.cursor[data-mode="label"] .cursor-label {
-  opacity: 1;
-  transform: none;
-}
-
-/* ============================================================== the wordmark
-   A stitch runs through the name every few seconds: each letter tips into a
-   tilted needle stroke and settles back, left to right. Two glyphs stacked
-   per letter; the animation swaps which one shows. The figure leans with it.
-   ====================================================================== */
-
-/* the whole mark grows under the pointer, from its left edge so it never
-   crowds the rooms on the right */
-.wm {
-  transform-origin: left center;
-  transition: transform var(--dur-base) var(--ease-out-expo);
-}
-a:focus-visible > .wm {
-  transform: scale(1.18);
-}
-@media (hover: hover) {
-  a:hover > .wm {
-    transform: scale(1.18);
-  }
-}
-.wm-text {
-  display: inline-flex;
-  line-height: 1;
-  white-space: nowrap;
-}
-.wm-l {
-  position: relative;
-  display: inline-block;
-  animation: wm-stitch 7s linear infinite;
-  animation-delay: calc(var(--i) * 60ms);
-}
-.wm-a,
-.wm-b {
-  display: inline-block;
-}
-.wm-b {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  text-align: center;
-  opacity: 0;
-  transform: rotate(12deg) translateY(-2%);
-  color: var(--tally);
-}
-/* the needle pass: letter out, stroke in, letter back — 4% of the loop each */
-.wm-l .wm-a {
-  animation: wm-letter 7s linear infinite;
-  animation-delay: calc(var(--i) * 60ms);
-}
-.wm-l .wm-b {
-  animation: wm-needle 7s linear infinite;
-  animation-delay: calc(var(--i) * 60ms);
-}
-@keyframes wm-stitch {
-  0%,
-  2%,
-  6%,
-  100% {
-    transform: translateY(0);
-  }
-  4% {
-    transform: translateY(-8%);
-  }
-}
-@keyframes wm-letter {
-  0%,
-  2%,
-  6%,
-  100% {
-    opacity: 1;
-  }
-  3%,
-  5% {
-    opacity: 0;
-  }
-}
-@keyframes wm-needle {
-  0%,
-  2%,
-  6%,
-  100% {
-    opacity: 0;
-  }
-  3%,
-  5% {
-    opacity: 1;
-  }
-}
-.wm-mark {
-  animation: wm-lean 7s linear infinite;
-  transform-origin: 50% 90%;
-}
-@keyframes wm-lean {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  1% {
-    transform: rotate(0deg);
-  }
-  5% {
-    transform: rotate(-14deg);
-  }
-  14% {
-    transform: rotate(0deg);
-  }
-}
-/* the nav's hover grammar: the hovered room and every room to its left drop
-   to the serif italic, and the hovered one grows */
-.room-link {
-  display: inline-block;
-  transition:
-    transform var(--dur-fast) var(--ease-out-expo),
-    color var(--dur-fast) var(--ease-out-expo);
-  transform-origin: center;
-}
-.room-link.is-lit {
-  font-family: var(--font-serif-face), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 17px;
-  color: var(--ink);
-}
-.room-link.is-hot {
-  transform: scale(1.22);
-}
-
-/* ========================================================== hero beam & dust */
+/* ========================================================== hero beam & dust
+   A shaft of light across the hero, the way a projector's beam cuts across a
+   dark room; components/room/HeroDust.tsx drifts the dust through it. */
 
 .hero-beam {
   background: linear-gradient(
@@ -729,214 +434,44 @@ a:focus-visible > .wm {
   }
 }
 
-/* ========================================================= hero film backdrop */
-
-.hero-band {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 64%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 64%, transparent 100%);
-}
-
-/* The strip drifts one row (a third of its width: HeroBackdrop lays the
-   row out three times) every 160 seconds, on the compositor; HeroMotion
-   changes its playback rate as the page scrolls, holds it while it is off
-   screen, and banks it ten loops on so scrolling up can never run it back
-   past its start. */
-.hero-drift {
-  animation: hero-drift 160s linear infinite;
-}
-@keyframes hero-drift {
-  to {
-    transform: translateX(calc(-100% / 3));
-  }
-}
-
-/* Scrolled away over the first screen, the strip sinks 100px, softens and
-   dims, tied to the scroll by the browser itself where it can (HeroMotion
-   does it from script elsewhere). The softening is its own animation: a
-   blur cannot run on the compositor, and in one animation with the sink it
-   kept the sink off it too. Not under reduced motion. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-band {
-      animation:
-        hero-sink linear both,
-        hero-soften linear both;
-      animation-timeline: scroll(root block), scroll(root block);
-      animation-range: 0 100vh, 0 100vh;
-    }
-  }
-}
-@keyframes hero-sink {
-  to {
-    transform: translateY(100px);
-    opacity: 0.4;
-  }
-}
-@keyframes hero-soften {
-  to {
-    filter: blur(8px);
-  }
-}
-
-/* The film strip's section is one screen plus the strip's travel, and the
-   travel is arithmetic in the strip's own units: --films cards 72svh tall
-   at 9:16 (40.5svh wide), a 32vw opening card and a 30vw end card, 8vw of
-   padding each side, 24px between neighbours, less the screen's width.
-   Set here it holds from the first paint; Sequence measures the same
-   figure (to the pixel, 768 to 3440px wide) once its script has run, and
-   until then the section was one screen tall and everything below it
-   moved down by thousands of pixels when it grew. */
-@media (min-width: 768px) {
-  .sequence {
-    height: max(100svh, calc(100svh + var(--films, 8) * 40.5svh + (var(--films, 8) + 1) * 24px - 22vw));
-  }
-}
-
-/* The home page's film strip shuttles sideways as the page scrolls past
-   its pinned section (Sequence.tsx), driven by the scroll itself where the
-   browser can: the strip and the ruler's playhead stay with the scroll even
-   while the page's script is busy. Elsewhere Sequence moves them. */
-@supports (animation-timeline: view()) {
-  @media (min-width: 768px) {
-    .shuttle {
-      view-timeline: --shuttle block;
-    }
-    .shuttle-track {
-      animation: shuttle linear both;
-      animation-timeline: --shuttle;
-      animation-range: contain 0% contain 100%;
-    }
-    .shuttle-playhead {
-      animation: shuttle-playhead linear both;
-      animation-timeline: --shuttle;
-      animation-range: contain 0% contain 100%;
-    }
-  }
-}
-@keyframes shuttle {
-  to {
-    transform: translateX(var(--shuttle, 0px));
-  }
-}
-@keyframes shuttle-playhead {
-  to {
-    transform: translateX(100%);
-  }
-}
-
-.film-frame {
-  position: relative;
-  display: block;
-  flex: none;
-  padding: 0;
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
-}
-
-.hero-vignette {
-  background: linear-gradient(to right, var(--stage) 0%, transparent 12%, transparent 88%, var(--stage) 100%);
-}
-
-/* ================================================================ odometer */
-
-.odo {
-  display: inline-flex;
-  align-items: flex-start;
-  font-variant-numeric: tabular-nums;
-}
-
-.odo-col,
-.odo-sep {
-  display: inline-block;
-  height: 1em;
-  line-height: 1em;
-}
-
-.odo-col {
-  overflow: hidden;
-}
-
-.odo-reel {
-  display: block;
-  white-space: pre;
-  line-height: 1em;
-  text-align: center;
-  transform: translateY(calc(var(--odo-land) * -1em));
-  transition: transform calc(1.8s + var(--odo-i) * 110ms) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--odo-i) * 60ms);
-}
-
-.odo-wait .odo-reel {
-  transform: translateY(calc(var(--odo-d) * -1em));
-  transition: none;
-}
-
-.odo-now .odo-reel {
-  transition: none;
-  animation: odo-spin calc(1.8s + var(--odo-i) * 110ms) cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--at, 0.9s) + var(--odo-i) * 60ms);
-}
-
-@keyframes odo-spin {
-  from {
-    transform: translateY(calc(var(--odo-d) * -1em));
-  }
-}
-
 /* ================================================================ entrances */
 
-/* The first screen's entrances, in CSS so they start with the first paint.
-   As Framer Motion props they waited for the page's JavaScript to load and
-   hydrate; on a slow phone the home subtitle and the careers headline sat
-   invisible for seconds after the page had painted (largest paint 8s on
-   home). Delay per element via style={{ animationDelay }}. */
 @keyframes enter-mask {
   from {
     transform: translateY(108%);
   }
 }
-
 @keyframes enter-fade {
   from {
     opacity: 0;
   }
 }
-
 @keyframes enter-rise {
   from {
     opacity: 0;
     transform: translateY(24px);
   }
 }
-
 .enter-mask {
   animation: enter-mask 1.1s var(--ease-out-expo) both;
 }
-
 .enter-fade {
   animation: enter-fade 1s ease-out both;
 }
-
 .enter-rise {
   animation: enter-rise 0.8s var(--ease-out-expo) both;
 }
 
-/* Endless marquees (the client logos, the footer's word strip). In CSS they
-   run on the compositor; as Framer Motion `x` animations they ran script on
-   the main thread every frame, forever. They pause while hovered or while
-   anything inside has focus; reduced motion stops them (below). Copies of
-   the track sit side by side, each sliding its own width, and there are
-   enough of them (CreditsRoll, WordStrip) to stay wider than the screen. */
+/* ================================================================ marquee */
+
 @keyframes marquee {
   to {
     transform: translateX(-100%);
   }
 }
-
 .marquee-track {
   animation: marquee var(--marquee-duration, 32s) linear infinite;
 }
-
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
@@ -946,287 +481,394 @@ a:focus-visible > .wm {
   }
 }
 
-/* ================================================================ slate */
+/* ================================================================ the wipe
+   A page change is the room's dark drawn up over the page, carrying the name
+   of where you are going and the lamp cueing, then drawn off the top.
+   lib/cut.ts runs it: data-wipe="in" covers, "out" uncovers, no attribute is
+   at rest. */
 
-/* The slate's run, timed from the first paint so it never waits for the
-   page's JavaScript (Slate.tsx only cuts it short). 2.3 seconds, as a slate
-   is worked on set:
-     0       the board is up, the clapper open, the timecode rolling
-     0.95s   the clapper snaps shut, gathering speed as it falls
-     1.05s   the clap: the stick bounces a degree and a half and settles,
-             and the board, held by hand, takes the knock
-     1.85s   the board is pulled down and out of frame
-     2.12s   black, held for a beat: the site's cut
-     2.3s    gone, and the cold open is simply there
-   Keyframe percentages are of the 2.3 seconds. Slate.tsx skips by moving
-   the run's animations to 1.85s.
-   The cut is two animations: the opacity runs on the compositor, so the
-   slate is gone on time even while a slow phone's main thread is busy
-   hydrating (which is exactly when it ends there); the visibility lets
-   clicks through, and its end is the component's cue to remove it. */
-.slate {
-  animation:
-    slate-fade 2.3s step-end both,
-    slate-cut 2.3s linear both;
+.cut-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--stage-2);
+  color: var(--ink);
+  box-shadow: 0 -1px 0 var(--rule-strong);
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
 }
-@keyframes slate-fade {
+html[data-wipe="in"] .cut-frame {
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: transform var(--dur-wipe) var(--ease-in-out-quart);
+}
+html[data-wipe="out"] .cut-frame {
+  visibility: visible;
+  transform: translateY(-100%);
+  transition: transform var(--dur-wipe) var(--ease-in-out-quart);
+}
+.cut-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.88;
+  font-size: clamp(64px, 14vw, 240px);
+  text-align: center;
+  padding: 0 4vw;
+  text-wrap: balance;
+  transform: translateY(30%);
+  opacity: 0;
+}
+html[data-wipe="in"] .cut-label {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 0.7s var(--ease-out-expo) 0.12s,
+    opacity 0.3s ease-out 0.12s;
+}
+html[data-wipe="out"] .cut-label {
+  transform: translateY(-20%);
+  opacity: 0;
+  transition:
+    transform var(--dur-wipe) var(--ease-in-out-quart),
+    opacity 0.3s ease-in;
+}
+.cut-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+html[data-wipe="in"] .cut-cue {
+  opacity: 1;
+  transition: opacity 0.2s 0.9s;
+}
+
+/* ================================================================== reels */
+
+/* Our work: the card bobs, as a thing set down on water. */
+@keyframes reel-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -4%, 0) rotate(1.5deg);
+  }
+}
+/* The story: the card sways on a corner. */
+@keyframes reel-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-2%);
+  }
+}
+/* Our services: a slow hover while the box turns. */
+@keyframes reel-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3%);
+  }
+}
+/* Work with us: the clapper. Open, a beat, the snap, the knock, open. */
+@keyframes clap-stick {
+  0%,
+  62% {
+    transform: rotate(-24deg);
+  }
+  70% {
+    transform: rotate(0deg);
+  }
+  73% {
+    transform: rotate(-3deg);
+  }
+  76%,
+  86% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-24deg);
+  }
+}
+@keyframes clap-knock {
+  0%,
+  69% {
+    transform: translateY(0) rotate(0deg);
+  }
+  71% {
+    transform: translateY(3%) rotate(-1.5deg);
+  }
+  76% {
+    transform: translateY(-1%) rotate(0.6deg);
+  }
+  84%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+@keyframes clap-flash {
+  0%,
+  69%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  71% {
+    opacity: 1;
+  }
+}
+
+/* The doors fly in from their corners and land with a little give. */
+@keyframes door-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--fr, 0deg));
+  }
+  35% {
+    opacity: 1;
+  }
   to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.door-in {
+  animation: door-in 1.3s cubic-bezier(0.2, 1.18, 0.32, 1) both;
+}
+
+/* The badge's ring of words turns; the figure inside runs on the spot. */
+@keyframes badge-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes badge-run {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-7%) rotate(-12deg);
+  }
+}
+
+.anim-float {
+  animation: reel-float 6.5s ease-in-out infinite;
+}
+.anim-sway {
+  animation: reel-sway 7s ease-in-out infinite;
+  transform-origin: 20% 100%;
+}
+.anim-hover {
+  animation: reel-hover 5.5s ease-in-out infinite;
+}
+.anim-clap-stick {
+  animation: clap-stick 3.4s var(--ease-in-out-quart) infinite;
+  transform-origin: 6% 100%;
+}
+.anim-clap-knock {
+  animation: clap-knock 3.4s ease-out infinite;
+}
+.anim-clap-flash {
+  animation: clap-flash 3.4s linear infinite;
+}
+.anim-badge-spin {
+  animation: badge-spin 22s linear infinite;
+}
+.anim-badge-run {
+  animation: badge-run 0.9s ease-in-out infinite;
+}
+
+/* The brand mark, drawn in whatever colour the text is: the logo file is a
+   black figure on transparent, used as a mask. */
+.mark {
+  display: inline-block;
+  aspect-ratio: 799 / 1027;
+  background-color: currentColor;
+  -webkit-mask: url("/black-logo.png") center / contain no-repeat;
+  mask: url("/black-logo.png") center / contain no-repeat;
+}
+
+/* ================================================================= reveals
+   A block is served at rest and comes on as the reader reaches it
+   (components/tn/Reveal.tsx): held back only if it is still below the fold
+   once the page has settled (lib/below-fold), so with no script, in print,
+   or in a link preview it simply reads. Each kind is a different move. */
+
+.rv {
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 1.1s var(--ease-out-expo),
+    clip-path 1.2s var(--ease-out-expo);
+  transition-delay: var(--rv-delay, 0s);
+}
+.rv-wait.rv-rise {
+  opacity: 0;
+  transform: translateY(36px);
+}
+.rv-wait.rv-left {
+  opacity: 0;
+  transform: translateX(-48px);
+}
+.rv-wait.rv-mask {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(24px);
+}
+.rv-wait.rv-wipe {
+  clip-path: inset(0 100% 0 0);
+}
+.rv-wait.rv-zoom {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* 1.4: the reach of a message: rings going out from a steady point. */
+@keyframes ripple-out {
+  from {
+    transform: scale(0.18);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
     opacity: 0;
   }
 }
-@keyframes slate-cut {
+.anim-ripple {
+  animation: ripple-out 4.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+/* 1.1: one goal after another on the slate. */
+@keyframes goal-in {
   from {
-    visibility: visible;
+    transform: translateY(105%);
+  }
+}
+.anim-goal {
+  animation: goal-in 0.8s var(--ease-out-expo) both;
+}
+
+/* Services: the long-form player's progress, and a message being typed. */
+@keyframes play-progress {
+  from {
+    transform: scaleX(0);
   }
   to {
-    visibility: hidden;
+    transform: scaleX(1);
   }
 }
-
-.slate-board {
-  animation: slate-board 2.3s both;
+.anim-play {
+  animation: play-progress 9s linear infinite;
+  transform-origin: left;
 }
-@keyframes slate-board {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    animation-timing-function: ease-in-out;
-  }
-  /* held by hand, it lifts a touch into the clap (no tilt while it is
-     still: a fraction of a degree slants the rules and roughens the type) */
-  41.304%,
-  45.652% {
-    transform: translateY(-2px) rotate(0deg);
-    animation-timing-function: ease-out;
-  }
-  /* the knock */
-  48.696% {
-    transform: translateY(3px) rotate(0deg);
-    animation-timing-function: ease-in-out;
-  }
-  54.348%,
-  80.435% {
-    transform: translateY(0) rotate(0deg);
-    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
-  }
-  /* pulled down and out of frame, gathering speed */
-  92.174%,
-  100% {
-    transform: translateY(105vh) rotate(-5deg);
-  }
-}
-
-/* The clapper: two striped sticks, the top one hinged at its left end. */
-.slate-clapper {
-  position: relative;
-  height: 34px;
-}
-.slate-stick {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 16px;
-}
-.slate-stick-top {
-  /* How far it is held open. The stick is the board's width, so the same
-     angle lifts its end far higher on a desktop (760px) than on a phone
-     (340px): 14 degrees there would take it off the top of the screen. */
-  --open: -14deg;
-  top: 0;
-  background: repeating-linear-gradient(45deg, var(--ink) 0 22px, transparent 22px 44px);
-  /* the hinge pin */
-  transform-origin: 8px 17px;
-  animation: slate-clap 2.3s both;
-}
-@media (min-width: 768px) {
-  .slate-stick-top {
-    --open: -8deg;
-  }
-}
-
-/* The title fills the board's width, and on a short screen gives way to the
-   screen's height too, so the whole board, clapper to Skip, stays on
-   screen. At 16vw alone it stood taller than a phone held sideways (135px a
-   line at 844x390) and pushed the clapper off the top and Skip off the
-   bottom. The first line is for browsers without svh. Every portrait phone
-   and every desktop size is as before. */
-.slate-title {
-  font-size: clamp(72px, 16vw, 220px);
-  font-size: min(clamp(72px, 16vw, 220px), max(40px, calc((100svh - 290px) / 1.72)));
-}
-/* The open clapper needs room above the board: on a desktop its 760px stick
-   rises 106px at 8 degrees, more than a laptop leaves above a centred
-   board, so on shorter screens it opens less. */
-@media (min-width: 768px) and (max-height: 860px) {
-  .slate-stick-top {
-    --open: -5deg;
-  }
-}
-/* A short, wide screen (a phone held sideways, a small laptop): the board
-   sits a little lower, the title gives way a little more, the clapper
-   opens least. Portrait phones, short as some are, have room to spare. */
-@media (max-height: 780px) and (min-aspect-ratio: 1/1) {
-  .slate-frame {
-    padding-top: 32px;
-  }
-  .slate-title {
-    font-size: min(clamp(72px, 16vw, 220px), max(40px, calc((100svh - 330px) / 1.72)));
-  }
-  .slate-stick-top {
-    --open: -3deg;
-  }
-}
-.slate-stick-base {
-  bottom: 0;
-  background: repeating-linear-gradient(-45deg, var(--ink) 0 22px, transparent 22px 44px);
-}
-.slate-hinge {
-  position: absolute;
-  left: 3px;
-  top: 12px;
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: #000;
-}
-@keyframes slate-clap {
-  /* held open, then the snap: slow off the top, fastest as it lands */
+@keyframes typing-dot {
   0%,
-  41.304% {
-    transform: rotate(var(--open));
-    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.55);
-  }
-  /* the clap, and the bounce */
-  45.652% {
-    transform: rotate(0deg);
-    animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
-  }
-  48.696% {
-    transform: rotate(-1.5deg);
-    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.4);
-  }
-  51.739%,
+  60%,
   100% {
-    transform: rotate(0deg);
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
   }
 }
+.anim-typing {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
 
-/* The slate's timecode: each field a column of numbers one line high,
-   stepped a line at a time, frames at 25 a second. */
-.tc-run {
+/* ================================================================ odometer */
+
+.odo {
   display: inline-flex;
   align-items: flex-start;
+  font-variant-numeric: tabular-nums;
 }
-.tc-run > span {
+.odo-col,
+.odo-sep {
   display: inline-block;
   height: 1em;
   line-height: 1em;
 }
-.tc-col {
+.odo-col {
   overflow: hidden;
 }
-.tc-reel {
+.odo-reel {
   display: block;
   white-space: pre;
   line-height: 1em;
+  text-align: center;
+  transform: translateY(calc(var(--odo-land) * -1em));
+  transition: transform calc(1.8s + var(--odo-i) * 110ms) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--odo-i) * 60ms);
 }
-/* Three seconds of rolling covers the whole run; endless, the hidden slate
-   would go on stepping it for as long as no script came to remove it. */
-.tc-frame {
-  animation: tc-roll 1s steps(25) 3;
+.odo-wait .odo-reel {
+  transform: translateY(calc(var(--odo-d) * -1em));
+  transition: none;
 }
-.tc-sec {
-  animation: tc-roll 10s steps(10);
+.odo-now .odo-reel {
+  transition: none;
+  animation: odo-spin calc(1.8s + var(--odo-i) * 110ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--at, 0.4s) + var(--odo-i) * 60ms);
 }
-@keyframes tc-roll {
-  to {
-    transform: translateY(-100%);
+@keyframes odo-spin {
+  from {
+    transform: translateY(calc(var(--odo-d) * -1em));
   }
 }
 
-/* The slate (clapperboard) is server-rendered, and its own code removes it
-   for returning visitors, but only once the JavaScript has run: on a slow
-   phone every returning visitor sat on it for seconds. An inline script in
-   the home page marks <html> before the slate is parsed. */
-html[data-slate="skip"] [data-slate-root] {
-  display: none;
-}
+/* ============================================================ no scripting */
 
-/* ========================================================= without scripts */
-
-/* With JavaScript off, nothing would ever dismiss the slate, which then
-   covered the home page for good, and every reveal Framer Motion renders at
-   opacity 0 (style="opacity:0;transform:...") stayed invisible: half the
-   text on nine pages. Show it all, at rest. */
 @media (scripting: none) {
-  [data-slate-root] {
-    display: none !important;
-  }
-
-  /* opacity 0 exactly: the value ends the declaration or the attribute, so
-     an inline opacity:0.5 is never caught */
-  [style*="opacity:0;"],
-  [style$="opacity:0"] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  /* The careers roles and service FAQs open by script; without one, show
-     them open rather than leave their text unreachable. */
-  section[style*="height:0px"] {
-    height: auto !important;
+  .cut-frame {
+    display: none;
   }
 }
 
 /* =================================================================== print */
 
-/* Paper is not the room. Browsers print without backgrounds, so the warm
-   white ink lands on white paper: Chrome darkens the lightest text itself
-   but leaves the greys and the highlighted terms pale. The fixed bar
-   printed across the top of every page, over the text. And every reveal
-   still waiting for the reader to scroll (opacity 0, as above) printed
-   blank: Ctrl+P on a freshly opened privacy policy gave a third of it. */
 @media print {
   :root {
     --stage: #fff;
     --stage-2: #fff;
-    --stage-3: #f2f2f2;
+    --stage-3: #fff;
     --ink: #111;
     --ink-soft: #2b2b2b;
     --ink-mid: #595959;
-    --ink-faint: #767676;
-    --rule: rgba(0, 0, 0, 0.14);
-    --rule-strong: rgba(0, 0, 0, 0.3);
+    --rule: rgba(0, 0, 0, 0.15);
   }
-
-  html {
-    color-scheme: light;
+  html,
+  body {
+    background: #fff !important;
   }
-
-  /* what floats over the page or moves behind it stays on the screen; a
-     marquee on paper is a line of words cut off at both edges */
-  [data-site-bar],
-  [data-topmark],
-  [data-slate-root],
-  .grain,
+  .paper,
   .cut-frame,
-  .cursor,
   .marquee,
-  video[aria-hidden="true"] {
+  .hero-beam,
+  [data-site-bar],
+  [data-no-print] {
     display: none !important;
   }
-
-  /* the mark is drawn white for the dark room */
-  img[src*="white-logo"] {
-    filter: invert(1);
-  }
-
   [style*="opacity:0;"],
-  [style$="opacity:0"] {
+  [style$="opacity:0"],
+  .rv-wait {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
-
   h1,
   h2,
   h3 {
@@ -1236,26 +878,15 @@ html[data-slate="skip"] [data-slate-root] {
 
 /* ========================================================== forced colours */
 
-/* High contrast (Windows' contrast themes and the like) repaints every fill
-   in the system's background colour, and two things went with it: the
-   marks drawn as fills (the lamp, the ruler's playhead, a film's progress
-   bar) and, on a light theme, the white figure of the wordmark, drawn for
-   the dark room, which vanished into the white. The marks keep system
-   colours, the live lamp the highlight; the figure is inverted. */
 @media (forced-colors: active) {
   .lamp,
-  .lamp-off,
-  .tally-mark {
+  .lamp-on,
+  .mark {
     forced-color-adjust: none;
     background: CanvasText;
   }
-  .lamp {
-    background: Highlight;
-  }
-}
-@media (forced-colors: active) and (prefers-color-scheme: light) {
-  img[src*="white-logo"] {
-    filter: invert(1);
+  .reel {
+    border: 1px solid CanvasText;
   }
 }
 
@@ -1265,7 +896,6 @@ html[data-slate="skip"] [data-slate-root] {
   html {
     scroll-behavior: auto;
   }
-
   *,
   *::before,
   *::after {
@@ -1273,23 +903,32 @@ html[data-slate="skip"] [data-slate-root] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-
-  /* No entrance at all, rather than a near-instant one after a delay that
-     would keep the text hidden for the length of the delay. */
   .enter-mask,
   .enter-fade,
   .enter-rise,
   .marquee-track,
-  .grain,
   .skeleton::after,
-  .lamp::after,
+  .lamp,
   .hero-beam,
-  .hero-drift,
   .odo-now .odo-reel,
-  .wm-l,
-  .wm-a,
-  .wm-b,
-  .wm-mark {
+  .anim-float,
+  .anim-sway,
+  .anim-hover,
+  .anim-clap-stick,
+  .anim-clap-knock,
+  .anim-clap-flash,
+  .anim-badge-spin,
+  .anim-badge-run,
+  .anim-ripple,
+  .anim-goal,
+  .anim-play,
+  .anim-typing,
+  .door-in {
     animation: none;
+  }
+  .rv-wait {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }

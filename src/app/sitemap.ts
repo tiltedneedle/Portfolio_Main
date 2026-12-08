@@ -35,8 +35,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }> = [
     { path: "", changeFrequency: "weekly", priority: 1 },
+    { path: "/story", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services", changeFrequency: "monthly", priority: 0.9 },
-    { path: "/portfolio", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/work", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/case-studies", changeFrequency: "monthly", priority: 0.8 },
     { path: "/careers", changeFrequency: "weekly", priority: 0.7 },
     { path: "/book-demo", changeFrequency: "monthly", priority: 0.7 },
     { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },

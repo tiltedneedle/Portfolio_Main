@@ -59,7 +59,7 @@ export function EmbedModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
           onClick={onClose}
         >
           <div
@@ -69,14 +69,17 @@ export function EmbedModal({
             aria-label={title}
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex w-full max-w-[420px] flex-col"
+            // As wide as fits the screen's height too: a 9:16 well at 420px is
+            // 747px tall, and on a 768px laptop the dialog ran off the top,
+            // Close and all. 8.5rem is the header, the title and the padding.
+            className="relative flex w-full max-w-[min(420px,calc((100svh_-_8.5rem)_*_0.5625))] flex-col"
           >
-            <div className="mb-3 flex items-center justify-between mono">
+            <div className="mb-3 flex items-center justify-between mono text-[color:var(--ink)]">
               <span className="flex items-center gap-2">
                 <span className="lamp" aria-hidden="true" />
                 Playing
               </span>
-              <button type="button" onClick={onClose} className="slate-link text-[color:var(--ink)]" data-cursor="Cut">
+              <button type="button" onClick={onClose} className="pill pill-outline h-11 px-5" data-cursor="Cut">
                 Close
               </button>
             </div>
@@ -91,7 +94,7 @@ export function EmbedModal({
                 />
               )}
             </div>
-            <p className="mono mt-3 text-[color:var(--ink-faint)]">{title}</p>
+            <p className="mono mt-3 text-[color:var(--ink-mid)]">{title}</p>
           </div>
         </m.div>
       )}
