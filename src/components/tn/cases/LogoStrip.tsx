@@ -1,12 +1,17 @@
 import Image, { type StaticImageData } from "next/image";
-import tjb from "../../../../public/logos/white/tjb.png";
-import astonMartin from "../../../../public/logos/white/aston-martin.png";
-import koenigsegg from "../../../../public/logos/white/koenigsegg.png";
-import jetex from "../../../../public/logos/white/jetex.png";
-import youmiBeauty from "../../../../public/logos/white/youmi-beauty.png";
-import euroeyes from "../../../../public/logos/white/euroeyes.png";
-import ohana from "../../../../public/logos/white/ohana.png";
-import shafikGabr from "../../../../public/logos/white/shafik-gabr.png";
+
+// The marks by their public address and their own size in pixels, so the
+// image loader finds their small copies (scripts/display-copies.mjs): an
+// imported file would arrive under a build-hashed address it cannot know.
+const logo = (src: string, width: number, height: number): StaticImageData => ({ src, width, height });
+const tjb = logo("/logos/white/tjb.png", 1188, 916);
+const astonMartin = logo("/logos/white/aston-martin.png", 3762, 1488);
+const koenigsegg = logo("/logos/white/koenigsegg.png", 816, 874);
+const jetex = logo("/logos/white/jetex.png", 436, 148);
+const youmiBeauty = logo("/logos/white/youmi-beauty.png", 167, 56);
+const euroeyes = logo("/logos/white/euroeyes.png", 178, 37);
+const ohana = logo("/logos/white/ohana.png", 116, 124);
+const shafikGabr = logo("/logos/white/shafik-gabr.png", 176, 91);
 
 // The same marks and heights as the live site's strip. The only brand assets
 // are white PNGs cut for a dark ground, and the room is one, so they are
