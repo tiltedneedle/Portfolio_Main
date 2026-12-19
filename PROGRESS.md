@@ -20,6 +20,26 @@ on 3400 first, or the start fails with EADDRINUSE and you verify a stale
 build). Visual checks go through Playwright, screenshots into the session
 scratchpad, never into the repo.
 
+## Pictures without Vercel's optimizer (2026-12-19)
+
+The client portal on the same Vercel account used up the free plan's image
+transformations on 2026-12-18; from then on any picture size not already in
+Vercel's cache came back 402 here too (measured: `/_next/image` for
+`/black-logo.png` at 1920 wide, 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED).
+Now no picture goes through the optimizer: `src/lib/image-loader.mjs` serves
+copies made by `scripts/display-copies.mjs` (README, Images and video), and
+the build stops if any is missing. 11 pictures and 637 stills, 1,680 copies,
+49 MB. The logo strip names its marks by address (CreditsRoll), since an
+imported file's build-hashed address cannot be looked up.
+
+Measured locally: every page at 1440 and 390 wide draws every picture, none
+through the optimizer, nothing failed, same number of pictures per page as
+live. The home page, fully scrolled with every picture loaded, is 785 KB of
+pictures against 449 KB live: WebP is heavier than the AVIF the optimizer
+made, and AVIF alone would leave older iPhones blank. Three stills are gone
+at YouTube (two EuroEyes Shorts, one of The Jet Business's with no vertical
+still); they were broken before this too, and the next export may drop them.
+
 ## Search plumbing (2026-10-14)
 
 Measured on 2026-10-13: Google indexed four URLs of the domain (the home
