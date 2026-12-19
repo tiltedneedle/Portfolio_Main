@@ -1,23 +1,27 @@
 import Image, { type StaticImageData } from "next/image";
-import tjb from "../../../public/logos/white/tjb.png";
-import astonMartin from "../../../public/logos/white/aston-martin.png";
-import koenigsegg from "../../../public/logos/white/koenigsegg.png";
-import jetex from "../../../public/logos/white/jetex.png";
-import youmiBeauty from "../../../public/logos/white/youmi-beauty.png";
-import euroeyes from "../../../public/logos/white/euroeyes.png";
-import ohana from "../../../public/logos/white/ohana.png";
-import shafikGabr from "../../../public/logos/white/shafik-gabr.png";
+
+// The marks by their public address and their own size in pixels, so the
+// image loader finds their small copies (scripts/display-copies.mjs): an
+// imported file would arrive under a build-hashed address it cannot know.
+const mark = (src: string, width: number, height: number): StaticImageData => ({ src, width, height });
+const tjb = mark("/logos/white/tjb.png", 1188, 916);
+const astonMartin = mark("/logos/white/aston-martin.png", 3762, 1488);
+const koenigsegg = mark("/logos/white/koenigsegg.png", 816, 874);
+const jetex = mark("/logos/white/jetex.png", 436, 148);
+const youmiBeauty = mark("/logos/white/youmi-beauty.png", 167, 56);
+const euroeyes = mark("/logos/white/euroeyes.png", 178, 37);
+const ohana = mark("/logos/white/ohana.png", 116, 124);
+const shafikGabr = mark("/logos/white/shafik-gabr.png", 176, 91);
 
 // The only brand assets are white PNGs, cut for a dark ground. Here they are
 // finally on one. Heights are set explicitly and the width follows the
 // image's own ratio: the Toyota mark is nearly square and the Jetex mark is
 // a wide strip, and a fixed box would crop one or starve the other.
 //
-// The PNGs are imported so their real dimensions are known at build time and
-// the optimizer can serve each at the size it is drawn. Three of them are
-// full-resolution artwork (Aston Martin's is 3762px wide, 109 KB) shown at
-// 22 to 36px tall; as files they were most of the strip's weight. The Toyota
-// mark is an SVG and stays as it is.
+// Each PNG's real dimensions are given above, and the loader serves each
+// from a small copy. Three of them are full-resolution artwork (Aston
+// Martin's is 3762px wide, 109 KB) shown at 22 to 36px tall; as files they
+// were most of the strip's weight. The Toyota mark is an SVG and stays as it is.
 const brands: { name: string; src: StaticImageData | string; h: number }[] = [
   { name: "The Jet Business", src: tjb, h: 36 },
   { name: "Aston Martin", src: astonMartin, h: 28 },

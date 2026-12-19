@@ -113,12 +113,16 @@ const nextConfig: NextConfig = {
     return [...ONE_HOST, ...APPLY_REDIRECTS, ...OLD_SITE.map(([source, destination]) => ({ source, destination, permanent: true }))];
   },
   images: {
-    // Each pattern is held to the shapes the site actually uses, with the
-    // query string fixed. Every distinct URL, width and format the optimizer
-    // is asked for counts against the plan's monthly allowance of image
-    // transformations (5,000 on Hobby, after which new images fail with 402
-    // for the rest of the cycle), so an open pattern let anyone spend it on
-    // any photo on these hosts, or on one photo with endless query strings.
+    // No picture goes through Vercel's image optimizer. Its monthly allowance
+    // of transformations is counted across the whole account, and on
+    // 2026-12-18 the account ran out: every size not already cached came back
+    // 402 for the rest of the cycle. The loader serves every picture from
+    // copies made in the repo (scripts/display-copies.mjs).
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.mjs",
+    // Nothing asks the optimizer for anything now; these keep its address
+    // closed to all but the shapes the site uses, with the query string fixed,
+    // should anything ever call it directly.
     remotePatterns: [
       // stills for the published work: YouTube's, and the studio's own cache
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/*/oardefault.jpg", search: "" },
@@ -132,17 +136,12 @@ const nextConfig: NextConfig = {
         search: "",
       },
     ],
-    formats: ["image/avif", "image/webp"],
-    // A month, not the default four hours. Each expiry is a fresh
-    // transformation on Vercel (and a fresh fetch from the source), and these
-    // stills never change in place: a new still is a new URL.
-    minimumCacheTTL: 2678400,
   },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
-        source: "/(clips|logos|covers)/:path*",
+        source: "/(clips|logos|covers|display)/:path*",
         headers: [
           {
             key: "Cache-Control",

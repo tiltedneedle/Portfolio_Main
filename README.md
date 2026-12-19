@@ -121,6 +121,9 @@ lightbox; Instagram and TikTok posts open as a still with a link. Films whose
 client has a Short embed it on the film page; films whose client is not in
 the index show their slate.
 
+The export ends by running `node scripts/display-copies.mjs`, which fetches
+any new still once and makes its display copies (see Images and video).
+
 ### Posters (self-hosted route)
 
 `node scripts/posters.mjs` pulls one frame per film with ffmpeg and writes
@@ -168,12 +171,23 @@ links turn up in search results after the domain moves.
 
 ## Images and video
 
-Remote stills go through `next/image`, sized to where they are drawn.
-`images.remotePatterns` in `next.config.ts` admits only the exact URL shapes
-the data uses (no stray paths or query strings), and `minimumCacheTTL` is a
-month: every distinct image, width and format counts against Vercel's
-monthly transformation allowance (5,000 on Hobby, then new images fail with
-402 until the cycle ends). Background loops use `room/AmbientVideo`, which
+No picture goes through Vercel's image optimizer. Its monthly allowance of
+transformations is counted across the whole account, and on 2026-12-18 the
+account ran out: every size not already cached came back 402. So
+`next/image` uses `src/lib/image-loader.mjs`, which serves copies made in
+the repo by `node scripts/display-copies.mjs` (`npm run copies`):
+
+- every picture under `public/` over 16 KB: WebP, 128 to 1920 wide, named for
+  its content, listed in `src/lib/display-copies.mjs`;
+- every film still named in `src/` (YouTube's oardefault and mqdefault, the
+  studio's post-thumbnails): fetched once, WebP 256, 384 and 768 wide under
+  `public/display/stills/`, named for the video or file
+  (`src/lib/still-copy.mjs`), so the loader carries no list of them.
+
+`npm run build` checks first (prebuild) that every address the loader can give
+is a file, and stops if not. A still its host answers 404 for (a deleted or
+private video) is listed as gone and passes; its frame is as broken as the
+original. After adding a picture or a still by hand, run the script. Background loops use `room/AmbientVideo`, which
 loads a small rendition only when its section is near, and nothing at all
 for reduced motion, data saver, or (where a section says so) phones.
 

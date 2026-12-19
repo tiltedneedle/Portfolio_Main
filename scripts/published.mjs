@@ -8,6 +8,7 @@
 // at ../Tilted Needle/.env.local, or the same two variables in the environment.
 // Keeps only durable stills: YouTube's own, or the studio's cached copy in the
 // post-thumbnails bucket. Signed Instagram and TikTok CDN links expire.
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -126,3 +127,7 @@ picks.__reel = tn.find((p) => /week in the life/i.test(p.title)) || tn[0] || nul
 picks.__count = out.filter((p) => p.vertical).length;
 writeFileSync(resolve(site, "published-picks.json"), JSON.stringify(picks, null, 1) + "\n");
 console.log("published:", out.length, "| library:", picks.__count, "| picks:", Object.keys(picks).length);
+
+// The stills' display copies: the site serves every still from one, and the
+// build stops while any still has none.
+execFileSync(process.execPath, [resolve(here, "display-copies.mjs")], { stdio: "inherit" });
