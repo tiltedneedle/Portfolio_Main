@@ -171,7 +171,7 @@ const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, ma
 const text =
   "// Made by scripts/display-copies.mjs: the display copies of the heavy pictures\n" +
   "// under public/, by address. Do not edit; run the script.\n" +
-  "export default " + JSON.stringify(sorted, null, 2) + ";\n\n" +
+  "const copies = " + JSON.stringify(sorted, null, 2) + ";\n\nexport default copies;\n\n" +
   "// Stills their hosts answer 404 for: no copies, and the check lets them pass.\n" +
   "export const gone = " + JSON.stringify(gone.sort(), null, 2) + ";\n";
 const current = existsSync(MANIFEST) ? readFileSync(MANIFEST, "utf8").replace(/\r\n/g, "\n") : "";
