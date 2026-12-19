@@ -1,6 +1,6 @@
 // Made by scripts/display-copies.mjs: the display copies of the heavy pictures
 // under public/, by address. Do not edit; run the script.
-export default {
+const copies = {
   "/black-logo.png": {
     "base": "/display/black-logo-79a26f95",
     "widths": [
@@ -105,6 +105,8 @@ export default {
     ]
   }
 };
+
+export default copies;
 
 // Stills their hosts answer 404 for: no copies, and the check lets them pass.
 export const gone = [
