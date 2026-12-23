@@ -60,7 +60,7 @@ const mono = localFont({
 // instruction, 2026-10-12).
 const TITLE = "Tilted Needle | Cut for the scroll";
 const DESCRIPTION =
-  "A short-form production studio in London and Dubai. Eight films, 5B+ views, $250M+ in revenue for the people in them.";
+  "A short-form production studio in London and Dubai. Eight films, 5B+ views, $500M+ in revenue for the people in them.";
 
 export const metadata: Metadata = {
   // The same address robots.txt, the sitemap and the structured data use.

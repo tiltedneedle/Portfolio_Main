@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMeta({
   title: "Book a Demo | Tilted Needle",
   path: "/book-demo",
   description:
-    "Schedule a free strategy session with our team. Discover how we can help your brand grow, 5B+ organic views and $250M+ revenue generated for clients.",
+    "Schedule a free strategy session with our team. Discover how we can help your brand grow, 5B+ organic views and $500M+ revenue generated for clients.",
 });
 
 export default function BookDemo() {

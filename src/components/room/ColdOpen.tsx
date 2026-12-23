@@ -78,7 +78,7 @@ export function ColdOpen() {
               style={{ animationDelay: "0.7s" }}
             >
               A short-form studio in London and Dubai. Eight films below, five billion views
-              between them, and $250M+ in revenue for the people on screen.
+              between them, and $500M+ in revenue for the people on screen.
             </p>
           </div>
 

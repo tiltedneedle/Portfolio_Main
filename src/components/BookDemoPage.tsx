@@ -80,7 +80,7 @@ export function BookDemoPage() {
             <div className="border-b border-[color:var(--rule)] py-6 last:border-b-0 sm:border-b-0">
               <span className="display tabular flex items-start text-[clamp(32px,4.5vw,64px)] leading-none">
                 <span className="odo-sep text-[color:var(--ink-mid)]">$</span>
-                <Odometer value={250000000} />
+                <Odometer value={500000000} />
                 <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
               </span>
               <span className="mono mt-3 block">Revenue generated</span>

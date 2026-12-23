@@ -24,7 +24,7 @@ export const organizationSchema = {
   logo: `${BASE_URL}/black-logo.png`,
   email: "info@tiltedneedle.com",
   description:
-    "A short-form production studio in London and Dubai. Eight films, 5B+ views, $250M+ in revenue for the people in them.",
+    "A short-form production studio in London and Dubai. Eight films, 5B+ views, $500M+ in revenue for the people in them.",
   slogan: "Cut for the scroll.",
   // The studio's own names for what it does: its short-form work and the four
   // service pages' titles, word for word.

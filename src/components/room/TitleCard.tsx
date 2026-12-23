@@ -64,7 +64,7 @@ export function TitleCard() {
           <div className="py-8 sm:py-10 lg:px-8">
             <span className="display tabular flex items-baseline text-[clamp(38px,3.8vw,68px)] leading-none">
               <span className="odo-sep text-[color:var(--ink-mid)]">$</span>
-              <Odometer value={250000000} />
+              <Odometer value={500000000} />
               <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
             </span>
             <span className="mono mt-4 block text-[13px] tracking-widest text-[color:var(--ink-soft)]">
