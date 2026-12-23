@@ -1,117 +1,70 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Honeypot } from "@/components/Honeypot";
+import { bookingUrl, CALENDLY } from "@/lib/calendly";
 import { HONEYPOT } from "@/lib/honeypot";
-import { submitForm, type Letter } from "@/lib/submit-form";
 import { EMAIL, LANDING } from "@/lib/work-with-us";
 
 const F = LANDING.form;
-const SENT = LANDING.sent;
-const DRAFT = LANDING.draft;
 
-type Enquiry = { name: string; email: string; company: string; message: string };
-
-/** What the panel shows: the form, the thanks, or the email ready to send. */
-type Shown = { kind: "form" } | { kind: "sent"; email: string } | { kind: "draft"; href: string; body: string };
-
-/** The email the visitor's app opens with, worded as the landing page wrote it. */
-function letterFor(e: Enquiry): Letter {
-  const W = LANDING.letter;
-  const lines = [W.greeting, "", e.message || W.noMessage, "", e.name];
-  if (e.company) lines.push(e.company);
-  lines.push(e.email);
-  return { subject: W.subject + (e.company ? " | " + e.company : ""), body: lines.join("\r\n") };
-}
+/** The longest the button waits on /api/contact before it opens the calendar. */
+const WAIT_MS = 2000;
 
 /**
- * The Work with us panel (styled by .wwu-* in globals.css): four fields, sent
- * to /api/contact. Where the site has no mail service, the visitor's email
- * app opens with the enquiry written out, and the panel keeps a copy to send
- * by hand. Without JavaScript the form itself is a mailto.
+ * The Work with us panel (styled by .wwu-* in globals.css). Its button opens
+ * the studio's Calendly with what was typed already filled in, so nobody
+ * types it twice and the company and message arrive with the booking. In the
+ * same tab: people come here from Instagram and TikTok bios, whose browsers
+ * block or lose a new one.
  *
- * The form stays mounted under the thanks, so "Edit details" brings back
- * what was typed.
+ * On the way the details go to /api/contact too, so where the site has a
+ * mail service the studio also hears from someone who never picks a time.
+ * Whatever it answers, the visitor goes on, and `keepalive` lets it finish
+ * after the page has gone.
+ *
+ * Until the scripts load, or without them, the form itself goes to the same
+ * calendar: `name`, `email` and `a1` are Calendly's names (lib/calendly).
  */
 export function WorkWithUsForm() {
   const id = useId();
-  const [shown, setShown] = useState<Shown>({ kind: "form" });
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [copyLabel, setCopyLabel] = useState<string>(DRAFT.copy);
-  const back = useRef(false);
-  const panel = useRef<HTMLElement>(null);
-  const confirmation = useRef<HTMLDivElement>(null);
-  const nameField = useRef<HTMLInputElement>(null);
-  const copyField = useRef<HTMLTextAreaElement>(null);
 
-  // The thanks takes focus, so it is read out; if it opened above the screen
-  // (a long form on a phone, sent from its foot), the panel comes into view.
+  // Coming back from the calendar, a browser can show this page exactly as it
+  // was left, with the button still waiting.
   useEffect(() => {
-    if (shown.kind === "form") {
-      if (back.current) nameField.current?.focus();
-      back.current = false;
-      return;
-    }
-    const el = confirmation.current;
-    if (!el) return;
-    el.focus({ preventScroll: true });
-    if (el.getBoundingClientRect().top < 80) panel.current?.scrollIntoView({ block: "start" });
-  }, [shown]);
-
-  function onInput() {
-    if (error) setError(null);
-  }
+    const onShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setBusy(false);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    if (busy || !form.reportValidity()) return;
-    const data = new FormData(form);
+    if (busy) return;
+    const data = new FormData(event.currentTarget);
     const field = (k: string) => String(data.get(k) ?? "").trim();
-    const enquiry: Enquiry = { name: field("name"), email: field("email"), company: field("company"), message: field("message") };
+    const name = field("name");
+    const email = field("email");
+    const company = field("company");
+    const message = field("a1");
 
-    setError(null);
     setBusy(true);
-    const result = await submitForm(
-      { type: "work", ...enquiry, trap: String(data.get(HONEYPOT) ?? "") },
-      { letter: letterFor(enquiry), errors: LANDING.errors, timeoutMs: 15000 }
-    );
-    setBusy(false);
+    const told = fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "work", name, email, company, message, trap: field(HONEYPOT) }),
+      keepalive: true,
+    }).catch(() => undefined);
+    await Promise.race([told, new Promise((done) => setTimeout(done, WAIT_MS))]);
 
-    if (!result.ok) {
-      setError(result.error);
-      return;
-    }
-    if (result.handedOff) {
-      setCopyLabel(DRAFT.copy);
-      setShown({ kind: "draft", ...result.draft });
-    } else {
-      form.reset();
-      setShown({ kind: "sent", email: enquiry.email });
-    }
-  }
-
-  async function copy() {
-    const box = copyField.current;
-    if (!box) return;
-    try {
-      await navigator.clipboard.writeText(box.value);
-      setCopyLabel(DRAFT.copied);
-    } catch {
-      box.focus();
-      box.select();
-      setCopyLabel(document.execCommand("copy") ? DRAFT.copied : DRAFT.selectCopy);
-    }
-  }
-
-  function showForm() {
-    back.current = true;
-    setShown({ kind: "form" });
+    const answer = [company && "Company: " + company, message].filter(Boolean).join("\n");
+    window.location.assign(bookingUrl({ name, email, answer }));
   }
 
   return (
-    <section ref={panel} id="contact" className="wwu-panel" aria-labelledby={id + "title"}>
+    <section id="contact" className="wwu-panel" aria-labelledby={id + "title"}>
       <div className="wwu-titleline">
         <h2 id={id + "title"}>{F.title}</h2>
         <span className="wwu-rec" aria-hidden="true">
@@ -119,20 +72,10 @@ export function WorkWithUsForm() {
         </span>
       </div>
 
-      <form
-        className="wwu-form"
-        method="post"
-        action={"mailto:" + EMAIL}
-        encType="text/plain"
-        hidden={shown.kind !== "form"}
-        aria-busy={busy || undefined}
-        onInput={onInput}
-        onSubmit={onSubmit}
-      >
+      <form className="wwu-form" method="get" action={CALENDLY} aria-busy={busy || undefined} onSubmit={onSubmit}>
         <div className="wwu-field">
           <label htmlFor={id + "name"}>{F.name.label}</label>
           <input
-            ref={nameField}
             id={id + "name"}
             name="name"
             type="text"
@@ -161,9 +104,7 @@ export function WorkWithUsForm() {
           />
         </div>
         <div className="wwu-field">
-          <label htmlFor={id + "company"}>
-            {F.company.label} <span>{F.optional}</span>
-          </label>
+          <label htmlFor={id + "company"}>{F.company.label}</label>
           <input
             id={id + "company"}
             name="company"
@@ -178,40 +119,13 @@ export function WorkWithUsForm() {
           <label htmlFor={id + "message"}>
             {F.message.label} <span>{F.optional}</span>
           </label>
-          <textarea id={id + "message"} name="message" placeholder={F.message.placeholder} rows={3} maxLength={1000} readOnly={busy} />
+          <textarea id={id + "message"} name="a1" placeholder={F.message.placeholder} rows={3} maxLength={1000} readOnly={busy} />
         </div>
         <Honeypot />
-        <p className="wwu-error" role="alert" hidden={!error}>
-          {error}
-        </p>
-        <button className="wwu-primary" type="submit" disabled={busy} data-track="apply-send">
-          {busy ? F.sending : F.send}
+        <button className="wwu-primary" type="submit" disabled={busy} data-track="apply-book">
+          {busy ? F.opening : F.book}
         </button>
       </form>
-
-      {shown.kind !== "form" && (
-        <div ref={confirmation} className="wwu-confirmation" role="status" tabIndex={-1}>
-          <h3>{shown.kind === "sent" ? SENT.title : DRAFT.title}</h3>
-          <p>{shown.kind === "sent" ? SENT.detail(shown.email) : DRAFT.detail}</p>
-          {shown.kind === "draft" && (
-            <div>
-              <label htmlFor={id + "copy"} className="sr-only">
-                {DRAFT.label}
-              </label>
-              <textarea ref={copyField} id={id + "copy"} className="wwu-copytext" readOnly rows={5} value={shown.body} />
-              <a className="wwu-primary" href={shown.href} data-track="apply-open-email">
-                {DRAFT.open}
-              </a>
-              <button type="button" className="wwu-quiet" onClick={copy} data-track="apply-copy">
-                {copyLabel}
-              </button>
-            </div>
-          )}
-          <button type="button" className="wwu-quiet" onClick={showForm} data-track={shown.kind === "sent" ? "apply-again" : "apply-edit"}>
-            {shown.kind === "sent" ? SENT.again : DRAFT.edit}
-          </button>
-        </div>
-      )}
 
       <p className="wwu-direct">
         {F.direct}{" "}
@@ -219,9 +133,6 @@ export function WorkWithUsForm() {
           {EMAIL}
         </a>
       </p>
-      <noscript>
-        <p className="wwu-direct">{F.noscript}</p>
-      </noscript>
     </section>
   );
 }

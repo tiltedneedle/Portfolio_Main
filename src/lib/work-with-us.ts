@@ -1,9 +1,10 @@
 /**
  * Work with us: the studio's own landing page (TiltedNeedle.html, handed
  * over on 2026-12-23), rebuilt as the page at /apply and on
- * apply.tiltedneedle.com. Every word is the landing page's, as written,
- * with one change: its "over $250M" is $500M, the figure the site uses
- * everywhere since 2026-12-08.
+ * apply.tiltedneedle.com. The words are the landing page's, as written, but
+ * for what the studio changed: "over $250M" is $500M, the figure the site
+ * uses everywhere; the button books a consultation on Calendly (it read "Send
+ * enquiry"); and Company is no longer marked optional, though it still is.
  */
 
 export const LANDING = {
@@ -25,42 +26,9 @@ export const LANDING = {
     company: { label: "Company", placeholder: "Your company name" },
     message: { label: "How can we help?", placeholder: "What would you like to achieve?" },
     optional: "optional",
-    send: "Send enquiry",
-    sending: "Sending…",
+    book: "Book a consultation",
+    opening: "Opening calendar…",
     direct: "Or email",
-    noscript: "Email us directly at the address above if your email app does not open.",
-  },
-
-  /** The enquiry reached the studio's inbox. */
-  sent: {
-    title: "Thanks for getting in touch.",
-    detail: (email: string) => "We’ve received your enquiry. Our team will reply to " + email + ".",
-    again: "Send another enquiry",
-  },
-
-  /** No mail service: the visitor's own email app has the enquiry, ready to send. */
-  draft: {
-    title: "Your email is ready.",
-    detail:
-      "Press send in your email app to finish. If it hasn’t opened, copy the details below and email info@tiltedneedle.com.",
-    open: "Open email app",
-    copy: "Copy details",
-    copied: "Details copied",
-    selectCopy: "Select and copy the text above",
-    edit: "Edit details",
-    label: "Enquiry details",
-  },
-
-  errors: {
-    failed: "Please try again or email us directly.",
-    network: "We couldn’t confirm delivery. Please try again or email us directly.",
-  },
-
-  /** The email the visitor's own app opens with, when the site hands it over. */
-  letter: {
-    subject: "Working with Tilted Needle",
-    greeting: "Hello Tilted Needle,",
-    noMessage: "I would like to discuss working with you.",
   },
 
   clients: "Trusted by",

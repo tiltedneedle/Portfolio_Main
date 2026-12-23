@@ -1364,8 +1364,7 @@ html[data-slate="skip"] [data-slate-root] {
   content: ")";
 }
 .wwu-field input,
-.wwu-field textarea,
-.wwu-copytext {
+.wwu-field textarea {
   width: 100%;
   min-width: 0;
   padding: 0.77rem 0.97rem;
@@ -1399,8 +1398,7 @@ html[data-slate="skip"] [data-slate-root] {
   border-color: #595855;
 }
 .wwu-field input:focus,
-.wwu-field textarea:focus,
-.wwu-copytext:focus {
+.wwu-field textarea:focus {
   background: #141413;
   border-color: #dbd8cf;
   outline: none;
@@ -1445,50 +1443,15 @@ html[data-slate="skip"] [data-slate-root] {
   font-size: 0.92rem;
   color: #9f9e9a;
 }
-.wwu-direct a,
-.wwu-quiet {
+.wwu-direct a {
   color: #d9d7d2;
   text-decoration: underline;
   text-decoration-color: #777;
   text-underline-offset: 0.22rem;
 }
-.wwu-direct a:hover,
-.wwu-quiet:hover {
+.wwu-direct a:hover {
   color: #fff;
   text-decoration-color: currentColor;
-}
-.wwu-error {
-  font-size: 0.95rem;
-  color: #ffaba0;
-}
-.wwu-confirmation {
-  min-height: 23rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  outline: none;
-}
-.wwu-confirmation h3 {
-  font-size: 1.65rem;
-  font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -0.03em;
-}
-.wwu-confirmation p {
-  margin-block: 0.7rem 1.4rem;
-  overflow-wrap: anywhere;
-  color: #b6b3ae;
-}
-.wwu-quiet {
-  display: block;
-  margin-inline: auto;
-  padding: 0.8rem 0;
-  background: transparent;
-  font-size: 0.94rem;
-}
-.wwu-copytext {
-  height: 8rem;
-  color: #ccc;
 }
 
 .wwu-clients {

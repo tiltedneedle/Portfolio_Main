@@ -1,6 +1,5 @@
 export type FormPayload = {
-  /** "work": the Work with us landing page's enquiry (name, email, company, message). */
-  type: "contact" | "application" | "enquiry" | "referral" | "work";
+  type: "contact" | "application" | "enquiry" | "referral";
   name: string;
   email: string;
   message: string;
@@ -24,27 +23,10 @@ export type FormPayload = {
  * must not claim the message was delivered.
  */
 type Result =
-  | { ok: true; handedOff: false }
-  /** `draft`: the email as it was handed over, for a form that shows it again. */
-  | { ok: true; handedOff: true; draft: { href: string; body: string } }
+  | { ok: true; handedOff: boolean }
   | { ok: false; error: string };
 
-type Options = {
-  /** The hand-off email's own subject and body (see Letter). */
-  letter?: Letter;
-  /** The form's own words for a refusal that gives no reason, and for no answer at all. */
-  errors?: { failed: string; network: string };
-  /** Give up waiting after this long, as no answer at all. */
-  timeoutMs?: number;
-};
-
-/**
- * How the hand-off email reads when a form writes its own: a subject and a
- * body in the visitor's voice. Without one, the body is the labelled fields.
- */
-export type Letter = { subject: string; body: string };
-
-function labelledLines(payload: FormPayload) {
+function buildMailto(payload: FormPayload, to: string, subject: string) {
   const lines: string[] = [];
   const add = (label: string, value?: string) => {
     if (value && value.trim()) lines.push(`${label}: ${value.trim()}`);
@@ -69,18 +51,17 @@ function labelledLines(payload: FormPayload) {
   }
   add("Message", payload.message);
 
-  return lines.join("\n");
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    lines.join("\n")
+  )}`;
 }
 
-export async function submitForm(payload: FormPayload, { letter, errors, timeoutMs }: Options = {}): Promise<Result> {
-  // An older Safari has no AbortSignal.timeout; there the wait is unbounded, as before.
-  const signal = timeoutMs && typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(timeoutMs) : undefined;
+export async function submitForm(payload: FormPayload): Promise<Result> {
   try {
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-      signal,
     });
     const data = await res.json();
 
@@ -88,23 +69,20 @@ export async function submitForm(payload: FormPayload, { letter, errors, timeout
 
     // Server has no mail transport configured — hand off to the user's client.
     if (data.fallback && data.to) {
-      const mail = letter ?? { subject: data.subject || "Tilted Needle", body: labelledLines(payload) };
-      const href = `mailto:${data.to}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`;
-      window.location.href = href;
-      return { ok: true, handedOff: true, draft: { href, body: mail.body } };
+      window.location.href = buildMailto(payload, data.to, data.subject || "Tilted Needle");
+      return { ok: true, handedOff: true };
     }
 
     return {
       ok: false,
       error:
         data.error ||
-        errors?.failed ||
         "Something went wrong. Please email us directly at info@tiltedneedle.com.",
     };
   } catch {
     return {
       ok: false,
-      error: errors?.network || "Network error. Please try again or email info@tiltedneedle.com directly.",
+      error: "Network error. Please try again or email info@tiltedneedle.com directly.",
     };
   }
 }
