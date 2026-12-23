@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Odometer } from "@/components/room/Odometer";
+import { OdometerFigure } from "@/components/room/Odometer";
 
 const expectations = [
   "A deep dive into your brand goals and challenges",
@@ -71,25 +71,15 @@ export function BookDemoPage() {
               beside it on every desktop. */}
           <div className="enter-rise mt-12 grid grid-cols-1 border-t border-[color:var(--rule)] sm:grid-cols-[auto_auto_auto] sm:gap-x-10 md:gap-x-14" style={{ animationDelay: "0.24s" }}>
             <div className="border-b border-[color:var(--rule)] py-6 last:border-b-0 sm:border-b-0">
-              <span className="display tabular flex items-start text-[clamp(32px,4.5vw,64px)] leading-none">
-                <Odometer value={5000000000} />
-                <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
-              </span>
+              <OdometerFigure value={5000000000} after="+" className="items-start text-[clamp(32px,4.5vw,64px)] leading-none" />
               <span className="mono mt-3 block">Organic views</span>
             </div>
             <div className="border-b border-[color:var(--rule)] py-6 last:border-b-0 sm:border-b-0">
-              <span className="display tabular flex items-start text-[clamp(32px,4.5vw,64px)] leading-none">
-                <span className="odo-sep text-[color:var(--ink-mid)]">$</span>
-                <Odometer value={500000000} />
-                <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
-              </span>
+              <OdometerFigure value={500000000} before="$" after="+" className="items-start text-[clamp(32px,4.5vw,64px)] leading-none" />
               <span className="mono mt-3 block">Revenue generated</span>
             </div>
             <div className="border-b border-[color:var(--rule)] py-6 last:border-b-0 sm:border-b-0">
-              <span className="display tabular flex items-start text-[clamp(32px,4.5vw,64px)] leading-none">
-                <Odometer value={11} />
-                <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
-              </span>
+              <OdometerFigure value={11} after="+" className="items-start text-[clamp(32px,4.5vw,64px)] leading-none" />
               <span className="mono mt-3 block">Flagship clients</span>
             </div>
           </div>
