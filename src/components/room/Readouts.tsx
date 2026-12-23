@@ -93,3 +93,43 @@ export function StudioClocks({ className = "" }: { className?: string }) {
     </span>
   );
 }
+
+const CITIES = [
+  { city: "London", offset: londonOffset },
+  { city: "Dubai", offset: () => 4 },
+];
+
+/**
+ * The two studios as the Work with us landing page draws them: a small dial
+ * whose hands show the hour, then the city and its time (styled by .wwu-* in
+ * globals.css). Filled by an effect, like StudioClocks.
+ */
+export function CityClocks({ className = "" }: { className?: string }) {
+  const [times, setTimes] = useState<(string | null)[]>(CITIES.map(() => null));
+  useEffect(() => {
+    const update = () => {
+      const now = new Date();
+      setTimes(CITIES.map((c) => clock(now, c.offset(now))));
+    };
+    update();
+    const id = setInterval(update, 10000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div role="group" aria-label="Local studio times" className={"wwu-zones " + className}>
+      {CITIES.map((c, i) => {
+        const time = times[i];
+        const [hour, minute] = time ? time.split(":").map(Number) : [0, 0];
+        const hands = time
+          ? ({ "--min": minute * 6 + "deg", "--hour": (hour % 12) * 30 + minute / 2 + "deg" } as React.CSSProperties)
+          : undefined;
+        return (
+          <span key={c.city} className="wwu-city">
+            <span className="wwu-clock" aria-hidden="true" style={hands} />
+            {c.city} <time dateTime={time ?? undefined}>{time ?? "--:--"}</time>
+          </span>
+        );
+      })}
+    </div>
+  );
+}

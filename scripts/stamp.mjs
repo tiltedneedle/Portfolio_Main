@@ -45,6 +45,7 @@ const PAGES = {
   "/portfolio": ["src/lib/published.json"],
   "/careers": ["src/components/CareersPage.tsx"],
   "/book-demo": ["src/components/BookDemoPage.tsx"],
+  "/apply": ["src/lib/work-with-us.ts"],
   "/apply/*": ["src/lib/apply-data.ts"],
 };
 

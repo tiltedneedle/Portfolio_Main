@@ -76,7 +76,10 @@ const ONE_HOST =
 // subdomain's catch-all must leave the three funnel paths alone, or it
 // would send /enquiry to the question before the rewrite could serve it.
 // It leaves /_next and the site's files alone too: a page on the
-// subdomain loads its scripts, fonts and images from the same host.
+// subdomain loads its scripts, fonts and images from the same host. A file
+// is any path that ends in an extension, at any depth: since the pictures
+// moved into folders (/display, /logos, 2026-12-19), a rule that let only
+// top-level files through sent every picture on the subdomain to the page.
 const ON_APPLY = { has: [{ type: "host" as const, value: APPLY_HOST }] };
 const APPLY_REWRITES = [
   { source: "/", destination: "/apply", ...ON_APPLY },
@@ -86,7 +89,7 @@ const APPLY_REWRITES = [
 const APPLY_REDIRECTS = [
   { source: "/apply", destination: APPLY_URL + "/enquiry", permanent: true, ...ON_APPLY },
   {
-    source: "/:path((?!enquiry$|referral$|_next/|api/|[^/]+\\.[a-z0-9]+$).+)",
+    source: "/:path((?!enquiry$|referral$|_next/|api/|.*\\.[a-z0-9]+$).+)",
     destination: APPLY_URL,
     permanent: true,
     ...ON_APPLY,
