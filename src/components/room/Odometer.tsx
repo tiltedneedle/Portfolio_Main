@@ -25,7 +25,7 @@ import { groupDigits } from "@/lib/digits";
  *
  * Reduced motion never winds it back. Decorative: the reels are aria-hidden,
  * because a screen reader would read "0 1 2 3 4 5 6 7 8 9" thirty times. The
- * caller says the number in words.
+ * caller says the number as text, as OdometerFigure (below) does.
  */
 const TURNS = 3;
 // A reel is one line of text a digit deep, not thirty elements: on the home
@@ -80,5 +80,23 @@ export function Odometer({ value, className = "", now = false }: { value: number
         );
       })}
     </span>
+  );
+}
+
+/**
+ * A figure seen and heard. The reels and the marks either side of them ($, +)
+ * are for the eye; a screen reader gets the same figure once, as text made
+ * from the same number, so what is heard cannot fall behind what is shown.
+ */
+export function OdometerFigure({ value, before = "", after = "", className = "" }: { value: number; before?: string; after?: string; className?: string }) {
+  return (
+    <>
+      <span className="sr-only">{before + groupDigits(value) + after}</span>
+      <span aria-hidden="true" className={"display tabular flex " + className}>
+        {before ? <span className="odo-sep text-[color:var(--ink-mid)]">{before}</span> : null}
+        <Odometer value={value} />
+        {after ? <span className="odo-sep text-[color:var(--ink-mid)]">{after}</span> : null}
+      </span>
+    </>
   );
 }

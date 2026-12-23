@@ -1,7 +1,7 @@
 "use client";
 
 import { m, useReducedMotion } from "framer-motion";
-import { Odometer } from "@/components/room/Odometer";
+import { OdometerFigure } from "@/components/room/Odometer";
 import { CutLink } from "@/components/room/CutLink";
 import { AmbientVideo } from "@/components/room/AmbientVideo";
 import { EASE_OUT_EXPO, SETTLED, lifted } from "@/lib/design-tokens";
@@ -52,31 +52,21 @@ export function TitleCard() {
 
         <m.div {...rise} className="mt-20 grid grid-cols-1 divide-y divide-[color:var(--rule)] border-y border-[color:var(--rule)] lg:grid-cols-3 lg:divide-x lg:divide-y-0 md:mt-28">
           <div className="py-8 sm:py-10 lg:pr-8">
-            <span className="display tabular flex items-baseline text-[clamp(38px,3.8vw,68px)] leading-none">
-              <Odometer value={5000000000} />
-              <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
-            </span>
+            <OdometerFigure value={5000000000} after="+" className="items-baseline text-[clamp(38px,3.8vw,68px)] leading-none" />
             <span className="mono mt-4 block text-[13px] tracking-widest text-[color:var(--ink-soft)]">
               Organic views
             </span>
           </div>
 
           <div className="py-8 sm:py-10 lg:px-8">
-            <span className="display tabular flex items-baseline text-[clamp(38px,3.8vw,68px)] leading-none">
-              <span className="odo-sep text-[color:var(--ink-mid)]">$</span>
-              <Odometer value={500000000} />
-              <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
-            </span>
+            <OdometerFigure value={500000000} before="$" after="+" className="items-baseline text-[clamp(38px,3.8vw,68px)] leading-none" />
             <span className="mono mt-4 block text-[13px] tracking-widest text-[color:var(--ink-soft)]">
               Client sales supported
             </span>
           </div>
 
           <div className="py-8 sm:py-10 lg:pl-8">
-            <span className="display tabular flex items-baseline text-[clamp(38px,3.8vw,68px)] leading-none">
-              <Odometer value={11} />
-              <span className="odo-sep text-[color:var(--ink-mid)]">+</span>
-            </span>
+            <OdometerFigure value={11} after="+" className="items-baseline text-[clamp(38px,3.8vw,68px)] leading-none" />
             <span className="mono mt-4 block text-[13px] tracking-widest text-[color:var(--ink-soft)]">
               Flagship clients
             </span>
