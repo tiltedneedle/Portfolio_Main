@@ -5,8 +5,7 @@ import type { Insights } from "@/lib/track/store";
 import { nameEvent } from "./names";
 
 const NOTABLE = new Set([
-  "work-with-us-sent",
-  "work-with-us-handed-off",
+  "work-with-us-booking",
   "enquiry-sent",
   "referral-sent",
   "enquiry-handed-off",

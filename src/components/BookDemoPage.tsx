@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { OdometerFigure } from "@/components/room/Odometer";
+import { CALENDLY } from "@/lib/calendly";
 
 const expectations = [
   "A deep dive into your brand goals and challenges",
@@ -20,9 +21,8 @@ const details = [
 
 // Calendly takes its colours from the URL, so the embed sits in the room
 // instead of opening a white window in it.
-const CALENDLY_BASE = "https://calendly.com/editor-novasma/30min";
 const CALENDLY_URL =
-  CALENDLY_BASE +
+  CALENDLY +
   "?hide_event_type_details=1&hide_gdpr_banner=1&background_color=141416&text_color=f2efe9&primary_color=e2422b";
 
 /** Book a demo: the call sheet. */
@@ -95,7 +95,7 @@ export function BookDemoPage() {
                   {schedulerFailed ? (
                     <p className="px-8 text-center text-[15px] text-[color:var(--ink-mid)]">
                       The scheduler did not load.{" "}
-                      <a href={CALENDLY_BASE} target="_blank" rel="noopener noreferrer" className="underline-draw text-[color:var(--ink)]">
+                      <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="underline-draw text-[color:var(--ink)]">
                         Open it in a new tab <span aria-hidden="true">&#8599;</span>
                       </a>
                     </p>

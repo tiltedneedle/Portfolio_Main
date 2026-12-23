@@ -310,14 +310,14 @@ export async function analyse(opts: InsightOpts) {
   };
 
   /* the enquiry funnel: Work with us is one page with its form on it (since
-     2026-12-23). "Sent it" counts an enquiry handed to the visitor's email
-     app too: that is the send where the site has no mail service. */
+     2026-12-23), and its button goes on to Calendly. The last step is that
+     press; whether a time was picked is for Calendly to say. */
   const reached = (pred: (s: Session) => boolean) => list.filter(pred).length;
   const funnel = [
     { label: "Visits", count: list.length },
     { label: "Saw Work with us", count: reached((s) => s.views.some((v) => v.path === "/apply")) },
     { label: "Started the form", count: reached((s) => s.events.includes("work-with-us-started")) },
-    { label: "Sent it", count: reached((s) => s.events.some((e) => e === "work-with-us-sent" || e === "work-with-us-handed-off")) },
+    { label: "Went to book", count: reached((s) => s.events.includes("work-with-us-booking")) },
   ];
 
   const tally = (keys: string[]) =>
