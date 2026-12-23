@@ -3,7 +3,8 @@ import { films } from "@/lib/films";
 import { organizationSchema } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/site";
 import { applyUrl } from "@/lib/apply-host";
-import { ENQUIRY, PRICE_LINE, REFERRAL } from "@/lib/apply-data";
+import { ENQUIRY, REFERRAL } from "@/lib/apply-data";
+import { LANDING } from "@/lib/work-with-us";
 
 /**
  * /llms.txt: the site in plain text for language-model crawlers, in the
@@ -56,7 +57,7 @@ export function GET() {
     "",
     "## Work with us",
     "",
-    `- [Work with us](${applyUrl()}): ${PRICE_LINE}`,
+    `- [Work with us](${applyUrl()}): ${LANDING.description}`,
     `- [Enquiry](${applyUrl("enquiry")}): ${ENQUIRY.lead}`,
     `- [Get a referral](${applyUrl("referral")}): ${REFERRAL.lead}`,
     "",

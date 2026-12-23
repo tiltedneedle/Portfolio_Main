@@ -11,6 +11,8 @@ const SUBJECTS: Record<string, string> = {
   // and the referral request from someone whose budget does not.
   enquiry: "New enquiry (apply) — Tilted Needle",
   referral: "Referral request — Tilted Needle",
+  // The Work with us landing page: name, email, and an optional company and message.
+  work: "New enquiry (Work with us) — Tilted Needle",
 };
 
 // Longest value we'll accept per field, and the overall body cap.

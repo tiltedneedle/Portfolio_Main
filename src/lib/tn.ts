@@ -15,7 +15,7 @@ export const DOORS = [
   { key: "story", href: "/story", label: "The Story", note: "From London to the World." },
   { key: "services", href: "/services", label: "Our Services", note: "What We Do." },
   { key: "work", href: "/work", label: "Our Work", note: "Eight films" },
-  { key: "apply", href: "/apply", label: "Work With Us", note: "One question first" },
+  { key: "apply", href: "/apply", label: "Work With Us", note: "Your turn." },
 ] as const;
 
 export type DoorKey = (typeof DOORS)[number]["key"];

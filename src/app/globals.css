@@ -830,6 +830,564 @@ html[data-wipe="in"] .cut-cue {
   }
 }
 
+/* ============================================================ work with us
+   The studio's landing page (TiltedNeedle.html, 2026-12-23) as /apply: its
+   sizes, colours and breakpoints, in the site's faces and under its top bar.
+   Unlayered like the rest of this file, so the fields' own focus ring wins
+   over the site's :focus-visible outline. */
+
+.wwu {
+  /* The site's fixed top bar and its page margins, which this page sits in. */
+  --wwu-bar: 4rem;
+  --wwu-pad: 1.25rem;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--wwu-bar);
+  color: var(--ink); /* the landing page's text is full ink; the site's body is ink-soft */
+}
+.wwu-wrap {
+  flex: 1;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--wwu-pad);
+  display: flex;
+  flex-direction: column;
+}
+.wwu-hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.27fr) minmax(23rem, 1fr);
+  gap: clamp(2.5rem, 7.4vw, 7.6rem);
+  padding-block: clamp(2.15rem, 4.3svh, 6.5rem);
+  align-items: center;
+}
+
+.wwu-intro {
+  min-width: 0;
+  container-type: inline-size;
+}
+.wwu-zones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2.25rem;
+  margin-bottom: clamp(1.1rem, 3.4cqi, 1.75rem);
+}
+.wwu-city {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 500 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  color: #b6b3ae;
+}
+.wwu-city time {
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.wwu-clock {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.05rem;
+  border: 1px solid #bab9b4;
+  border-radius: 50%;
+}
+.wwu-clock::before,
+.wwu-clock::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 1px;
+  height: 37%;
+  background: var(--ink);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotate(var(--min, 0deg));
+}
+.wwu-clock::after {
+  height: 26%;
+  transform: translateX(-50%) rotate(var(--hour, 70deg));
+}
+
+.wwu-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 9vw, 7.5rem); /* a browser without container units */
+  font-size: 17.75cqi;
+}
+.wwu-h1 > span {
+  display: block;
+  white-space: nowrap;
+}
+.wwu-h1 em {
+  display: block;
+  margin-left: -0.015em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-transform: none;
+  font-size: clamp(3.2rem, 9.6vw, 8rem);
+  font-size: 18.9cqi;
+}
+.wwu-period {
+  color: var(--tally-ink, #f15442);
+}
+.wwu-lead {
+  margin-top: clamp(1.2rem, 3.85cqi, 1.85rem);
+  max-width: 32em;
+  font-size: clamp(1.04rem, 3.28cqi, 1.31rem);
+  letter-spacing: -0.012em;
+  line-height: 1.53;
+  color: #bfbdb8;
+  text-wrap: pretty;
+}
+.wwu-lead strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.wwu-panel {
+  min-width: 0;
+  padding: clamp(1.7rem, min(3vw, 4svh), 2.9rem);
+  border: 1px solid #ffffff26;
+  border-radius: 1.05rem;
+  background: linear-gradient(120deg, #1d1d1c, #171717 70%);
+  box-shadow: 0 18px 70px -44px #0009;
+  scroll-margin-top: 6rem;
+}
+.wwu-titleline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(1.36rem, 2.6svh, 2.1rem);
+}
+.wwu-titleline h2 {
+  font-size: clamp(1.92rem, 2.55vw, 2.45rem);
+  font-weight: 550;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+/* A camera's record lamp in its viewfinder corners. */
+.wwu-rec {
+  --tick: linear-gradient(#b9b6b1 0 0);
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.45rem;
+  background:
+    var(--tick) top left,
+    var(--tick) top right,
+    var(--tick) bottom left,
+    var(--tick) bottom right,
+    var(--tick) top left,
+    var(--tick) top right,
+    var(--tick) bottom left,
+    var(--tick) bottom right;
+  background-size:
+    7px 1px,
+    7px 1px,
+    7px 1px,
+    7px 1px,
+    1px 7px,
+    1px 7px,
+    1px 7px,
+    1px 7px;
+  background-repeat: no-repeat;
+}
+.wwu-rec i {
+  display: block;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: var(--tally-ink, #f15442);
+  box-shadow: 0 0 9px #ff624344;
+}
+
+.wwu-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2svh, 1.55rem);
+}
+.wwu-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+}
+.wwu-field label {
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+.wwu-field label span {
+  margin-left: 0.22rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #a6a5a2;
+}
+.wwu-field label span::before {
+  content: "(";
+}
+.wwu-field label span::after {
+  content: ")";
+}
+.wwu-field input,
+.wwu-field textarea,
+.wwu-copytext {
+  width: 100%;
+  min-width: 0;
+  padding: 0.77rem 0.97rem;
+  border: 1px solid #3b3b39;
+  border-radius: 0.42rem;
+  background: #121212;
+  color: var(--ink);
+  line-height: 1.35;
+  caret-color: #fff;
+  outline: none;
+  box-shadow: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.wwu-field input {
+  height: clamp(2.85rem, 5.25svh, 3.45rem);
+}
+.wwu-field textarea {
+  resize: vertical;
+  min-height: 5.35rem;
+  height: clamp(5.35rem, 9.5svh, 7.5rem);
+}
+.wwu-field input::placeholder,
+.wwu-field textarea::placeholder {
+  color: #858582;
+  opacity: 1;
+}
+.wwu-field input:hover,
+.wwu-field textarea:hover {
+  border-color: #595855;
+}
+.wwu-field input:focus,
+.wwu-field textarea:focus,
+.wwu-copytext:focus {
+  background: #141413;
+  border-color: #dbd8cf;
+  outline: none;
+  box-shadow: 0 0 0 2px #ffffff0e;
+}
+.wwu-field input:user-invalid,
+.wwu-field textarea:user-invalid {
+  border-color: #f68272;
+}
+.wwu-primary {
+  width: 100%;
+  min-height: clamp(3.05rem, 6svh, 3.75rem);
+  margin-top: 0.38rem;
+  padding: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.42rem;
+  background: var(--ink);
+  color: #131313;
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.wwu-primary:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+.wwu-primary:active {
+  transform: translateY(0);
+}
+.wwu-primary:disabled {
+  opacity: 0.72;
+  cursor: progress;
+}
+.wwu-direct {
+  margin-top: 1.15rem;
+  text-align: center;
+  font-size: 0.92rem;
+  color: #9f9e9a;
+}
+.wwu-direct a,
+.wwu-quiet {
+  color: #d9d7d2;
+  text-decoration: underline;
+  text-decoration-color: #777;
+  text-underline-offset: 0.22rem;
+}
+.wwu-direct a:hover,
+.wwu-quiet:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+.wwu-error {
+  font-size: 0.95rem;
+  color: #ffaba0;
+}
+.wwu-confirmation {
+  min-height: 23rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  outline: none;
+}
+.wwu-confirmation h3 {
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+.wwu-confirmation p {
+  margin-block: 0.7rem 1.4rem;
+  overflow-wrap: anywhere;
+  color: #b6b3ae;
+}
+.wwu-quiet {
+  display: block;
+  margin-inline: auto;
+  padding: 0.8rem 0;
+  background: transparent;
+  font-size: 0.94rem;
+}
+.wwu-copytext {
+  height: 8rem;
+  color: #ccc;
+}
+
+.wwu-clients {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 4vw, 4.75rem);
+  padding-block: clamp(1.25rem, 2.3svh, 3.65rem);
+  border-top: 1px solid #ffffff21;
+}
+.wwu-clients h2 {
+  font: 500 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #a6a49f;
+}
+.wwu-logos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1%;
+}
+.wwu-logos img {
+  width: var(--w);
+  min-width: 0;
+  height: auto;
+  max-height: clamp(2.75rem, 6.4svh, 3.75rem);
+  object-fit: contain;
+  opacity: 0.68;
+  filter: grayscale(1);
+}
+
+@media (min-width: 768px) {
+  .wwu {
+    --wwu-bar: 76px;
+    --wwu-pad: 2.5rem;
+  }
+}
+/* A laptop's short screen: all of it, clients included, on the first screen. */
+@media (min-width: 1000px) and (max-height: 850px) {
+  .wwu-hero {
+    padding-block: clamp(1.4rem, 3.15svh, 2rem);
+  }
+  .wwu-intro {
+    max-width: 36rem;
+  }
+  .wwu-h1 {
+    font-size: min(17.75cqi, 6.12rem);
+  }
+  .wwu-h1 em {
+    font-size: min(18.9cqi, 6.5rem);
+  }
+  .wwu-lead {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+  .wwu-panel {
+    padding: clamp(1.45rem, 3.42svh, 1.85rem) 2.1rem;
+  }
+  .wwu-titleline {
+    margin-bottom: 1rem;
+  }
+  .wwu-form {
+    gap: clamp(0.74rem, 1.85svh, 1rem);
+  }
+  .wwu-field {
+    gap: 0.32rem;
+  }
+  .wwu-field input {
+    height: 2.7rem;
+  }
+  .wwu-field textarea {
+    height: 9.35svh;
+    min-height: 4.2rem;
+  }
+  .wwu-direct {
+    margin-top: 0.7rem;
+  }
+  .wwu-primary {
+    min-height: 2.85rem;
+    padding: 0.6rem;
+    margin-top: 0.2rem;
+  }
+  .wwu-clients {
+    padding-block: clamp(0.9rem, 2svh, 1.5rem);
+  }
+  .wwu-logos img {
+    max-height: clamp(2.5rem, 6svh, 3.2rem);
+  }
+}
+@media (max-width: 1080px) {
+  .wwu-hero {
+    gap: 4.5vw;
+    grid-template-columns: minmax(0, 1.2fr) minmax(22rem, 1fr);
+  }
+  .wwu-panel {
+    padding: 1.7rem;
+  }
+  .wwu-clients {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .wwu-logos {
+    width: 100%;
+  }
+}
+@media (max-width: 960px) and (min-width: 821px) {
+  .wwu-hero {
+    gap: 3.7vw;
+  }
+  .wwu-panel {
+    padding: 1.4rem;
+  }
+}
+/* One column: the landing page's own narrow measure, centred. */
+@media (max-width: 820px) {
+  .wwu-wrap {
+    max-width: calc(36rem + 2 * var(--wwu-pad));
+  }
+  .wwu-zones {
+    gap: 0.5rem 1.1rem;
+  }
+  .wwu-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 2.6rem;
+    gap: 2.65rem;
+  }
+  .wwu-h1 {
+    font-size: 17.85cqi;
+  }
+  .wwu-h1 em {
+    font-size: 19.5cqi;
+  }
+  .wwu-lead {
+    font-size: clamp(1rem, 3.7cqi, 1.18rem);
+  }
+  .wwu-panel {
+    padding: clamp(1.35rem, 5.8vw, 2rem);
+    border-radius: 0.85rem;
+  }
+  .wwu-titleline h2 {
+    font-size: 2rem;
+  }
+  .wwu-form {
+    gap: 1.2rem;
+  }
+  .wwu-field {
+    gap: 0.43rem;
+  }
+  .wwu-clients {
+    flex-direction: column;
+    gap: 1.7rem;
+    padding-block: 2.3rem 3rem;
+  }
+  .wwu-logos {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.7rem 2rem;
+    justify-items: center;
+  }
+  .wwu-logos img {
+    width: var(--w-phone, min(90%, 7rem));
+    height: 2.9rem;
+  }
+}
+@media (max-width: 520px) {
+  .wwu-hero {
+    padding-block: 2.2rem;
+    gap: 2.25rem;
+  }
+  .wwu-panel {
+    padding: 1.32rem;
+  }
+  .wwu-titleline {
+    margin-bottom: 1.3rem;
+  }
+  .wwu-field label {
+    font-size: 0.91rem;
+  }
+  .wwu-field label span {
+    font-size: 0.79rem;
+  }
+  .wwu-direct {
+    font-size: 0.875rem;
+  }
+  .wwu-clients h2 {
+    font-size: 0.75rem;
+    letter-spacing: 0.065em;
+  }
+  .wwu-logos {
+    gap: 1.45rem 1.2rem;
+  }
+}
+@media (max-width: 410px) {
+  .wwu-field textarea {
+    min-height: 5.6rem;
+  }
+}
+@media (max-width: 360px) {
+  .wwu-hero {
+    gap: 1.85rem;
+  }
+  .wwu-panel {
+    padding: 1.05rem;
+  }
+  .wwu-titleline h2 {
+    font-size: 1.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wwu-panel,
+  .wwu-panel * {
+    transition: none;
+  }
+}
+
 /* ============================================================ no scripting */
 
 @media (scripting: none) {

@@ -4,7 +4,16 @@ import { fmtDur, fmtInt, fmtWhen } from "@/lib/track/format";
 import type { Insights } from "@/lib/track/store";
 import { nameEvent } from "./names";
 
-const NOTABLE = new Set(["enquiry-sent", "referral-sent", "enquiry-handed-off", "referral-handed-off", "film-play", "case-deck-drag"]);
+const NOTABLE = new Set([
+  "work-with-us-sent",
+  "work-with-us-handed-off",
+  "enquiry-sent",
+  "referral-sent",
+  "enquiry-handed-off",
+  "referral-handed-off",
+  "film-play",
+  "case-deck-drag",
+]);
 
 /** The latest visits, newest first, each with its path and a way to replay it. */
 export function Sessions({ rows, now, query }: { rows: Insights["recent"]; now: number; query: string }) {

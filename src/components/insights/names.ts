@@ -36,6 +36,13 @@ const KNOWN: Record<string, string> = {
   logo: "Logo",
   "footer-logo": "Footer · logo",
   "bar-book-demo": "Top bar · Book a demo",
+  "apply-send": "Work with us · Send enquiry",
+  "apply-open-email": "Work with us · Open email app",
+  "apply-copy": "Work with us · Copy details",
+  "apply-edit": "Work with us · Edit details",
+  "apply-again": "Work with us · Send another enquiry",
+  "apply-email": "Work with us · email",
+  // The budget question Work with us asked until 2026-12-23.
   "apply-yes": "Yes, it is within budget",
   "apply-no": "No, it is not",
   "apply-enquiry-back": "Enquiry form · back",
@@ -118,6 +125,10 @@ export function nameTarget(t: string) {
 /** A named moment ("enquiry-sent") in words. */
 export function nameEvent(e: string) {
   const map: Record<string, string> = {
+    "work-with-us-started": "Started the Work with us form",
+    "work-with-us-sent": "Sent the Work with us enquiry",
+    "work-with-us-handed-off": "Work with us enquiry handed to email",
+    "work-with-us-error": "Work with us enquiry refused or lost",
     "enquiry-sent": "Sent the enquiry",
     "referral-sent": "Sent the referral",
     "enquiry-handed-off": "Enquiry handed to email",

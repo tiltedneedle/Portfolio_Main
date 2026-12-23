@@ -66,9 +66,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // The apply funnel, on its own host (lib/apply-host). A Domain property
     // in Search Console covers every subdomain, so one sitemap may list it.
+    // The landing page keeps its words apart from the two older forms.
     ...["", "/enquiry", "/referral"].map((step) => ({
       url: APPLY_URL + step,
-      ...dated("/apply/*"),
+      ...dated(step ? "/apply/*" : "/apply"),
       changeFrequency: "yearly" as const,
       priority: 0.5,
     })),

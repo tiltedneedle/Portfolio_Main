@@ -47,6 +47,7 @@ const PAGES = {
   "/case-studies": ["src/app/(site)/case-studies/page.tsx", "src/lib/films.ts", "src/lib/case-studies-data.ts", "src/lib/testimonials.ts"],
   "/careers": ["src/components/CareersPage.tsx"],
   "/book-demo": ["src/components/BookDemoPage.tsx"],
+  "/apply": ["src/lib/work-with-us.ts"],
   "/apply/*": ["src/lib/apply-data.ts"],
 };
 

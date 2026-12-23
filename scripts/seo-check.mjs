@@ -144,7 +144,8 @@ say(dup.length === 0, "every title is its own", dup.map(([t, ps]) => t + ": " + 
 
 const home = await get("/");
 const h1 = text((home.body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "");
-say(h1 === "Cut for the scroll.", "home h1 reads as words without layout", h1);
+// The redesign's home headline (the PDF copy, 2026-12-08).
+say(h1 === "A Global Growth Partner.", "home h1 reads as words without layout", h1);
 
 const nf = await get("/no-such-page");
 const nfRobots = metas(nf.body, "robots");

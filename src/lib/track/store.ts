@@ -309,14 +309,15 @@ export async function analyse(opts: InsightOpts) {
       .sort((a, b) => b.count - a.count),
   };
 
-  /* the enquiry funnel */
+  /* the enquiry funnel: Work with us is one page with its form on it (since
+     2026-12-23). "Sent it" counts an enquiry handed to the visitor's email
+     app too: that is the send where the site has no mail service. */
   const reached = (pred: (s: Session) => boolean) => list.filter(pred).length;
   const funnel = [
     { label: "Visits", count: list.length },
     { label: "Saw Work with us", count: reached((s) => s.views.some((v) => v.path === "/apply")) },
-    { label: "Answered the question", count: reached((s) => s.views.some((v) => v.clicks.some((c) => c.target === "apply-yes" || c.target === "apply-no"))) },
-    { label: "Opened a form", count: reached((s) => s.views.some((v) => v.path === "/apply/enquiry" || v.path === "/apply/referral")) },
-    { label: "Sent it", count: reached((s) => s.events.some((e) => e === "enquiry-sent" || e === "referral-sent")) },
+    { label: "Started the form", count: reached((s) => s.events.includes("work-with-us-started")) },
+    { label: "Sent it", count: reached((s) => s.events.some((e) => e === "work-with-us-sent" || e === "work-with-us-handed-off")) },
   ];
 
   const tally = (keys: string[]) =>

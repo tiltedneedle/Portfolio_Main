@@ -520,8 +520,7 @@ class Visit {
     }
     if (p === "/work") return this.read(this.r(0.15, 0.7));
     if (p.startsWith("/film/")) return this.read(this.r(0.3, 0.9));
-    if (p === "/apply") return this.read(this.r(0, 0.3));
-    if (p === "/apply/enquiry" || p === "/apply/referral") {
+    if (p === "/apply" || p === "/apply/enquiry" || p === "/apply/referral") {
       // Looks the form over, field by field, and types nothing.
       await this.read(this.r(0.2, 0.7));
       if (!this.mobile) {
@@ -577,7 +576,8 @@ class Visit {
       if (k === "menu") return this.go(this.pick(["work", "services", "cases"]));
       return this.click(`[data-track="story-${k}"]`);
     }
-    if (p === "/apply") return this.click(this.chance(0.65) ? '[data-track="apply-yes"]' : '[data-track="apply-no"]');
+    // Work with us is the end of the road: its form is on the page, and a
+    // simulated visitor never types into it or sends it.
     return false;
   }
 }
