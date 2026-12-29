@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { m, useReducedMotion } from "framer-motion";
-import { Mail, MonitorPlay, Scissors, Target, Users, Video, type LucideIcon } from "lucide-react";
 import { StudioClocks } from "@/components/room/Readouts";
-import { BRIEF_SERVICES, TIMELINE } from "@/lib/site-copy";
-import type { ServiceIconName } from "@/lib/services-data";
+import { STUDIO, TIMELINE } from "@/lib/about-copy";
+import { LOOKS } from "@/lib/examples";
+import { CAPABILITIES } from "@/lib/home-copy";
+import { useReduced } from "@/lib/use-reduced";
 import { cn } from "@/lib/utils";
 
 /* Every reel is drawn in container units (cqw): the card can be 104px wide
@@ -14,18 +14,20 @@ import { cn } from "@/lib/utils";
    room, a reel is a lit thing in the dark: warm white on near black, the
    lamp red only for what is live. */
 
-/* ------------------------------------------------------------- our work */
+/* ----------------------------------------------------------------- work */
 
-export type FeedItem = { thumb: string; handle: string; platform: string };
+/** One frame of the feed: a published film's still, whose it is, and where it ran. */
+export type FeedItem = { thumb: string; client: string; platform: string };
 
 const FEED_MS = 2400;
 
 /**
  * A phone's feed: real stills from the published work, swiped up one after
- * another, with the progress marks a story shows along the top.
+ * another, each with its name on it, and the progress marks a story shows
+ * along the top.
  */
 export function WorkReel({ items }: { items: FeedItem[] }) {
-  const reduced = useReducedMotion();
+  const reduced = useReduced();
   const [i, setI] = useState(0);
   const [snap, setSnap] = useState(false);
   const n = items.length;
@@ -59,7 +61,11 @@ export function WorkReel({ items }: { items: FeedItem[] }) {
       >
         {frames.map((f, k) => (
           <div key={k} className="relative h-full w-full shrink-0">
-            <Image src={f.thumb} alt="" fill sizes="(max-width: 768px) 30vw, 16vw" className="object-cover" loading={k < 2 ? "eager" : "lazy"} />
+            <Image src={f.thumb} alt="" fill sizes="(max-width: 640px) 28vw, (max-width: 768px) 30vw, 16vw" className="object-cover" loading={k < 2 ? "eager" : "lazy"} />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(0,0,0,0.82)] to-transparent px-[6cqw] pb-[7cqw] pt-[24cqw]">
+              <p className="truncate text-[7.6cqw] font-semibold leading-tight text-[color:var(--ink)]">{f.client}</p>
+              <p className="mt-[1.5cqw] font-[family-name:var(--font-mono)] text-[5cqw] uppercase tracking-[0.1em] text-[color:var(--ink-soft)]">{f.platform}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -82,54 +88,27 @@ export function WorkReel({ items }: { items: FeedItem[] }) {
         ))}
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(0,0,0,0.82)] to-transparent px-[6cqw] pb-[7cqw] pt-[24cqw]">
-        <p className="flex items-center gap-[2.5cqw] font-[family-name:var(--font-mono)] text-[4.6cqw] uppercase tracking-[0.12em] text-[color:var(--ink)]">
-          <span className="lamp !h-[2.6cqw] !w-[2.6cqw]" />
-          Live
-        </p>
-        <p className="mt-[2cqw] truncate text-[7.2cqw] font-semibold leading-tight text-[color:var(--ink)]">@{items[shown]?.handle}</p>
-        <p className="mt-[1.5cqw] font-[family-name:var(--font-mono)] text-[5cqw] uppercase tracking-[0.1em] text-[color:var(--ink-soft)]">
-          {items[shown]?.platform}
-        </p>
-      </div>
       <style>{`@keyframes feed-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
     </div>
   );
 }
 
-/* --------------------------------------------------------- our services */
-
-export type ServiceFace = {
-  slug: string;
-  title: string;
-  tagline: string;
-  icon: ServiceIconName;
-};
-
-const BRIEF_ICONS: Record<string, LucideIcon> = {
-  "short-form": Video,
-  "long-form": MonitorPlay,
-  paid: Target,
-  influencer: Users,
-  clipping: Scissors,
-  "email-sms": Mail,
-};
+/* ------------------------------------------------------------- services */
 
 const TURN_MS = 2600;
 
 /**
  * A box on a turntable, the reference site's turning can as what the
- * studio does: a quarter turn every few seconds, a service on each side.
- * The brief has six services and a box has four sides, so the side that is
- * round the back, out of sight, takes the next service before it comes
- * round: all six go by, and only one side is ever square to the eye, as
- * small as the card it sits in. Faces alternate the room's dark and its
- * warm white.
+ * studio does: a quarter turn every few seconds, one of the three things it
+ * does on each side. A box has four sides, so the side that is round the
+ * back, out of sight, takes the next one before it comes round: only one
+ * side is ever square to the eye, as small as the card it sits in. Each side
+ * is a frame from a shoot, with what it shows named at its foot.
  */
 export function ServicesReel() {
-  const reduced = useReducedMotion();
+  const reduced = useReduced();
   const [step, setStep] = useState(0);
-  const all = BRIEF_SERVICES;
+  const all = CAPABILITIES;
   const n = all.length;
 
   useEffect(() => {
@@ -150,28 +129,23 @@ export function ServicesReel() {
             const ahead = (((side - step) % 4) + 4) % 4;
             const k = (((step + (ahead === 3 ? -1 : ahead)) % n) + n) % n;
             const f = all[k];
-            const Icon = BRIEF_ICONS[f.key] ?? Video;
-            const light = k % 2 === 1;
             return (
               <div
                 key={side}
-                className={cn(
-                  "absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[var(--r-reel)] p-[8cqw] [backface-visibility:hidden]",
-                  light
-                    ? "bg-[color:var(--ink)] text-[color:var(--stage)]"
-                    : "bg-[#17171a] text-[color:var(--ink)] shadow-[inset_0_0_0_1px_rgba(242,239,233,0.14)]",
-                )}
+                className="absolute inset-0 overflow-hidden rounded-[var(--r-reel)] bg-[#17171a] text-[#f2efe9] [backface-visibility:hidden]"
                 style={{
                   transform: `rotateY(${90 * side}deg) translateZ(50cqw)`,
                 }}
               >
-                <div className="flex items-start justify-between">
-                  <Icon aria-hidden="true" strokeWidth={1.5} className="h-[19cqw] w-[19cqw]" />
-                  <span className="font-[family-name:var(--font-mono)] text-[5cqw] tracking-[0.1em] opacity-70">
-                    0{k + 1}/0{n}
-                  </span>
+                {/* all three on every side, so the next is loaded before it is wanted */}
+                {all.map((c, j) => (
+                  <Image key={c.key} src={LOOKS[c.key].src} alt="" fill sizes="(max-width: 768px) 34vw, 200px" style={{ objectPosition: LOOKS[c.key].keep }} className={cn("object-cover", j !== k && "invisible")} />
+                ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.9)] via-[rgba(0,0,0,0.12)_58%] to-transparent" />
+                <div className="absolute inset-x-[8cqw] bottom-[max(12cqw,24px)]">
+                  <p className="face text-[17cqw] leading-[0.88]">{f.title}</p>
+                  <p className="mt-[4cqw] text-[7.4cqw] leading-[1.26] opacity-85">{f.line}</p>
                 </div>
-                <p className="face text-[17cqw] leading-[0.88] [text-wrap:balance]">{f.title}</p>
               </div>
             );
           })}
@@ -181,11 +155,9 @@ export function ServicesReel() {
   );
 }
 
-/* ------------------------------------------------------------- the story */
+/* ---------------------------------------------------------------- about */
 
 const STORY_MS = 2600;
-// The brief's own label for the section the timeline is from (1.2).
-const STORY_LABEL = "Our Story";
 
 /**
  * The story on a card: London in 2023, Dubai in 2024, the world today, a
@@ -193,7 +165,7 @@ const STORY_LABEL = "Our Story";
  * clocks at the foot, running.
  */
 export function StoryReel() {
-  const reduced = useReducedMotion();
+  const reduced = useReduced();
   const [at, setAt] = useState(0);
   const n = TIMELINE.length;
 
@@ -205,8 +177,8 @@ export function StoryReel() {
 
   return (
     <div className="reel h-full w-full [container-type:inline-size]">
-      <div className="flex h-full flex-col p-[8cqw]">
-        <p className="font-[family-name:var(--font-mono)] text-[4.8cqw] uppercase tracking-[0.14em] text-[color:var(--ink-mid)]">{STORY_LABEL}</p>
+      <div className="flex h-full flex-col p-[8cqw] pb-[max(9cqw,21px)]">
+        <p className="font-[family-name:var(--font-mono)] text-[4.8cqw] uppercase tracking-[0.14em] text-[color:var(--ink-mid)]">{STUDIO.story.label}</p>
         <ol className="relative mt-[8cqw] flex flex-1 flex-col justify-between pl-[9cqw]">
           {/* the line, and how far down it the story has come */}
           <span className="absolute bottom-[3cqw] left-[1.6cqw] top-[3cqw] w-[0.8cqw] rounded-full bg-[rgba(242,239,233,0.14)]" />
@@ -228,7 +200,7 @@ export function StoryReel() {
                 <p
                   className={cn(
                     "face text-[19cqw] leading-[0.86] transition-colors duration-500",
-                    on ? "text-[color:var(--ink)]" : "text-[color:var(--ink-faint)]",
+                    on ? "text-[color:var(--ink)]" : "text-[color:var(--ink-mid)]",
                   )}
                 >
                   {s.year}
@@ -236,7 +208,7 @@ export function StoryReel() {
                 <p
                   className={cn(
                     "mt-[1.5cqw] font-[family-name:var(--font-mono)] text-[4.8cqw] uppercase tracking-[0.12em] transition-colors duration-500",
-                    on ? "text-[color:var(--ink-soft)]" : "text-[color:var(--ink-faint)]",
+                    on ? "text-[color:var(--ink-soft)]" : "text-[color:var(--ink-mid)]",
                   )}
                 >
                   {s.place}
@@ -246,107 +218,22 @@ export function StoryReel() {
           })}
         </ol>
         <div className="mt-[8cqw] border-t border-[rgba(242,239,233,0.14)] pt-[5cqw]">
-          <StudioClocks className="block text-[4.6cqw] [&>span]:ml-0 [&>span]:mr-[4cqw]" />
+          <StudioClocks className="block text-[4.6cqw] [&>span]:mr-[4cqw]" />
         </div>
       </div>
     </div>
   );
 }
 
-/* --------------------------------------------------------- case studies */
-
-export type CaseCard = {
-  slug: string;
-  client: string;
-  figure: string;
-  rest: string;
-};
-
-const DEAL_MS = 2900;
-
-// Where each card sits by its place in the deck: top, second, third.
-const SEATS = [
-  { x: "0%", y: "0%", rotate: -2, scale: 1, opacity: 1 },
-  { x: "7%", y: "3.5%", rotate: 5, scale: 0.96, opacity: 1 },
-  { x: "-6%", y: "6.5%", rotate: -6, scale: 0.92, opacity: 1 },
-];
-const HIDDEN = { x: "-6%", y: "6.5%", rotate: -6, scale: 0.9, opacity: 0 };
-
-/**
- * A deck of results, dealt: every few seconds the top card is flicked off
- * to the left and goes to the bottom, and the next figure is on top.
- */
-export function CasesReel({ cards }: { cards: CaseCard[] }) {
-  const reduced = useReducedMotion();
-  const [top, setTop] = useState(0);
-  const n = cards.length;
-
-  useEffect(() => {
-    if (reduced || n < 2) return;
-    const t = setInterval(() => setTop((v) => (v + 1) % n), DEAL_MS);
-    return () => clearInterval(t);
-  }, [reduced, n]);
-
-  return (
-    <div className="relative h-full w-full [container-type:inline-size]">
-      {cards.map((c, k) => {
-        const rank = (k - top + n) % n;
-        const leaving = rank === n - 1;
-        const seat = rank < SEATS.length ? SEATS[rank] : HIDDEN;
-        const light = k % 2 === 1;
-        return (
-          <m.div
-            key={c.slug}
-            className={cn(
-              "absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[var(--r-reel)] p-[8cqw]",
-              "shadow-[0_0_0_1px_rgba(242,239,233,0.14),0_18px_30px_-18px_rgba(0,0,0,0.9)]",
-              light ? "bg-[color:var(--ink)] text-[color:var(--stage)]" : "bg-[#17171a] text-[color:var(--ink)]",
-            )}
-            style={{ zIndex: n - rank }}
-            initial={false}
-            animate={
-              leaving && !reduced
-                ? {
-                    x: ["0%", "-118%", "-6%"],
-                    y: ["0%", "10%", "6.5%"],
-                    rotate: [-2, -24, -6],
-                    scale: [1, 1, 0.9],
-                    opacity: [1, 1, 0],
-                  }
-                : seat
-            }
-            transition={
-              leaving && !reduced
-                ? {
-                    duration: 1.1,
-                    times: [0, 0.45, 1],
-                    ease: [0.2, 0.7, 0.2, 1],
-                  }
-                : { duration: 0.75, ease: [0.16, 1, 0.3, 1] }
-            }
-          >
-            <p className="font-[family-name:var(--font-mono)] text-[5.2cqw] uppercase tracking-[0.12em] opacity-70">Case study</p>
-            <div>
-              <p className="face text-[24cqw] leading-[0.84]">{c.figure}</p>
-              <p className="mt-[4cqw] text-[7cqw] font-medium leading-snug">{c.rest}</p>
-            </div>
-            <p className="font-[family-name:var(--font-mono)] text-[5.2cqw] uppercase tracking-[0.1em] opacity-70">{c.client}</p>
-          </m.div>
-        );
-      })}
-    </div>
-  );
-}
-
-/* --------------------------------------------------------- work with us */
+/* --------------------------------------------------------- book a call */
 
 /**
  * A clapperboard for the film that has not been shot yet. The sticks snap
  * every few seconds and the board takes the knock; the timecode runs and
  * the lamp says Rec.
  */
-export function ApplyReel() {
-  const reduced = useReducedMotion();
+export function CallReel() {
+  const reduced = useReduced();
   const tc = useRef<HTMLSpanElement>(null);
   const [date, setDate] = useState("");
 
@@ -409,7 +296,7 @@ export function ApplyReel() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-[7cqw] pb-[6cqw] pt-[4cqw] font-[family-name:var(--font-mono)] text-[5cqw] uppercase tracking-[0.1em]">
+        <div className="flex items-center justify-between px-[7cqw] pb-[max(8cqw,19px)] pt-[4cqw] font-[family-name:var(--font-mono)] text-[5cqw] uppercase tracking-[0.1em]">
           <span className="flex items-center gap-[2cqw]">
             <span className="lamp !h-[3.2cqw] !w-[3.2cqw]" />
             Rec

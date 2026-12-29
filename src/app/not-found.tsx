@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CutLink } from "@/components/room/CutLink";
 import { TopBar } from "@/components/tn/TopBar";
+import { CALL } from "@/lib/home-copy";
 import { feedItems } from "@/lib/tn-data";
 
 // Next adds noindex to a 404 by itself; the title is so the tab does not
@@ -13,7 +14,7 @@ export default function NotFound() {
   return (
     <>
     <TopBar feed={feedItems()} />
-    <main id="main" className="flex min-h-screen items-center">
+    <main id="main" tabIndex={-1} className="flex min-h-screen items-center">
       <div className="mx-auto w-full max-w-[1600px] px-6 py-32 md:px-14">
         <p className="mono mb-8">
           404 <span className="text-[color:var(--ink-faint)]">/</span> Missing reel
@@ -28,8 +29,8 @@ export default function NotFound() {
           <CutLink href="/" className="pill pill-solid whitespace-nowrap px-7 py-3 text-[15px]">
             Back to the reel
           </CutLink>
-          <CutLink href="/apply" className="slate-link whitespace-nowrap text-[13px]">
-            Get in touch &#8599;
+          <CutLink href={CALL.href} className="slate-link whitespace-nowrap text-[13px]" data-track="call-404">
+            {CALL.label}
           </CutLink>
         </div>
       </div>

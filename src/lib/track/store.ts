@@ -47,17 +47,18 @@ export async function readEvents(): Promise<Stored[]> {
 
 export function pageGroup(p: string) {
   if (p === "/") return "Home";
-  if (p === "/story") return "The story";
-  if (p === "/work") return "Our work";
-  if (p.startsWith("/film/")) return "A film";
-  if (p === "/services") return "Our services";
+  // a visit kept from before a page moved counts for the page it moved to
+  if (p === "/work" || p === "/case-studies") return "Work";
+  if (p.startsWith("/film/")) return "A case study";
+  if (p === "/services") return "Services";
   if (p.startsWith("/services/")) return "A service";
-  if (p === "/case-studies") return "Case studies";
+  if (p === "/about" || p === "/story") return "About";
+  if (p === "/book-a-call" || p === "/book-demo") return "Book a call";
+  if (p === "/education") return "Education";
+  if (p === "/careers") return "Careers";
   if (p === "/apply") return "Work with us";
   if (p === "/apply/enquiry") return "Enquiry form";
   if (p === "/apply/referral") return "Referral form";
-  if (p === "/book-demo") return "Book a demo";
-  if (p === "/careers") return "Careers";
   if (p === "/privacy" || p === "/terms") return "Legal";
   return "Other";
 }
@@ -65,10 +66,10 @@ export function pageGroup(p: string) {
 export const LEFT = "Left the site";
 
 const DOOR_LABEL: Record<string, string> = {
-  "door-story": "The story",
-  "door-services": "Our services",
-  "door-work": "Our work",
-  "door-apply": "Work with us",
+  "door-work": "Work",
+  "door-services": "Services",
+  "door-about": "About",
+  "door-call": "Book a call",
 };
 
 /* --------------------------------------------------------------- sessions */
@@ -309,11 +310,29 @@ export async function analyse(opts: InsightOpts) {
       .sort((a, b) => b.count - a.count),
   };
 
-  /* the enquiry funnel: Work with us is one page with its form on it (since
-     2026-12-23), and its button goes on to Calendly. The last step is that
-     press; whether a time was picked is for Calendly to say. */
+  /* where the main button is pressed: "call-" and the place, but not the
+     booking page's own controls */
+  const callPresses = Object.entries(
+    allClicks
+      .filter((c) => c.target.startsWith("call-") && !c.target.startsWith("call-form") && c.target !== "call-email")
+      .reduce<Record<string, number>>((a, c) => ((a[c.target] = (a[c.target] ?? 0) + 1), a), {})
+  )
+    .map(([target, count]) => ({ target, count }))
+    .sort((a, b) => b.count - a.count);
+
+  /* the two ways to a call. On the booking page "booked" is counted only once
+     the calendar itself says a time was taken. Work with us sends people on
+     to Calendly's own page, so its last step is that press; whether a time
+     was picked there is for Calendly to say. */
   const reached = (pred: (s: Session) => boolean) => list.filter(pred).length;
   const funnel = [
+    { label: "Visits", count: list.length },
+    { label: "Saw the booking page", count: reached((s) => s.views.some((v) => v.group === "Book a call")) },
+    { label: "Started the form", count: reached((s) => s.events.includes("call-form-started")) },
+    { label: "Finished it", count: reached((s) => s.events.includes("call-form-finished")) },
+    { label: "Booked a time", count: reached((s) => s.events.includes("call-booked")) },
+  ];
+  const applyFunnel = [
     { label: "Visits", count: list.length },
     { label: "Saw Work with us", count: reached((s) => s.views.some((v) => v.path === "/apply")) },
     { label: "Started the form", count: reached((s) => s.events.includes("work-with-us-started")) },
@@ -375,7 +394,9 @@ export async function analyse(opts: InsightOpts) {
     doors,
     homeViews,
     menu,
+    callPresses,
     funnel,
+    applyFunnel,
     devices: tally(list.map((s) => (s.dev === "mobile" ? "Phone" : "Desktop"))),
     sources: tally(list.map((s) => s.source)),
     heatPages,

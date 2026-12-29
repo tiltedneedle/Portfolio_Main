@@ -1,3 +1,4 @@
+import { WHO } from "@/lib/home-copy";
 import { SITE_URL } from "@/lib/site";
 import type { Service } from "@/lib/services-data";
 
@@ -23,13 +24,15 @@ export const organizationSchema = {
   // the white one (the site's own, on its dark stage) would be invisible.
   logo: `${BASE_URL}/black-logo.png`,
   email: "info@tiltedneedle.com",
-  description:
-    "A short-form production studio in London and Dubai. Eight films, 5B+ views, $500M+ in client sales supported.",
+  description: WHO,
   slogan: "Cut for the scroll.",
-  // The studio's own names for what it does: its short-form work and the four
-  // service pages' titles, word for word.
+  // The studio's own names for what it does, and the four service pages'
+  // titles, word for word.
   knowsAbout: [
+    "Personal branding",
+    "Content strategy",
     "Short-form video",
+    "Long-form video",
     "Content Creation",
     "Influencer Marketing",
     "Paid Advertising & Performance Marketing",

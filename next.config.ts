@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { SITE_URL, VERCEL_ALIAS } from "./src/lib/site";
 import { APPLY_HOST, APPLY_URL } from "./src/lib/apply-host";
 
-// Applied to every response. No CSP here: the Calendly embed on /book-demo and
+// Applied to every response. No CSP here: the calendar on /book-a-call and
 // the remote video/image hosts would need a broad policy to work, and a broad
 // CSP gives a false sense of safety. Add one deliberately if the embed is ever
 // replaced.
@@ -44,6 +44,14 @@ const OLD_SITE: Array<[string, string]> = [
   ["/videographer-2", "/careers#roles"],
   // this site's own library page, folded into Our work
   ["/portfolio", "/work#library"],
+];
+
+// Pages of this site that have moved: each was folded into the page it now
+// points at (December 2026).
+const MOVED: Array<[string, string]> = [
+  ["/book-demo", "/book-a-call"],
+  ["/case-studies", "/work"],
+  ["/story", "/about"],
 ];
 
 // The vercel.app address served the whole site before the domain moved, so
@@ -113,7 +121,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // The hosts first, so an old path on an old host is one hop to www and
     // then the old-site rule there, not a relative hop on the old host first.
-    return [...ONE_HOST, ...APPLY_REDIRECTS, ...OLD_SITE.map(([source, destination]) => ({ source, destination, permanent: true }))];
+    return [...ONE_HOST, ...APPLY_REDIRECTS, ...[...OLD_SITE, ...MOVED].map(([source, destination]) => ({ source, destination, permanent: true }))];
   },
   images: {
     // No picture goes through Vercel's image optimizer. Its monthly allowance

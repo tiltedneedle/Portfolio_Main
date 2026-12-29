@@ -4,8 +4,8 @@
 // out, one h1 that reads as words, structured data that parses with every
 // cross-reference resolved, breadcrumbs on the service and film pages. Then
 // the 404, robots.txt, llms.txt, the IndexNow key, the sitemap's dates, the
-// apply funnel on its own host, the old vercel.app host and the old
-// Squarespace addresses.
+// apply funnel on its own host, the old vercel.app host, the old
+// Squarespace addresses and the pages that have moved.
 //
 //   npm run build && npx next start -p 3400     (another shell)
 //   npm run seo                                  (checks http://localhost:3400)
@@ -80,11 +80,11 @@ const entries = [...sitemap.body.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) =>
 }));
 const urls = entries.map((e) => e.loc);
 const origin = new URL(urls[0]).origin;
-say(urls.length >= 22, "sitemap lists the pages", urls.length + " on " + origin);
+say(urls.length >= 21, "sitemap lists the pages", urls.length + " on " + origin);
 say(!origin.includes("vercel.app") && !/\/\/tiltedneedle\.com/.test(origin), "sitemap is on the primary host (www)", origin);
 const APPLY = "https://apply.tiltedneedle.com";
 const applyUrls = urls.filter((u) => u.startsWith(APPLY));
-say(applyUrls.length === 3, "sitemap lists the apply funnel on its own host", applyUrls.join(" "));
+say(applyUrls.length === 1, "sitemap lists the landing page on its own host, and only that", applyUrls.join(" "));
 const today = new Date().toISOString().slice(0, 10);
 const badDates = entries.filter((e) => e.lastmod && !(/^\d{4}-\d{2}-\d{2}$/.test(e.lastmod) && e.lastmod <= today));
 const dated = entries.filter((e) => e.lastmod).length;
@@ -144,8 +144,8 @@ say(dup.length === 0, "every title is its own", dup.map(([t, ps]) => t + ": " + 
 
 const home = await get("/");
 const h1 = text((home.body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "");
-// The redesign's home headline (the PDF copy, 2026-12-08).
-say(h1 === "A Global Growth Partner.", "home h1 reads as words without layout", h1);
+// The home page's headline (lib/home-copy, HERO).
+say(h1 === "Your expertise. A bigger stage.", "home h1 reads as words without layout", h1);
 
 const nf = await get("/no-such-page");
 const nfRobots = metas(nf.body, "robots");
@@ -182,7 +182,8 @@ for (const host of ["localhost", "www.tiltedneedle.com"]) {
   say(r.status === 200, "no redirect on " + host, r.status);
 }
 
-const OLD = ["/home", "/what-we-do", "/our-work", "/new-page", "/form", "/positions", "/contentcreator", "/hrmanager", "/productionassistant", "/sales", "/scriptwriter", "/videographer", "/videographer-2"];
+// The old Squarespace addresses, then this site's own pages that have moved.
+const OLD = ["/home", "/what-we-do", "/our-work", "/new-page", "/form", "/positions", "/contentcreator", "/hrmanager", "/productionassistant", "/sales", "/scriptwriter", "/videographer", "/videographer-2", "/portfolio", "/book-demo", "/case-studies", "/story"];
 const bad = [];
 for (const p of OLD) {
   const r = await get(p);
@@ -190,7 +191,7 @@ for (const p of OLD) {
   const landed = to ? await get(to.pathname) : null;
   if (r.status !== 308 || !landed || landed.status !== 200) bad.push(`${p} ${r.status} -> ${r.location} ${landed?.status}`);
 }
-say(bad.length === 0, "old Squarespace addresses: one 308 to a live page", bad.join(" | ") || OLD.length + " checked");
+say(bad.length === 0, "old addresses: one 308 to a live page", bad.join(" | ") || OLD.length + " checked");
 
 // The apply funnel, as served on its own host: the question at "/", the two
 // forms, each its own canonical page in search.

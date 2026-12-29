@@ -32,23 +32,22 @@ if (!full) {
 
 // Sitemap path -> the files that hold that page's words and pictures. "*" is
 // every page of that kind: one data file holds all the services, another all
-// the films, so they share a date. The components that lay a page out are
+// the stories, so they share a date. The components that lay a page out are
 // left out on purpose: they change in every motion or focus round without a
 // word changing, and a date that moves with them would be the build-time
-// lastmod again. Careers and Book a demo keep their copy in the component,
-// so those two are listed.
+// lastmod again. Careers and Book a call keep their copy in the page, so
+// those two are listed.
 const PAGES = {
-  "/": ["src/app/(home)/page.tsx", "src/lib/site-copy.ts", "src/lib/case-studies-data.ts", "src/lib/published-picks.json"],
-  "/story": ["src/lib/site-copy.ts"],
-  "/services": ["src/lib/site-copy.ts", "src/lib/services-data.ts"],
+  "/": ["src/lib/home-copy.ts", "src/lib/stories.ts", "src/lib/examples.ts", "src/lib/people.ts", "src/lib/questions.ts", "src/lib/testimonials.ts"],
+  "/work": ["src/lib/stories.ts", "src/lib/published.json"],
+  "/film/*": ["src/lib/stories.ts"],
+  "/services": ["src/lib/home-copy.ts", "src/lib/services-copy.ts", "src/lib/examples.ts"],
   "/services/*": ["src/lib/services-data.ts"],
-  "/film/*": ["src/lib/case-studies-data.ts", "src/lib/films.ts", "src/lib/published-picks.json"],
-  "/work": ["src/app/(site)/work/page.tsx", "src/lib/films.ts", "src/lib/case-studies-data.ts", "src/lib/published-picks.json", "src/lib/published.json"],
-  "/case-studies": ["src/app/(site)/case-studies/page.tsx", "src/lib/films.ts", "src/lib/case-studies-data.ts", "src/lib/testimonials.ts"],
+  "/about": ["src/lib/about-copy.ts", "src/lib/people.ts"],
+  "/book-a-call": ["src/app/(site)/book-a-call/page.tsx", "src/lib/enquiry.ts"],
+  "/education": ["src/lib/education.ts"],
   "/careers": ["src/components/CareersPage.tsx"],
-  "/book-demo": ["src/components/BookDemoPage.tsx"],
   "/apply": ["src/lib/work-with-us.ts"],
-  "/apply/*": ["src/lib/apply-data.ts"],
 };
 
 const today = new Date().toISOString().slice(0, 10);

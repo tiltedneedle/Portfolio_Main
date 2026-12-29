@@ -4,6 +4,7 @@ import { CutOverlay } from "@/components/room/CutOverlay";
 import { Tracker } from "@/components/track/Tracker";
 import { MotionProvider } from "@/components/MotionProvider";
 import { JsonLd } from "@/components/JsonLd";
+import { WHO } from "@/lib/home-copy";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -51,11 +52,10 @@ const mono = localFont({
   adjustFontFallback: "Arial",
 });
 
-// The brand's own lines: search work leaves them as written (the user's
-// instruction, 2026-10-12).
+// The brand's own title. The description is the studio in a sentence, as the
+// footer says it (lib/home-copy).
 const TITLE = "Tilted Needle | Cut for the scroll";
-const DESCRIPTION =
-  "A short-form production studio in London and Dubai. Eight films, 5B+ views, $500M+ in client sales supported.";
+const DESCRIPTION = WHO;
 
 export const metadata: Metadata = {
   // The same address robots.txt, the sitemap and the structured data use.

@@ -1,46 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { timecode } from "@/lib/films";
+import { useEffect, useState } from "react";
 
 /**
- * Small live instruments used around the room: a running timecode and the
- * two studio clocks. Both are filled by effects so the server never guesses
- * a time and the client never has to correct one.
+ * The two studio clocks. Filled by effects, so the server never guesses a
+ * time and the client never has to correct one.
  */
-
-// Runs only while it is on screen: it used to run for as long as the page
-// was open, scrolled away or not. It reads 25 frames a second, so the text
-// is written when it changes, not on every one of the screen's 60.
-export function RunningTimecode({ className = "" }: { className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const start = performance.now();
-    let raf = 0;
-    let shown = "";
-    const tick = () => {
-      const now = timecode((performance.now() - start) / 1000);
-      if (now !== shown) el.textContent = shown = now;
-      raf = requestAnimationFrame(tick);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(raf);
-      if (entry?.isIntersecting) raf = requestAnimationFrame(tick);
-    });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-  return (
-    <span ref={ref} className={"tc " + className}>
-      00:00:00:00
-    </span>
-  );
-}
 
 // London and Dubai worked out by hand, not with Intl.DateTimeFormat: the
 // first Intl formatter a page creates loads ICU's time-zone data, about
@@ -86,7 +51,7 @@ export function StudioClocks({ className = "" }: { className?: string }) {
   return (
     <span className={"mono " + className}>
       {ZONES.map((z, i) => (
-        <span key={z.code} className={i > 0 ? "ml-4" : ""}>
+        <span key={z.code} className={"inline-block whitespace-nowrap" + (i ? "" : " mr-4")}>
           {z.code} <span className="tc text-[color:var(--ink-soft)]">{times[i]}</span>
         </span>
       ))}

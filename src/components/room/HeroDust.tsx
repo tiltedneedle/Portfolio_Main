@@ -171,17 +171,20 @@ export function HeroDust() {
     const ro = new ResizeObserver((entries) => {
       const box = entries[entries.length - 1].contentRect;
       if (!box.width || !box.height) return;
-      const placed = w > 0 && h > 0;
+      // The first size spreads the field (placed as fractions) across the
+      // canvas, and a later one stretches it to fit: kept inside a smaller
+      // canvas instead, the motes piled up along its edge and stayed there
+      // when it grew again.
+      const sx = box.width / (w || 1);
+      const sy = box.height / (h || 1);
       w = box.width;
       h = box.height;
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // The first size spreads the field across the canvas; later ones keep
-      // every mote inside it.
       for (const m of motes) {
-        m.x = placed ? Math.min(m.x, w) : m.x * w;
-        m.y = placed ? Math.min(m.y, h) : m.y * h;
+        m.x *= sx;
+        m.y *= sy;
       }
       start();
     });

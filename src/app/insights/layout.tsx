@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CountMe } from "@/components/insights/CountMe";
+import { Mark } from "@/components/tn/Mark";
 
 export const metadata: Metadata = {
   title: "Insights | Tilted Needle",
@@ -40,7 +41,7 @@ export default function InsightsLayout({ children }: Readonly<{ children: React.
         <div className="mx-auto flex h-14 max-w-[1500px] items-center justify-between gap-3 px-5 md:gap-4 md:px-8">
           <div className="flex shrink-0 items-center gap-3">
             <Link href="/insights" className="flex items-center gap-2 text-[color:var(--ink)]">
-              <span className="mark h-6" aria-hidden="true" />
+              <Mark className="h-6" />
               <span className="face text-[19px] tracking-[0.04em] max-[359px]:sr-only">Insights</span>
             </Link>
             <span className="mono hidden rounded-full px-2.5 py-0.5 text-[10.5px] ring-1 ring-[color:var(--rule-strong)] sm:inline">Local only</span>

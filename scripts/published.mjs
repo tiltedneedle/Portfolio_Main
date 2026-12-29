@@ -1,6 +1,6 @@
 // Export the studio's published index from the ops database into
-// src/lib/published.json (the library) and src/lib/published-picks.json (the
-// few entries the home page needs). Read-only against the database.
+// src/lib/published.json (the library on /work). Read-only against the
+// database.
 //
 //   node scripts/published.mjs
 //
@@ -47,7 +47,6 @@ const ytId = (u) => {
   return m ? m[1] : null;
 };
 const durable = (u) => !!u && (u.includes("supabase.co/storage") || u.includes("i.ytimg.com"));
-const german = /\b(jahre|und|augen|dann|endlich|ich|nicht|mit|wir|sie|der|die|das|ohne|brille|sehen)\b|[äöüß]/i;
 
 const res = await fetch(
   url + "/rest/v1/content_items?select=id,title,subject,produced_at,platform_posts(url,posted_at,thumbnail_url,accounts(platform_slug,handle,clients(name)))&limit=2000",
@@ -82,6 +81,23 @@ for (const i of items) {
     });
   }
 }
+// An ordinary YouTube film can be upright too. YouTube then keeps a still in
+// the film's own shape (oardefault), and its 16:9 one is the film between two
+// dark sides. A wide film has only 16:9 ones, the sharpest of them
+// maxresdefault, which not every film has. That one also stands in for a
+// Short with no upright still: a tile shows the middle of it.
+const answers = (u) => fetch(u, { method: "HEAD", signal: AbortSignal.timeout(15000) }).then((r) => r.ok, () => false);
+const onYouTube = out.filter((p) => p.videoId);
+await Promise.all(
+  Array.from({ length: 8 }, async () => {
+    for (let p = onYouTube.shift(); p; p = onYouTube.shift()) {
+      const at = "https://i.ytimg.com/vi/" + p.videoId + "/";
+      if (await answers(at + "oardefault.jpg")) Object.assign(p, { vertical: true, thumb: at + "oardefault.jpg" });
+      else if (await answers(at + "maxresdefault.jpg")) p.thumb = at + "maxresdefault.jpg";
+    }
+  })
+);
+
 // Drop entries whose still no longer answers. A Short that was deleted or
 // made private keeps its row in the ops database, but YouTube stops serving
 // its still (404) and refuses to embed it, so on the board it was an empty
@@ -106,27 +122,7 @@ out.splice(0, out.length, ...out.filter((p) => alive.get(p.thumb)));
 out.sort((a, b) => (b.posted || "").localeCompare(a.posted || ""));
 writeFileSync(resolve(site, "published.json"), JSON.stringify(out, null, 1) + "\n");
 
-const pick = (client) => {
-  let mine = out.filter((p) => p.client === client && p.vertical);
-  if (client === "EuroEyes") mine = mine.filter((p) => !/augenlasern|deutschland|_de\b/i.test(p.handle) && !german.test(p.title + " " + p.subject));
-  return mine.find((p) => p.platform === "youtube_shorts") || mine[0] || null;
-};
-// Start from the picks already in the file: five of them (Noor Charchafchi,
-// Alexis Gauthier, Rastah, Ameerh Naran, Youmi Khoury) were set by hand for
-// the case-study films and are not computed here, and writing a fresh object
-// would silently take those films' published cuts away.
-let picks = {};
-try {
-  picks = JSON.parse(readFileSync(resolve(site, "published-picks.json"), "utf8"));
-} catch {
-  picks = {};
-}
-for (const c of ["The Jet Business", "EuroEyes", "Frankie Mardell", "Tilted Needle"]) picks[c] = pick(c);
-const tn = out.filter((p) => p.client === "Tilted Needle" && p.platform === "youtube_shorts");
-picks.__reel = tn.find((p) => /week in the life/i.test(p.title)) || tn[0] || null;
-picks.__count = out.filter((p) => p.vertical).length;
-writeFileSync(resolve(site, "published-picks.json"), JSON.stringify(picks, null, 1) + "\n");
-console.log("published:", out.length, "| library:", picks.__count, "| picks:", Object.keys(picks).length);
+console.log("published:", out.length, "| library:", out.filter((p) => p.vertical).length);
 
 // The stills' display copies: the site serves every still from one, and the
 // build stops while any still has none.

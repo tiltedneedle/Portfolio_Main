@@ -106,7 +106,7 @@ export default async function Insights({ searchParams }: { searchParams: Search 
       {simShown && (
         <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[14px] bg-[color:var(--stage-3)] px-4 py-3 text-[14px] text-[color:var(--ink)]">
           <span className="font-semibold">
-            {visits.sim === "only" ? "Showing simulated visits only." : fmtInt(data.simTotal) + " of the visits kept are simulated"}
+            {visits.sim === "only" ? "Showing simulated visits only," : fmtInt(data.simTotal) + " of the visits kept are simulated"}
           </span>
           <span className="text-[color:var(--ink-mid)]">
             made by <code className="text-[13px]">npm run simulate</code> to show what the figures look like; {fmtInt(data.realTotal)} are real.
@@ -216,10 +216,23 @@ export default async function Insights({ searchParams }: { searchParams: Search 
             <PagesTable pages={data.pages} />
           </Panel>
 
-          <Band kicker="Enquiries" title="From visit to enquiry" />
-          <Panel title="The enquiry funnel" note="Each step counts visits that reached it; the share is of the step before.">
+          <Band kicker="Enquiries" title="From visit to booked call" />
+          <Panel title="Booking a call" note="Each step counts visits that reached it; the share is of the step before. Booked is counted only once the calendar has confirmed it.">
             <Funnel stages={data.funnel} />
           </Panel>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <Panel title="Where the button was pressed" note="Every press of the button to a call, by its place on the site.">
+              <BarList
+                rows={data.callPresses.map((c) => ({ key: c.target, label: nameTarget(c.target), title: nameTarget(c.target), count: c.count }))}
+                total={Math.max(1, data.callPresses.reduce((a, c) => a + c.count, 0))}
+                of="of presses"
+                empty="Not pressed in this range."
+              />
+            </Panel>
+            <Panel title="Work with us" note="The landing page at apply.tiltedneedle.com. Its last step is the press that opens Calendly.">
+              <Funnel stages={data.applyFunnel} />
+            </Panel>
+          </div>
 
           <Band kicker="Visits" title="One by one" />
           <Panel title="Recent visits" note="The latest eighty, newest first. Replay one to watch the pointer, the scrolling and the clicks, page by page.">

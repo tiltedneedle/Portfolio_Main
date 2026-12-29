@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { m, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { m, useInView, useScroll, useSpring } from "framer-motion";
 import type { ServiceStep } from "@/lib/services-data";
+import { useReduced } from "@/lib/use-reduced";
 import { cn } from "@/lib/utils";
 
 const pad2 = (n: number) => (n < 10 ? "0" + n : String(n));
@@ -14,7 +15,7 @@ const pad2 = (n: number) => (n < 10 ? "0" + n : String(n));
  */
 export function Steps({ steps }: { steps: ServiceStep[] }) {
   const ref = useRef<HTMLOListElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useReduced();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 55%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
 

@@ -18,7 +18,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={cn("min-w-0 scroll-mt-24 rounded-[22px] bg-[#fbf6ec] p-5 shadow-[0_0_0_1px_var(--rule)] md:p-7", className)}>
+    <section id={id} className={cn("min-w-0 scroll-mt-3 rounded-[22px] bg-[#fbf6ec] p-5 shadow-[0_0_0_1px_var(--rule)] md:p-7", className)}>
       <header className="mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           <h2 className="text-[17px] font-semibold leading-snug tracking-[-0.01em] text-[color:var(--ink)]">{title}</h2>

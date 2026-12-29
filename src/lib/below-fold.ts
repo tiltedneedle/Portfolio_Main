@@ -1,9 +1,8 @@
 /**
  * Below the fold, once: the rule behind every block that is served at rest
- * and comes on as the reader reaches it (Reveal, Odometer, TypeOn). A
- * block still below the fold when the page settles is held
- * back, and let go once it is a margin into view; a block already on
- * screen, or above it, is left alone.
+ * and comes on as the reader reaches it (Reveal). A block still below the
+ * fold when the page settles is held back, and let go once it is a margin
+ * into view; a block already on screen, or above it, is left alone.
  *
  * Each block used to decide with a getBoundingClientRect in its own mount
  * effect, then write a class. On a guide page that is forty-odd reads, each

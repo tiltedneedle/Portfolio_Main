@@ -4,9 +4,9 @@ import { useRef, useState } from "react";
 import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { submitForm } from "@/lib/submit-form";
 import { EASE_OUT_EXPO, SETTLED, lifted } from "@/lib/design-tokens";
-import { cn } from "@/lib/utils";
 import { HONEYPOT } from "@/lib/honeypot";
 import { Honeypot } from "@/components/Honeypot";
+import { Reveal } from "@/components/tn/Reveal";
 
 const perks = [
   {
@@ -65,11 +65,6 @@ const roles: Role[] = [
 ];
 
 const roleOptions = [...roles.map((r) => r.title), "Open application"];
-
-// The room's boxed fields: a raised well, a hairline that lights on focus,
-// the same treatment as the apply funnel's forms (ApplyForm).
-const inputClass =
-  "w-full rounded-[2px] border border-[color:var(--rule-strong)] bg-[color:var(--stage-2)] px-4 py-3 text-[17px] text-[color:var(--ink)] outline-none transition-colors duration-300 placeholder:text-[color:var(--ink-mid)] focus:border-[color:var(--ink)]";
 
 function ApplicationForm({ role, onRoleChange }: { role: string; onRoleChange: (value: string) => void }) {
   const reduced = useReducedMotion();
@@ -134,71 +129,51 @@ function ApplicationForm({ role, onRoleChange }: { role: string; onRoleChange: (
         <m.form
           key="form"
           onSubmit={onSubmit}
-          initial={lifted(16, reduced)}
-          whileInView={SETTLED}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+          initial={false}
           className="grid grid-cols-1 gap-x-10 gap-y-7 border-t border-[color:var(--rule)] pt-12 md:grid-cols-2"
         >
           <Honeypot />
           <div>
-            <label htmlFor="app-name" className="mono mb-3 block">
+            <label htmlFor="app-name" className="ask-label">
               Name
             </label>
-            <input id="app-name" name="name" type="text" required autoComplete="name" className={inputClass} />
+            <input id="app-name" name="name" type="text" required autoComplete="name" className="ask-input" />
           </div>
           <div>
-            <label htmlFor="app-email" className="mono mb-3 block">
+            <label htmlFor="app-email" className="ask-label">
               Email
             </label>
-            <input id="app-email" name="email" type="email" required autoComplete="email" className={inputClass} />
+            <input id="app-email" name="email" type="email" required autoComplete="email" className="ask-input" />
           </div>
           <div>
-            <label htmlFor="app-role" className="mono mb-3 block">
+            <label htmlFor="app-role" className="ask-label">
               Role
             </label>
-            <div className="relative">
-              <select
-                id="app-role"
-                name="role"
-                value={role}
-                onChange={(e) => onRoleChange(e.target.value)}
-                className={cn(
-                  inputClass,
-                  "cursor-pointer appearance-none pr-8 [&>option]:bg-[color:var(--stage-2)] [&>option]:text-[color:var(--ink)] [&>option]:py-2"
-                )}
-              >
-                {roleOptions.map((option) => (
-                  <option key={option} value={option} className="bg-[color:var(--stage-2)] py-2 text-[color:var(--ink)]">
-                    {option}
-                  </option>
-                ))}
-              </select>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[12px] text-[color:var(--ink-mid)]"
-              >
-                &#9662;
-              </span>
-            </div>
+            <select id="app-role" name="role" value={role} onChange={(e) => onRoleChange(e.target.value)} className="ask-input">
+              {roleOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
           </div>
           <div>
-            <label htmlFor="app-exp" className="mono mb-3 block">
+            <label htmlFor="app-exp" className="ask-label">
               Years of experience
             </label>
-            <input id="app-exp" name="experience" type="text" inputMode="numeric" className={inputClass} />
+            <input id="app-exp" name="experience" type="text" inputMode="numeric" className="ask-input" />
           </div>
           <div className="md:col-span-2">
-            <label htmlFor="app-link" className="mono mb-3 block">
+            <label htmlFor="app-link" className="ask-label">
               Portfolio / CV link
             </label>
-            <input id="app-link" name="link" type="url" placeholder="https://" className={inputClass} />
+            <input id="app-link" name="link" type="url" placeholder="https://" className="ask-input" />
           </div>
           <div className="md:col-span-2">
-            <label htmlFor="app-message" className="mono mb-3 block">
-              Anything else (optional)
+            <label htmlFor="app-message" className="ask-label">
+              Anything else <span className="ml-1 text-[14px] font-normal text-[color:var(--ink-mid)]">optional</span>
             </label>
-            <textarea id="app-message" name="message" rows={5} className={inputClass} />
+            <textarea id="app-message" name="message" rows={5} className="ask-input" />
           </div>
 
           <div className="flex flex-wrap items-center gap-6 md:col-span-2">
@@ -234,7 +209,7 @@ function RoleRow({ role, index, onApply }: { role: Role; index: number; onApply:
           <span>
             <span className="display block text-[clamp(28px,3.5vw,56px)]">{role.title}</span>
             <span className="mono mt-2 block">
-              {role.location} <span className="text-[color:var(--ink-faint)]">/</span> {role.type}
+              {role.location} <span aria-hidden="true" className="text-[color:var(--ink-faint)]">/</span> {role.type}
             </span>
           </span>
           <span
@@ -290,29 +265,22 @@ export function CareersPage() {
   return (
     <div>
       <section className="py-16 md:py-24">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-14">
+        <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <h2 className="mono">Life here</h2>
           <div className="mt-8 grid grid-cols-1 gap-x-16 md:mt-10 md:grid-cols-2">
             {perks.map((perk, i) => (
-              <m.div
-                key={perk.title}
-                initial={lifted(16, reduced)}
-                whileInView={SETTLED}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: 0.04 * i, ease: EASE_OUT_EXPO }}
-                className="border-t border-[color:var(--rule)] py-8 md:py-10"
-              >
-                <h3 className="text-[21px] text-[color:var(--ink)] md:text-[25px]">{perk.title}</h3>
-                <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-[color:var(--ink-mid)]">{perk.description}</p>
-              </m.div>
+              <Reveal key={perk.title} kind="rise" delay={0.04 * i} className="border-t border-[color:var(--rule)] py-8 md:py-10">
+                <h3 className="face text-[clamp(28px,2.4vw,40px)] leading-[0.98] text-[color:var(--ink)]">{perk.title}</h3>
+                <p className="mt-4 max-w-[48ch] text-[17px] leading-[1.55] text-[color:var(--ink-soft)] md:text-[18px]">{perk.description}</p>
+              </Reveal>
             ))}
           </div>
           <div className="border-t border-[color:var(--rule)]" />
         </div>
       </section>
 
-      <section id="roles" className="scroll-mt-16 py-16 md:py-24">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-14">
+      <section id="roles" className="py-16 md:py-24">
+        <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <h2 className="mono">Open roles</h2>
           <div className="mt-8 md:mt-10">
             {roles.map((role, i) => (
@@ -320,19 +288,19 @@ export function CareersPage() {
             ))}
             <div className="border-t border-[color:var(--rule)]" />
           </div>
-          <p className="mt-8 text-[15px] text-[color:var(--ink-mid)]">Nothing that fits? Send an open application below anyway.</p>
+          <p className="mt-8 text-[17px] text-[color:var(--ink-soft)]">Nothing that fits? Send an open application below anyway.</p>
         </div>
       </section>
 
-      <section id="apply" ref={applyRef} className="scroll-mt-16 py-16 md:py-24">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-14">
+      <section id="apply" ref={applyRef} className="py-16 md:py-24">
+        <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <p className="mono">Apply</p>
           <h2 className="display mb-12 mt-6 max-w-[14ch] text-[clamp(54px,8.6vw,134px)]">
             Send us your <span className="em-serif">reel.</span>
           </h2>
-          <div className="max-w-[900px]">
+          <Reveal kind="rise" className="max-w-[900px]">
             <ApplicationForm role={selectedRole} onRoleChange={setSelectedRole} />
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { WHO } from "@/lib/home-copy";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Tilted Needle",
     short_name: "Tilted Needle",
-    description:
-      "A short-form production studio in London and Dubai. Eight films, 5B+ views, $500M+ in client sales supported.",
+    description: WHO,
     start_url: "/",
     display: "standalone",
     background_color: "#0b0b0c",

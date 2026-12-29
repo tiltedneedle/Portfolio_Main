@@ -1,0 +1,32 @@
+import Image from "next/image";
+import { DOORS_TO } from "@/lib/examples";
+import { CAPABILITIES } from "@/lib/home-copy";
+
+/**
+ * The three things the studio does, as three pictures across the page, each
+ * the way down to its own chapter. On a phone they are three lines to press,
+ * the word with its picture beside it.
+ */
+export function Doors() {
+  return (
+    <nav aria-label="On this page" className="doors">
+      <ul>
+        {CAPABILITIES.map((c) => (
+          <li key={c.key}>
+            <a href={"#" + c.key} data-track={"services-jump-" + c.key} className="group">
+              <span className="doors-face">
+                <Image src={DOORS_TO[c.key].src} alt="" fill sizes="(max-width: 767px) 33vw, 44vw" loading="eager" style={{ objectPosition: DOORS_TO[c.key].keep }} className="object-cover" />
+              </span>
+              <span className="doors-words">
+                <span className="face block">{c.title}</span>
+                <span aria-hidden="true" className="face text-[clamp(26px,2.6vw,44px)] leading-none text-[color:var(--ink-mid)] transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-1.5 group-hover:text-[color:var(--ink)] max-md:hidden">
+                  &darr;
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

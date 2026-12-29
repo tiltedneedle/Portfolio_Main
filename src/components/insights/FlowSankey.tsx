@@ -10,7 +10,7 @@ type Link = { source: string; target: string; count: number };
 const LEFT = "Left the site";
 // Where the story is: the routes that end at the studio's door are red, the
 // rest stay a quiet gray (emphasis, not a colour per page).
-const DOOR = new Set(["Work with us", "Enquiry form", "Referral form", "Book a demo"]);
+const DOOR = new Set(["Book a call", "Work with us", "Enquiry form", "Referral form"]);
 const ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
 
 const H = 420;

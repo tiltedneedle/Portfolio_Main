@@ -25,7 +25,8 @@ type Props = ComponentProps<typeof Link> & {
  * any link. Under reduced motion the wipe is skipped: the sheet is a motion.
  *
  * A link to the page already showing does not cut either: the pathname would
- * never change, so nothing would lift the frame until the safety timer.
+ * never change, so nothing would lift the frame until the safety timer. It
+ * goes to the top, or to the place on the page that it names.
  */
 export function CutLink({ href, onClick, onPointerEnter, own, label, ...rest }: Props) {
   const router = useRouter();
@@ -48,16 +49,17 @@ export function CutLink({ href, onClick, onPointerEnter, own, label, ...rest }: 
     onClick?.(e);
     if (e.defaultPrevented || !cuts || reduced) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    if (target.split("#")[0] === pathname) {
+    const [path] = target.split(/[?#]/);
+    if (path === pathname) {
+      if (target !== path) return;
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     e.preventDefault();
-    beginCut(label ?? wipeLabel(target));
-    // The route loads while the sheet rises; it is drawn off only once the
-    // new page has committed (CutOverlay).
-    router.push(target);
+    // The route loads while the sheet rises, and changes under it.
+    router.prefetch(target);
+    beginCut(label ?? wipeLabel(target), () => router.push(target));
   };
 
   return <Link href={target === given ? href : target} onClick={handle} onPointerEnter={warm} {...rest} />;

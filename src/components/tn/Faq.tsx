@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { m } from "framer-motion";
+import { Held } from "@/components/tn/Held";
 import { trackEvent } from "@/lib/track/client";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +11,7 @@ import { cn } from "@/lib/utils";
  * so a screen reader does not read it, and each answer is a region named by
  * its question.
  */
-export function Faq({ items, track = "faq" }: { items: { question: string; answer: string }[]; track?: string }) {
+export function Faq({ items, track = "faq" }: { items: { question: string; answer: string; waiting?: string }[]; track?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const id = useId();
   return (
@@ -55,7 +56,9 @@ export function Faq({ items, track = "faq" }: { items: { question: string; answe
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden"
             >
-              <p className="max-w-[64ch] pb-8 text-[16px] leading-relaxed text-[color:var(--ink-soft)] md:text-[17px]">{item.answer}</p>
+              <p className="max-w-[60ch] text-[16px] leading-relaxed text-[color:var(--ink-soft)] md:text-[18px]">{item.answer}</p>
+              <Held note={item.waiting} className="mt-5" />
+              <div className="h-8" />
             </m.section>
           </div>
         );

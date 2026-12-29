@@ -51,7 +51,8 @@ const now = () => performance.now();
 const rid = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
 
-function allowed() {
+/** Whether this visitor may be counted: not in a frame, not on the insights pages, and never against their wishes. */
+export function trackingAllowed() {
   if (typeof window === "undefined") return false;
   if (window.self !== window.top) return false;
   if (location.pathname.startsWith("/insights")) return false;
@@ -250,7 +251,7 @@ function send(beacon: boolean) {
 
 /** Start listening. Safe to call more than once. */
 export function startTracking() {
-  if (on || !allowed()) return;
+  if (on || !trackingAllowed()) return;
   on = true;
   ids();
   dev = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768 ? "mobile" : "desktop";

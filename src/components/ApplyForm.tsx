@@ -10,21 +10,15 @@ import { submitForm } from "@/lib/submit-form";
 import { EASE_OUT_EXPO, SETTLED, lifted } from "@/lib/design-tokens";
 import { DIAL_CODES, ENQUIRY, REFERRAL } from "@/lib/apply-data";
 import { trackEvent } from "@/lib/track/client";
-import { cn } from "@/lib/utils";
 
 /**
  * The apply funnel's two forms, one component: the enquiry from someone
  * whose budget fits (name, email, phone, Instagram, brand, goals) and the
  * referral request from someone whose does not (name, email, phone). The
  * words are the old apply site's (lib/apply-data); the fields are the
- * room's boxed fields (a raised well, a hairline that lights on focus), as
- * on the careers form. The phone is a dialling code and a number, because
- * the studio replies on WhatsApp. "Back" is a cut to the question.
+ * booking form's (.ask-input). The phone is a dialling code and a number,
+ * because the studio replies on WhatsApp. "Back" is a cut to the question.
  */
-const fieldClass =
-  "w-full rounded-[2px] border border-[color:var(--rule-strong)] bg-[color:var(--stage-2)] px-4 py-3 text-[17px] text-[color:var(--ink)] outline-none transition-colors duration-300 placeholder:text-[color:var(--ink-mid)] focus:border-[color:var(--ink)]";
-const labelClass = "mono mb-3 block";
-const selectClass = cn(fieldClass, "cursor-pointer appearance-none pr-8 [&>option]:bg-[color:var(--stage-2)] [&>option]:py-2 [&>option]:text-[color:var(--ink)]");
 
 export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
   const copy = kind === "enquiry" ? ENQUIRY : REFERRAL;
@@ -110,70 +104,65 @@ export function ApplyForm({ kind }: { kind: "enquiry" | "referral" }) {
         >
           <Honeypot />
           <div>
-            <label htmlFor="ap-first" className={labelClass}>
+            <label htmlFor="ap-first" className="ask-label">
               Name
             </label>
-            <input id="ap-first" name="first" type="text" required autoComplete="given-name" placeholder="Alex" className={fieldClass} />
+            <input id="ap-first" name="first" type="text" required autoComplete="given-name" placeholder="Alex" className="ask-input" />
           </div>
           <div>
-            <label htmlFor="ap-last" className={labelClass}>
+            <label htmlFor="ap-last" className="ask-label">
               Last name
             </label>
-            <input id="ap-last" name="last" type="text" required autoComplete="family-name" placeholder="Whitfield" className={fieldClass} />
+            <input id="ap-last" name="last" type="text" required autoComplete="family-name" placeholder="Whitfield" className="ask-input" />
           </div>
           <div className="md:col-span-2">
-            <label htmlFor="ap-email" className={labelClass}>
+            <label htmlFor="ap-email" className="ask-label">
               Email
             </label>
-            <input id="ap-email" name="email" type="email" required autoComplete="email" placeholder="alex@brand.com" className={fieldClass} />
+            <input id="ap-email" name="email" type="email" required autoComplete="email" placeholder="alex@brand.com" className="ask-input" />
           </div>
           <div className="grid grid-cols-[minmax(0,7.5rem)_1fr] gap-x-3 md:col-span-2 md:grid-cols-[minmax(0,11rem)_1fr] md:gap-x-10">
             <div>
-              <label htmlFor="ap-code" className={labelClass}>
+              <label htmlFor="ap-code" className="ask-label">
                 Code
               </label>
-              <div className="relative">
-                {/* The closed box shows flag and code, as the old form did;
-                    the country is in the open list (the box is too narrow
-                    for "United Kingdom", and the flag may draw as "GB"). */}
-                <select id="ap-code" name="code" required defaultValue="+44" autoComplete="tel-country-code" aria-label="Country code" className={selectClass}>
-                  {DIAL_CODES.map((c) => (
-                    <option key={c.country} value={c.code} label={`${c.flag} ${c.code}`}>
-                      {c.flag} {c.code} {c.country}
-                    </option>
-                  ))}
-                </select>
-                <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[12px] text-[color:var(--ink-mid)]">
-                  &#9662;
-                </span>
-              </div>
+              {/* The closed box shows flag and code, as the old form did;
+                  the country is in the open list (the box is too narrow
+                  for "United Kingdom", and the flag may draw as "GB"). */}
+              <select id="ap-code" name="code" required defaultValue="+44" autoComplete="tel-country-code" aria-label="Country code" className="ask-input">
+                {DIAL_CODES.map((c) => (
+                  <option key={c.country} value={c.code} label={`${c.flag} ${c.code}`}>
+                    {c.flag} {c.code} {c.country}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
-              <label htmlFor="ap-phone" className={labelClass}>
+              <label htmlFor="ap-phone" className="ask-label">
                 Phone number
               </label>
-              <input id="ap-phone" name="phone" type="tel" required autoComplete="tel-national" inputMode="tel" placeholder="7700 900123" className={fieldClass} />
+              <input id="ap-phone" name="phone" type="tel" required autoComplete="tel-national" inputMode="tel" placeholder="7700 900123" className="ask-input" />
             </div>
           </div>
           {kind === "enquiry" && (
             <>
               <div>
-                <label htmlFor="ap-handle" className={labelClass}>
+                <label htmlFor="ap-handle" className="ask-label">
                   Instagram handle
                 </label>
-                <input id="ap-handle" name="handle" type="text" autoComplete="off" placeholder="@yourbrand" className={fieldClass} />
+                <input id="ap-handle" name="handle" type="text" autoComplete="off" placeholder="@yourbrand" className="ask-input" />
               </div>
               <div>
-                <label htmlFor="ap-company" className={labelClass}>
+                <label htmlFor="ap-company" className="ask-label">
                   Company or brand
                 </label>
-                <input id="ap-company" name="company" type="text" autoComplete="organization" placeholder="Brand name" className={fieldClass} />
+                <input id="ap-company" name="company" type="text" autoComplete="organization" placeholder="Brand name" className="ask-input" />
               </div>
               <div className="md:col-span-2">
-                <label htmlFor="ap-message" className={labelClass}>
+                <label htmlFor="ap-message" className="ask-label">
                   What are you looking to achieve?
                 </label>
-                <textarea id="ap-message" name="message" rows={4} placeholder="A few lines on your goals" className={cn(fieldClass, "resize-none")} />
+                <textarea id="ap-message" name="message" rows={4} placeholder="A few lines on your goals" className="ask-input" />
               </div>
             </>
           )}

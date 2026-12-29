@@ -1,15 +1,9 @@
 /**
  * The apply funnel's words and lists, as the old apply.tiltedneedle.com
- * (a WordPress site) had them on 2026-10-13, read off its three pages:
- * the question, the two answers, the two forms and the five cities. The
- * site at apply.tiltedneedle.com now points here; the words are the
- * studio's and stay as written.
+ * (a WordPress site) had them on 2026-10-13, read off its pages: the two
+ * forms and the dialling codes. The site at apply.tiltedneedle.com now
+ * points here; the words are the studio's and stay as written.
  */
-
-export const PRICE_LINE = "Our services start from £15,000 per month. Is this within your budget?";
-export const YES = "Yes, that works for us";
-export const NO = "No, not right now";
-export const CITIES = ["London", "Dubai", "Geneva", "Miami", "New York"];
 
 export const ENQUIRY = {
   title: "Let's work together.",

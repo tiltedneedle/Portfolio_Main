@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { servicesList } from "@/lib/services-data";
-import { films } from "@/lib/films";
+import { READY as EDUCATION_READY } from "@/lib/education";
 import { SITE_URL } from "@/lib/site";
+import { stories } from "@/lib/stories";
 import { privacyLastUpdated, termsLastUpdated } from "@/lib/legal-data";
 import { APPLY_URL } from "@/lib/apply-host";
 import lastmod from "@/lib/lastmod.json";
@@ -35,12 +36,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }> = [
     { path: "", changeFrequency: "weekly", priority: 1 },
-    { path: "/story", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/work", changeFrequency: "weekly", priority: 0.9 },
     { path: "/services", changeFrequency: "monthly", priority: 0.9 },
-    { path: "/work", changeFrequency: "weekly", priority: 0.8 },
-    { path: "/case-studies", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/book-a-call", changeFrequency: "monthly", priority: 0.8 },
+    ...(EDUCATION_READY ? [{ path: "/education", changeFrequency: "monthly" as const, priority: 0.6 }] : []),
     { path: "/careers", changeFrequency: "weekly", priority: 0.7 },
-    { path: "/book-demo", changeFrequency: "monthly", priority: 0.7 },
     { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
     { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
   ];
@@ -58,20 +59,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...films.map((film) => ({
-      url: `${BASE_URL}/film/${film.slug}`,
+    ...stories.map((story) => ({
+      url: `${BASE_URL}/film/${story.slug}`,
       ...dated("/film/*"),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    // The apply funnel, on its own host (lib/apply-host). A Domain property
-    // in Search Console covers every subdomain, so one sitemap may list it.
-    // The landing page keeps its words apart from the two older forms.
-    ...["", "/enquiry", "/referral"].map((step) => ({
-      url: APPLY_URL + step,
-      ...dated(step ? "/apply/*" : "/apply"),
+    // The landing page, on its own host (lib/apply-host). A Domain property in
+    // Search Console covers every subdomain, so one sitemap may list it. The
+    // two older forms beside it still answer, but nothing points at them.
+    {
+      url: APPLY_URL,
+      ...dated("/apply"),
       changeFrequency: "yearly" as const,
       priority: 0.5,
-    })),
+    },
   ];
 }

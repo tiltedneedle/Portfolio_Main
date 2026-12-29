@@ -6,18 +6,20 @@ import { X } from "lucide-react";
 import { CutLink } from "@/components/room/CutLink";
 import { HeroDust } from "@/components/room/HeroDust";
 import { StudioClocks } from "@/components/room/Readouts";
-import { ApplyReel, ServicesReel, StoryReel, WorkReel, type FeedItem } from "@/components/tn/home/Reels";
+import { Mark } from "@/components/tn/Mark";
+import { CallReel, ServicesReel, StoryReel, WorkReel, type FeedItem } from "@/components/tn/home/Reels";
+import { HERO } from "@/lib/home-copy";
 import { useFocusTrap } from "@/lib/use-focus-trap";
-import { DOORS, EMAIL, MORE, PLACES, SOCIALS, STATS, type DoorKey } from "@/lib/tn";
+import { DOORS, EMAIL, MORE, PLACES, SOCIALS, type DoorKey } from "@/lib/tn";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const CURTAIN = [0.76, 0, 0.24, 1] as const;
 
 function Preview({ door, feed }: { door: DoorKey; feed: FeedItem[] }) {
-  if (door === "story") return <StoryReel />;
+  if (door === "about") return <StoryReel />;
   if (door === "services") return <ServicesReel />;
   if (door === "work") return <WorkReel items={feed} />;
-  return <ApplyReel />;
+  return <CallReel />;
 }
 
 /**
@@ -52,7 +54,7 @@ export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClos
 
   const shown: DoorKey = peek ?? here ?? "work";
   const shownDoor = DOORS.find((d) => d.key === shown)!;
-  const ticker = [...STATS.map((s) => s.value + " " + s.label), PLACES].join("   ·   ") + "   ·   ";
+  const ticker = [HERO.eyebrow, PLACES].join("   ·   ") + "   ·   ";
 
   return (
     <AnimatePresence onExitComplete={() => setPeek(null)}>
@@ -76,7 +78,7 @@ export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClos
             {/* the bar's twin: Close sits where Menu was */}
             <div className="relative mx-auto flex h-16 w-full max-w-[1600px] shrink-0 items-center justify-between px-5 md:h-[76px] md:px-8">
               <CutLink href="/" aria-label="Tilted Needle, home" className="flex items-center gap-2.5 text-[color:var(--ink)]" data-track="menu-logo">
-                <span className="mark h-7 md:h-8" aria-hidden="true" />
+                <Mark className="h-7 md:h-8" />
                 <span className="face text-[20px] tracking-[0.05em] md:text-[22px]">Tilted Needle</span>
               </CutLink>
               <button
@@ -175,7 +177,7 @@ export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClos
             >
               <div>
                 <p className="mono mb-3">More</p>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-2 pointer-coarse:gap-5">
                   {MORE.map((l) => (
                     <li key={l.key}>
                       <CutLink href={l.href} data-track={"menu-" + l.key} className="underline-draw text-[16px] text-[color:var(--ink)]">
@@ -198,7 +200,7 @@ export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClos
               </div>
               <div>
                 <p className="mono mb-3">Follow</p>
-                <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                <ul className="flex flex-wrap gap-x-5 gap-y-2 pointer-coarse:gap-y-5">
                   {SOCIALS.map((s) => (
                     <li key={s.label}>
                       <a

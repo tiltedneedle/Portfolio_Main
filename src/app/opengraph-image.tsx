@@ -1,18 +1,18 @@
 import { ImageResponse } from "next/og";
+import { HERO } from "@/lib/home-copy";
 import { INK, MID, RULE, STAGE, TALLY, SlateRow, Stripe, ogFonts } from "@/lib/og";
 
-export const alt = "Tilted Needle. Cut for the scroll.";
+export const alt = "Tilted Needle. " + HERO.title.join(" ");
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const readouts = [
-  { value: "5B+", label: "ORGANIC VIEWS" },
-  { value: "$500M+", label: "CLIENT SALES SUPPORTED" },
-  { value: "11+", label: "FLAGSHIP CLIENTS" },
-];
+// "A bigger stage.": the last word drops to the serif, as it does on the page.
+const [ONE, TWO] = HERO.title;
+const CUT = TWO.lastIndexOf(" ");
 
-// The colours, faces, stripe and slate rows live in lib/og, shared with each
-// film's card (app/(site)/film/[slug]/opengraph-image).
+// The home page's line on a slate. The colours, faces, stripe and slate rows
+// live in lib/og, shared with each case study's card
+// (app/(site)/film/[slug]/opengraph-image).
 export default async function OpengraphImage() {
   return new ImageResponse(
     (
@@ -36,20 +36,17 @@ export default async function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Display", fontSize: 150, lineHeight: 0.86, color: INK, letterSpacing: "0.01em", display: "flex", whiteSpace: "nowrap" }}>
-            CUT FOR THE
+          <div style={{ fontFamily: "Display", fontSize: 158, lineHeight: 0.86, color: INK, letterSpacing: "0.01em", display: "flex", whiteSpace: "nowrap" }}>{ONE.toUpperCase()}</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 30 }}>
+            <div style={{ fontFamily: "Display", fontSize: 158, lineHeight: 0.92, color: INK, letterSpacing: "0.01em", display: "flex", whiteSpace: "nowrap" }}>{TWO.slice(0, CUT).toUpperCase()}</div>
+            <div style={{ fontFamily: "Serif", fontSize: 168, lineHeight: 0.86, color: INK, display: "flex" }}>{TWO.slice(CUT + 1)}</div>
           </div>
-          <div style={{ fontFamily: "Serif", fontSize: 132, lineHeight: 0.9, color: INK, display: "flex", marginTop: 6 }}>scroll.</div>
         </div>
 
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", borderTop: `1px solid ${RULE}`, paddingTop: 18 }}>
-          <div style={{ display: "flex", gap: 56 }}>
-            {readouts.map((r) => (
-              <div key={r.label} style={{ display: "flex", flexDirection: "column" }}>
-                <div style={{ fontFamily: "Display", fontSize: 54, lineHeight: 1, color: INK, display: "flex" }}>{r.value}</div>
-                <div style={{ marginTop: 8, fontFamily: "Mono", fontSize: 16, letterSpacing: "0.12em", color: MID, display: "flex" }}>{r.label}</div>
-              </div>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, fontFamily: "Mono", fontSize: 20, letterSpacing: "0.12em", color: INK }}>
+            <div style={{ display: "flex" }}>CONTENT &amp; PERSONAL BRANDING</div>
+            <div style={{ display: "flex", color: MID }}>FOR FOUNDERS AND BRANDS</div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: "Mono", fontSize: 18, letterSpacing: "0.12em", color: MID }}>
             <div style={{ width: 10, height: 10, borderRadius: 999, background: TALLY, display: "flex" }} />

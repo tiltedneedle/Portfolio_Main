@@ -1,12 +1,8 @@
-# Tilted Needle — The Editing Room
+# Tilted Needle
 
 Next.js 16 (App Router, Turbopack) · React 19 · Tailwind v4 · Framer Motion
 
-The studio's site, built as the room where a reel is assembled. One dark
-visual world; the home page runs as a reel; the six films stand 9:16 on a
-timeline the scroll shuttles; route changes are cuts. The treatment that led
-here is in `PROGRESS.md`, which is also the resume point for anyone picking
-the work up.
+The studio's website. `PROGRESS.md` is the log of how it got here.
 
 ## Running
 
@@ -21,153 +17,207 @@ npx next start -p 3400
 ```
 
 If `next start` fails with `EADDRINUSE`, an older instance still holds the
-port and you would be verifying a stale build. Kill it first:
+port and you would be verifying a stale build. Stop that one first.
 
-```powershell
-Get-NetTCPConnection -LocalPort 3400 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
-```
+## Pages, and where their words are
 
-## Routes
+Every word a visitor reads is in `src/lib`, apart from the layout. Change the
+file, and every place that shows it follows.
 
-| Route | Notes |
+| Page | Words |
 |---|---|
-| `/` | The reel: slate (once per device), cold open, sequence, title card, credits, results, end slate |
-| `/film/[slug]` | One film per page: the published cut (YouTube, loaded on Play) or a link to it, transport for self-hosted files, a match cut to the next, its own share card |
-| `/services` | The studio: four capabilities as an index |
-| `/services/[slug]` | Four detail pages, statically generated from `src/lib/services-data.ts` |
-| `/portfolio` | The library: a pannable, zoomable contact sheet of every published vertical clip |
-| `/careers` | Crew call: perks, expandable roles, application form |
-| `/book-demo` | Calendly embed, coloured from the URL so it sits in the room |
-| `/privacy`, `/terms` | Shared `LegalPage` component |
-| `/api/contact` | Form handler (see below) |
+| `/` | `home-copy.ts`, with `stories.ts`, `examples.ts`, `testimonials.ts`, `people.ts` and `questions.ts` |
+| `/work` | `stories.ts` (the case studies) and `published.json` (everything published) |
+| `/film/[slug]` | `stories.ts`: one case study a page, each with its own share card |
+| `/services` | `home-copy.ts` (the three capabilities) and `services-copy.ts` |
+| `/services/[slug]` | `services-data.ts` |
+| `/about` | `about-copy.ts` and `people.ts` |
+| `/book-a-call` | `enquiry.ts` (the questions' choices) and the page itself |
+| `/education` | `education.ts`: a draft, so the live site answers 404 |
+| `/careers` | `CareersPage.tsx` |
+| `/apply` | `work-with-us.ts`: the landing page at apply.tiltedneedle.com |
+| `/apply/enquiry`, `/apply/referral` | `apply-data.ts` |
+| `/privacy`, `/terms` | `legal-data.ts` |
 
-`src/app/(site)/` is a route group and does not appear in URLs. `/portfolio`
-sits outside it because it owns the full viewport and renders no footer.
+The pages in the bar, the menu and the footer come from `tn.ts`. The one main
+button ("Book a strategy call") is `CallButton`, and its label and address are
+`CALL` in `home-copy.ts`.
 
-## The system
+Pages that have moved (`/book-demo`, `/case-studies`, `/story`) and the old
+Squarespace addresses redirect permanently: `MOVED` and `OLD_SITE` in
+`next.config.ts`.
 
-`src/app/globals.css` holds everything. Four rules carry the look:
+## Draft and live
 
-1. Display type is the condensed face (Big Shoulders Display), heavy,
-   uppercase, tight leading. One word of a statement drops to the serif
-   italic (Instrument Serif), lowercase: `Cut for the <em>scroll.</em>`
-2. The only interface colour is the tally lamp, `--tally`, and it means
-   **state** (playing, live, in flight, error). It never sits on a button.
-3. Labels are mono (JetBrains Mono), 11px, uppercase, tracked: `.mono`.
-   Numbers are tabular. Timecodes use `.tc`.
-4. Corners are square (2px) or pill. Nothing between.
+Something that is not ready to publish carries a `waiting` note in its data
+file. A draft shows it in place with a label saying what it waits for; the
+live site leaves it out, and leaves out a section with nothing else in it. To
+publish it, finish the text and delete the note.
 
-Tokens: `--stage` / `--stage-2` / `--stage-3` for the ground, `--ink` /
-`--ink-soft` / `--ink-mid` for text, `--ink-faint` for decoration only (it
-fails contrast below 24px), `--rule` / `--rule-strong` for hairlines. The
-old paper-system names (`--paper`, `--slab`, …) are aliased so nothing
-reads an undefined variable.
-
-Fonts are vendored in `src/app/fonts/` (all SIL OFL). The site uses the
-variable woff2 files; the `.woff` copies exist only for the OpenGraph image,
-because Satori cannot read woff2 or variable fonts. Swapping a licensed face
-in is a one-file change in `src/app/layout.tsx`.
-
-## The room's parts (`src/components/room/`)
-
-- **Slate** — the clapperboard intro. Server-rendered so nothing flashes
-  beneath it; a layout effect removes it before first paint for anyone who
-  has seen it (`localStorage` `tn-slate-seen`) or prefers reduced motion.
-- **ColdOpen** — the statement over a drifting strip of published stills
-  (HeroBackdrop), with the room's readouts (running timecode, studio
-  clocks) and two mono controls.
-- **Sequence** — six 9:16 frames on a pinned strip. Vertical scroll drives
-  the horizontal shuttle; the ruler underneath shows the playhead and a
-  timecode. The frame under the playhead plays, hover plays any other,
-  focus drives the scroll so keyboard users see what they land on. On
-  phones the frames stack full-screen and play as they arrive. Every frame
-  has a slate that stands until the video reports a frame; a failed source
-  reads **Offline** and stops asking for a load slot.
-- **TitleCard, CreditsRoll, ResultsSlate, EndSlate** — the studio, the
-  clients, the results, contact.
-- **FilmPage** — the film in its well with transport; the idea; the numbers.
-- **CutLink / CutOverlay** (`src/lib/cut.ts`) — route changes drop a black
-  frame, hold it 140ms after the new route commits, then lift. A safety
-  timer lifts it after 2.5s regardless. Links prefetch on hover so the frame
-  waits on the router, not the network. Reduced motion skips the cut.
-- **Cursor** — on fine pointers the arrow becomes a ring that names the
-  click (`data-cursor="Play|Open|Cut|Scrub|Pause"`). Touch and reduced
-  motion keep the native cursor; so do iframes.
-- **Readouts, TopMark** — small instruments.
-
-## Data
-
-- `src/lib/films.ts` — the six films, slugged and numbered, joined with
-  `posters.json` (poster path + duration when extracted).
-- `src/lib/case-studies-data.ts` — the case studies the films are built on.
-- `src/lib/services-data.ts`, `site-data.ts`, `board-videos.ts`, `legal-data.ts`.
-
-### The published index (where the pictures come from)
-
-The original video files were lost with the previous hosting account (see
-`RECOVERY.md`). The site's pictures now come from the studio's own index of
-published work, exported read-only from the ops database:
+A build is a draft in development, on Vercel's previews, and where
+`SITE_DRAFT=1` is set (`src/lib/draft.ts`). Check both before a release:
 
 ```bash
-node scripts/published.mjs
+SITE_DRAFT=1 npm run build
+npm run build
 ```
 
-That writes `src/lib/published.json` (every published clip with a durable
-still: YouTube's own 9:16 thumbnail for Shorts, the studio's cached copy for
-the rest) and `src/lib/published-picks.json` (the per-film picks, the reel,
-and the library count, so the home page never carries the full index). The
-library renders the index as a contact sheet and plays YouTube clips in its
-lightbox; Instagram and TikTok posts open as a still with a link. Films whose
-client has a Short embed it on the film page; films whose client is not in
-the index show their slate.
+`draft.ts` is server only, and so is every file that reads it. A client
+component may import their types, never their values.
 
-The export ends by running `node scripts/display-copies.mjs`, which fetches
-any new still once and makes its display copies (see Images and video).
+## Case studies
 
-### Posters (self-hosted route)
+`stories.ts` holds one entry a client. The page is made from whatever the
+entry has: starting situation, objective, role, approach, films, results,
+feedback. A result needs a date and says what was counted, and views won by
+clipping are kept apart from views on a client's own accounts. The three
+marked `lead` are shown in full on the home page.
 
-`node scripts/posters.mjs` pulls one frame per film with ffmpeg and writes
-`public/posters/<slug>.jpg` plus `src/lib/posters.json`, which win over the
-index picks when present. Run it once the original files are re-hosted and
-the URLs in the data files point somewhere live.
+A story's `shots` are frames out of its films, and they are what the site
+shows large (`clip.ts` has the shapes). They are in `public/work`; run
+`npm run copies` after adding one. Three rules:
 
-## Contact form
+- **Wide, and clear of the captions.** Most films are upright with words
+  across the middle, so a frame is the top of one, above its words: 1080 by
+  720, `ratio: CUT`. A widescreen film gives a whole frame, 1280 by 720,
+  `ratio: FULL`. Nothing is painted out. An upright frame (no `ratio`) is
+  1080 by 1920.
+- **Whole.** Frames stand in a row at one height, each at its own shape, so
+  none is trimmed. With three wide ones or more the story opens on a strip of
+  them that runs on past the edge (`FilmStrip`), with fewer on a row
+  (`FrameRow`). The order is the order they are seen in.
+- **Give a frame its `film`** and it plays when pressed.
 
-`POST /api/contact` sends via Resend when both env vars are set:
+A story also names two short lists out of its `shots`: `home` for the home
+page, and `face` for everywhere else it is listed. On the live site a story
+whose frames are still `waiting` is listed in words alone. Frames that belong
+to no story are in `examples.ts` (the three capabilities, the crew on set) and
+`people.ts` (the studio's own films).
+
+Two of them are shown larger than that, so each is named with what to keep
+of it when the screen's shape cuts it (an `object-position`: a figure for the
+phone, one for the computer):
+
+- `feature`, in a story's own entry, is the film with the width of its page.
+- `REEL`, at the end of `stories.ts`, is the home page's showreel: a frame a
+  client, in the order it is cut. The same frame is the way on to that client
+  at the end of the story before.
+
+Under a story go its own `clips`, made up to three or four out of the library.
+`/work?client=<slug>#library` opens the library on that client.
+
+## Playing a film
+
+One player serves the site (`tn/Screening.tsx`), and nothing of YouTube's loads
+until it opens. `usePlay()` gives a component the way to open it. Films that
+stand together are wrapped in `<Together films={…}>`, and the player goes from
+one to the next; the outermost wrapper wins, so a whole case study is one
+programme. An Instagram or TikTok post has no player here and opens where it
+was published.
+
+## Booking a call
+
+`/book-a-call` asks two short steps of questions, then opens the calendar
+(Calendly, `src/lib/calendly.ts`) with the name, email and answers filled in.
+The answers go to `/api/contact` as the calendar opens. The page says they
+have arrived, or that a call is booked, only once the system concerned says
+so. If the calendar does not open, it offers the calendar in its own tab and
+an email with the answers in it.
+
+`POST /api/contact` serves every form on the site. It sends an email through
+Resend and, for a sales enquiry, posts the same answers as JSON to a CRM:
 
 ```
 RESEND_API_KEY=...
 CONTACT_FROM=noreply@yourdomain.com
 CONTACT_TO=info@tiltedneedle.com   # optional, this is the default
+LEAD_WEBHOOK_URL=...               # optional: the CRM's inbound webhook
 ```
 
-With no transport configured the route answers `{ fallback: true, to, subject }`
-and the client opens a prefilled `mailto:` link, and says "Almost there"
-rather than claiming delivery. Per-IP rate limit (5/min, in memory), 16 KB
-body cap, per-field caps, type checks, email validation, 8s upstream timeout.
-A post whose `Origin` is another site is refused (403), and both forms carry
-a hidden honeypot field (`src/lib/honeypot.ts`): a submission with it filled
-is answered `{ ok: true }` and dropped.
+With neither set the route answers `{ fallback: true, to, subject }`, and the
+form says so rather than claiming delivery. Per-IP rate limit (5/min, in
+memory), 16 KB body cap, per-field caps, type checks, email validation, 8s
+upstream timeout. A post whose `Origin` is another site is refused (403), and
+the forms carry a hidden honeypot field (`src/lib/honeypot.ts`): a submission
+with it filled is answered `{ ok: true }` and dropped.
 
-These variables belong to the Vercel project, and the site moved to its own
-project (Portfolio_Main) on 2026-10-09: a new project starts with none, and
-until they are set every enquiry takes the `mailto:` route. Never test the
-form by sending; run a local server with them unset instead.
+These variables belong to the Vercel project. Never test a form by sending:
+run a local server with them unset instead.
+
+## The site's own visit figures
+
+`src/lib/track` records page views, how far they were read, what was pressed
+(`data-track` labels) and a few named moments (`trackEvent`): the booking form
+started and finished, a call booked, a film played. It never reads what is
+typed, sets no cookie, and stays off for Do Not Track and Global Privacy
+Control. `/insights` shows the figures. It works on this computer only: on a
+deployment nothing is stored and the page is not there.
+
+`npm run simulate` makes pretend visits to a local site so the page has
+something to show; `npm run simulate -- --clear` removes them.
+
+## The look
+
+`src/app/globals.css` holds the tokens and shared classes.
+
+1. Display type is the condensed face (Big Shoulders Display), heavy,
+   uppercase, tight leading. The last word of a headline drops to the serif
+   italic (Instrument Serif), lowercase.
+2. The needle, a fine tilted line, is the site's own mark: before a label,
+   along a list of steps, beside a photograph.
+3. The red, `--tally`, means **state** (playing, error, draft). It never sits
+   on a button.
+4. Labels are mono (JetBrains Mono), uppercase, tracked: `.mono`.
+5. The room is dark, and a band of a page can be lit: `.lit` turns the same
+   tokens round, dark on ivory. It marks a change of subject, so no two stand
+   together. Write colours as tokens and a part works in both.
+6. Every page opens on the work, and the work is shown large, not in a grid of
+   cards: `FilmStrip` (frames that play, running on as the page is scrolled),
+   `FrameRow` and `Frames` (frames side by side, to play and to look at) and
+   `FilmWall` (what has been published, going by). They move only as the page is
+   scrolled, and not at all under reduced motion. The home page's `Showreel` is
+   the one screen that holds still while the page goes by; keep it the only one.
+7. One set of fields for every form: `.ask-label`, `.ask-hint`, `.ask-input`.
+   The landing page at `/apply` keeps its own (`.wwu-*`).
+
+Tokens: `--stage` / `--stage-2` / `--stage-3` for the ground, `--ink` /
+`--ink-soft` / `--ink-mid` for text, `--ink-faint` for decoration only (it
+fails contrast below 24px), `--rule` / `--rule-strong` for hairlines.
+
+`CutLink` and `CutOverlay` (`src/lib/cut.ts`) make a change of page a cut: a
+black frame drops, holds 140ms after the new page commits, then lifts. A
+safety timer lifts it after 2.5s regardless. Reduced motion skips it.
+
+Fonts are vendored in `src/app/fonts/` (all SIL OFL). The site uses the
+variable woff2 files; the `.woff` copies exist only for the share cards,
+because Satori cannot read woff2 or variable fonts.
+
+## The published index
+
+`node scripts/published.mjs` exports the studio's published work, read-only,
+from the ops database into `src/lib/published.json`: every clip with a still
+that lasts (YouTube's own for Shorts, the studio's cached copy for the rest).
+The library on `/work` shows it, and plays YouTube films in place; Instagram
+and TikTok posts open where they were published. A post whose still has gone is
+left out. The export ends by making the stills' display copies (below).
+
+A film counts as upright when its own still is, not by where it was filed:
+YouTube lists many an upright film as an ordinary video. `tn-data.ts` puts the
+library in order, client by client in turn: `LEADS` are the films chosen to
+come first, `LAST` the ones that wait at the end, `LEFT_OUT` the ones not
+shown, and `ACCOUNTS` the names behind the handles in their titles.
+
+The original video files were lost with the previous hosting account; see
+`RECOVERY.md`.
 
 ## Site address and share cards
 
 `src/lib/site.ts` resolves the address every absolute URL is built on
 (canonical links, share cards, robots.txt, the sitemap, structured data):
 `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain, else
-tiltedneedle.com. Adding tiltedneedle.com to the Vercel project moves it
-everywhere at once. Pages build their metadata with `pageMeta()`
+tiltedneedle.com. Pages build their metadata with `pageMeta()`
 (`src/lib/page-meta.ts`), because a page that sets `openGraph` replaces the
-root's card instead of merging into it. Each film has its own card
-(`app/(site)/film/[slug]/opengraph-image.tsx`, shared parts in `src/lib/og.tsx`).
-
-The old Squarespace site's addresses (from its sitemap) redirect permanently
-to their new homes: `OLD_SITE` in `next.config.ts`. Add to it if more old
-links turn up in search results after the domain moves.
+root's card instead of merging into it.
 
 ## Images and video
 
@@ -179,26 +229,32 @@ the repo by `node scripts/display-copies.mjs` (`npm run copies`):
 
 - every picture under `public/` over 16 KB: WebP, 128 to 1920 wide, named for
   its content, listed in `src/lib/display-copies.mjs`;
-- every film still named in `src/` (YouTube's oardefault and mqdefault, the
-  studio's post-thumbnails): fetched once, WebP 256, 384 and 768 wide under
-  `public/display/stills/`, named for the video or file
+- every film still named in `src/` (YouTube's oardefault, maxresdefault and
+  mqdefault, the studio's post-thumbnails): fetched once, WebP 256, 384 and
+  768 wide under `public/display/stills/`, named for the video or file
   (`src/lib/still-copy.mjs`), so the loader carries no list of them.
+
+On a phone no frame asks for more than `48vw` in its `sizes`, and no still for
+more than `28vw` (the library's landscape tiles, `48vw`), however wide it is
+drawn: that is the 640 and the 384 copy on every phone, still over two dots to
+the point, and about half the weight of the next one up.
 
 `npm run build` checks first (prebuild) that every address the loader can give
 is a file, and stops if not. A still its host answers 404 for (a deleted or
 private video) is listed as gone and passes; its frame is as broken as the
-original. After adding a picture or a still by hand, run the script. Background loops use `room/AmbientVideo`, which
-loads a small rendition only when its section is near, and nothing at all
-for reduced motion, data saver, or (where a section says so) phones.
+original. After adding a picture or a still by hand, run the script.
 
 ## Verifying
 
-Visual checks run through Playwright: `next start` on 3400, then drive the
-page and screenshot into a scratch directory (never the repo). Inject
-`.grain{animation:none}` and force `[style*="opacity"]` to 1 to freeze
-reveals for a still. Check `document.body.classList.contains("is-cutting")`
-around a click to time the cut. The custom cursor and slate are absent under
-`emulateMedia({ reducedMotion: "reduce" })` by design.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run seo      # against a local build on port 3400
+```
+
+Visual checks run through Playwright against a local server, with screenshots
+kept out of the repo. Answer `/api/contact` and Calendly from the test itself,
+so nothing is ever sent.
 
 ## Motion and reduced motion
 
@@ -214,9 +270,10 @@ Framer Motion is used through `m.*` components under `LazyMotion` with
 page and layout-projection bookkeeping for each element, for layout and drag
 animations the site never uses. In development a stray `motion.*` throws.
 
-Endless loops (the logo strip, the footer's word strip) are CSS marquees
-(`.marquee` / `.marquee-track` in globals.css): they run on the compositor,
-pause on hover, and stop under reduced motion. Avoid `Intl` in anything that
+The menu's strip is a CSS marquee (`.marquee` / `.marquee-track` in
+globals.css): it runs on the compositor, pauses on hover, and stops under
+reduced motion. A new animation class goes into the `prefers-reduced-motion`
+list at the end of globals.css. Avoid `Intl` in anything that
 runs while the page hydrates: its first call loads ICU data, about 400ms on
 a slow phone (the studio clocks compute London and Dubai time by hand).
 

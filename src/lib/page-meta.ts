@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { HERO } from "@/lib/home-copy";
 
 /** The home card (app/opengraph-image), for pages without a card of their own. */
 const HOME_CARD = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Tilted Needle. Cut for the scroll.",
+  alt: "Tilted Needle. " + HERO.title.join(" "),
 };
 
 type PageMeta = {
@@ -13,11 +14,9 @@ type PageMeta = {
   description: string;
   /** The page's own path, for its canonical link and share URL. */
   path: string;
-  /** "video.other" for a film. */
-  type?: "website" | "video.other";
   /**
    * Whether to attach the home card. A segment with its own opengraph-image
-   * file (the film pages) passes false and gets that one instead.
+   * file (the case studies) passes false and gets that one instead.
    */
   homeCard?: boolean;
 };
@@ -26,12 +25,12 @@ type PageMeta = {
  * A page's title, description and canonical address, repeated into its share
  * cards. In Next a page that sets `openGraph` replaces the root's whole card
  * rather than merging into it, and a page that sets none inherits the root's
- * card wholesale. So every inner page used to share as the home page ("Cut for
- * the scroll", the home description), and the film pages, which did set a
- * card, shared with no picture. Building both cards here keeps title, text
+ * card wholesale. So every inner page used to share as the home page (its
+ * title, its description), and the film pages, which did set a card, shared
+ * with no picture. Building both cards here keeps title, text
  * and image together for every page.
  */
-export function pageMeta({ title, description, path, type = "website", homeCard = true }: PageMeta): Metadata {
+export function pageMeta({ title, description, path, homeCard = true }: PageMeta): Metadata {
   return {
     title,
     description,
@@ -42,7 +41,7 @@ export function pageMeta({ title, description, path, type = "website", homeCard 
       url: path,
       siteName: "Tilted Needle",
       locale: "en_GB",
-      type,
+      type: "website",
       ...(homeCard ? { images: [HOME_CARD] } : {}),
     },
     twitter: {

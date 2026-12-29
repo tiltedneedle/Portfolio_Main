@@ -100,7 +100,9 @@ for (const file of walk(PUBLIC)) {
 // Film stills named in src/.
 const stills = new Set();
 for (const file of walk(SRC)) {
-  if (!/\.(ts|tsx|js|mjs|json)$/.test(file)) continue;
+  // not the list this script writes: a still in it that nothing uses any more
+  // would be named by the list alone, for good
+  if (!/\.(ts|tsx|js|mjs|json)$/.test(file) || file === MANIFEST) continue;
   for (const m of readFileSync(file, "utf8").matchAll(STILL_ADDRESS)) stills.add(m[0]);
 }
 // Windows folds case and YouTube ids do not: two ids differing only in case

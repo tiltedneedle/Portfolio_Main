@@ -1,9 +1,10 @@
-import { servicesList } from "@/lib/services-data";
-import { films } from "@/lib/films";
-import { organizationSchema } from "@/lib/structured-data";
-import { SITE_URL } from "@/lib/site";
 import { applyUrl } from "@/lib/apply-host";
-import { ENQUIRY, REFERRAL } from "@/lib/apply-data";
+import { EDUCATION, READY as EDUCATION_READY } from "@/lib/education";
+import { CALL, CAPABILITIES } from "@/lib/home-copy";
+import { servicesList } from "@/lib/services-data";
+import { SITE_URL } from "@/lib/site";
+import { stories } from "@/lib/stories";
+import { organizationSchema } from "@/lib/structured-data";
 import { LANDING } from "@/lib/work-with-us";
 
 /**
@@ -28,38 +29,33 @@ export function GET() {
     "",
     `Studios in ${org.address.map((a) => a.addressLocality).join(" and ")}; work for clients worldwide. Contact: ${org.email}.`,
     "",
+    "## What we do",
+    "",
+    ...CAPABILITIES.map((c) => `- ${c.title}: ${c.line} ${c.body}`),
+    "",
     "## Services",
     "",
-    ...servicesList.map((s) => `- [${s.title}](${page("/services/" + s.slug)}): ${s.tagline} ${s.description}`),
+    ...servicesList.map((s) => `- [${s.title}](${page("/services/" + s.slug)}): ${s.description}`),
     "",
-    "## Films",
+    "## Case studies",
     "",
-    "Eight case studies, each a person, a claim and a number.",
-    "",
-    ...films.map(
-      (f) =>
-        `- [${f.title}](${page("/film/" + f.slug)}): ${f.client}, ${f.year}. ${f.summary} ${f.metrics
-          .map((m) => `${m.label} ${m.value}`)
-          .join("; ")}. ${f.highlight}.`,
-    ),
+    ...stories.map((s) => `- [${s.client}](${page("/film/" + s.slug)}): ${s.line} ${s.context}`),
     "",
     "## Pages",
     "",
     `- [Home](${page("/")})`,
-    `- [The story](${page("/story")}): who the studio is, where it started, and the results so far`,
-    `- [Our work](${page("/work")}): the eight films, then the library: everything the studio has published, on one board`,
-    `- [Our services](${page("/services")})`,
-    `- [Case studies](${page("/case-studies")}): what came true for the people in the films`,
+    `- [Work](${page("/work")}): the case studies, then everything the studio has published, on one board`,
+    `- [Services](${page("/services")}): strategy, production and distribution, part by part`,
+    `- [About](${page("/about")}): how the studio thinks, where it began and the people in it`,
+    `- [${CALL.label}](${page(CALL.href)}): a few questions, then a time in the calendar`,
+    ...(EDUCATION_READY ? [`- [Education](${page("/education")}): ${EDUCATION.lede}`] : []),
     `- [Careers](${page("/careers")})`,
-    `- [Book a demo](${page("/book-demo")})`,
     `- [Privacy policy](${page("/privacy")})`,
     `- [Terms](${page("/terms")})`,
     "",
     "## Work with us",
     "",
     `- [Work with us](${applyUrl()}): ${LANDING.description}`,
-    `- [Enquiry](${applyUrl("enquiry")}): ${ENQUIRY.lead}`,
-    `- [Get a referral](${applyUrl("referral")}): ${REFERRAL.lead}`,
     "",
     "## Profiles",
     "",

@@ -1,93 +1,112 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import type { LibraryPost } from "@/lib/tn-data";
+import { Kicker, LastWord } from "@/components/tn/Needle";
+import { PlayMark } from "@/components/tn/PlayMark";
+import { usePlay } from "@/components/tn/Screening";
+import { bill, longDate, type Film } from "@/lib/clip";
+import type { LibraryFilm } from "@/lib/tn-data";
 import { cn } from "@/lib/utils";
 
-const PAGE = 36;
+const ALL = "All clients";
+/** How many at first, and how many more each time: whole rows on a wide screen. */
+const PAGE = { tall: 18, wide: 9 };
+
+/** As the player takes it. */
+const filmOf = (f: LibraryFilm): Film | undefined =>
+  f.videoId ? { id: f.videoId, title: f.title, wide: f.wide, still: f.thumb, client: f.client, story: f.story, out: f.platform + ", " + longDate(f.posted) } : undefined;
+
+/** The client the address asks for, by the slug of their story: how a case study links to the rest of their films. */
+const askedFor = () => new URLSearchParams(window.location.search).get("client");
+const never = () => () => {};
 
 /**
- * Everything published, as one board: filter by who it was made for, and a
- * tile opens the post where it lives.
+ * The films, client by client: pick a shape and whose they are, and press one
+ * to watch it here, or where it was published when it cannot play here.
  */
-export function Library({ posts }: { posts: LibraryPost[] }) {
-  const [client, setClient] = useState<string>("All");
-  const [shown, setShown] = useState(PAGE);
+export function Library({ films }: { films: LibraryFilm[] }) {
+  const [wide, setWide] = useState(false);
+  const asked = useSyncExternalStore(never, askedFor, () => null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const client = picked ?? films.find((f) => asked && f.story === asked)?.client ?? ALL;
+  const [pages, setPages] = useState(1);
+  const play = usePlay();
 
+  const inShape = useMemo(() => films.filter((f) => f.wide === wide), [films, wide]);
   const clients = useMemo(() => {
     const count = new Map<string, number>();
-    for (const p of posts) count.set(p.client, (count.get(p.client) ?? 0) + 1);
-    return [...count].sort((a, b) => b[1] - a[1]);
-  }, [posts]);
+    for (const f of inShape) count.set(f.client, (count.get(f.client) ?? 0) + 1);
+    return [...count];
+  }, [inShape]);
 
-  const list = client === "All" ? posts : posts.filter((p) => p.client === client);
-  const visible = list.slice(0, shown);
+  // a client with nothing in the other shape gives way to all of them
+  const whose = clients.some(([name]) => name === client) ? client : ALL;
+  const list = whose === ALL ? inShape : inShape.filter((f) => f.client === whose);
+  const page = wide ? PAGE.wide : PAGE.tall;
+  const visible = list.slice(0, pages * page);
 
   return (
-    <section id="library" data-track-section="library" className="scroll-mt-24 border-t border-[color:var(--rule)]">
-      <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-28">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div>
-            <p className="mono">Everything published</p>
-            <h2 className="display mt-5 text-[clamp(48px,7.4vw,128px)]">The library.</h2>
-            <p className="lede mt-6">The contact sheet. Everything Tilted Needle has published, laid out on one board.</p>
+    <section id="library" data-track-section="library" className="scroll-mt-3 border-t border-[color:var(--rule)]">
+      <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
+        <div className="grid grid-cols-1 items-end gap-x-8 gap-y-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Kicker>Client by client</Kicker>
+            <h2 className="display mt-7 text-[clamp(56px,7.6vw,136px)]">
+              <LastWord text="The library." />
+            </h2>
           </div>
-          <p className="mono tabular text-[color:var(--ink-mid)]">
-            {list.length} of {posts.length} posts
+          <p className="max-w-[36ch] text-[18px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[20px] lg:col-span-4 lg:col-start-9 lg:pb-3">
+            Films we have published for clients, each one listed once. Choose a client, or press a film to watch it.
           </p>
         </div>
 
-        <div role="group" aria-label="Filter by client" className="mt-10 flex flex-wrap gap-2">
-          {[["All", posts.length] as const, ...clients].map(([name, n]) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={client === name}
-              data-track={"library-filter"}
-              onClick={() => {
-                setClient(name);
-                setShown(PAGE);
-              }}
-              className={cn(
-                "pill px-4 py-2.5 text-[11px]",
-                client === name ? "pill-solid" : "pill-outline"
-              )}
-            >
-              {name} <span className="tabular opacity-70">{n}</span>
-            </button>
-          ))}
+        <div className="mt-10 flex flex-col gap-4 md:mt-14 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+          <Choices
+            label="Filter by client"
+            track="library-filter"
+            options={[[ALL, inShape.length], ...clients]}
+            value={whose}
+            onChange={(name) => {
+              setPicked(name);
+              setPages(1);
+            }}
+          />
+          <Choices
+            label="Shape of film"
+            track="library-shape"
+            options={[["Vertical"], ["Landscape"]]}
+            value={wide ? "Landscape" : "Vertical"}
+            onChange={(name) => {
+              setWide(name === "Landscape");
+              setPages(1);
+            }}
+            className="shrink-0"
+          />
         </div>
+        <p role="status" className="sr-only">
+          Showing {visible.length} of {list.length} films
+        </p>
 
-        <ul className="mt-10 grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:gap-3.5 lg:grid-cols-6">
-          {visible.map((p) => (
-            <li key={p.id}>
-              <a
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track="library-post"
-                className="panel group relative block aspect-[9/16] overflow-hidden rounded-[12px]"
-              >
-                <Thumb post={p} />
-                <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[rgba(0,0,0,0.88)] via-transparent to-transparent p-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="line-clamp-3 text-[12px] font-medium leading-snug text-[color:var(--ink)]">{p.title}</span>
-                  <span className="mt-1.5 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.08em] text-[color:var(--ink-soft)]">
-                    {p.client} &middot; {p.platform}
-                  </span>
-                </span>
-                <span className="sr-only">
-                  {p.title}, {p.client} on {p.platform} (opens in a new tab)
-                </span>
-              </a>
+        <ul className={cn("mt-9 grid gap-x-3 gap-y-8 md:mt-12 md:gap-x-5 md:gap-y-12", wide ? "sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6", pages === 1 && (wide ? "max-sm:[&>li:nth-child(n+6)]:hidden" : "max-sm:[&>li:nth-child(n+11)]:hidden"))}>
+          {visible.map((f) => (
+            <li key={f.id}>
+              <Tile
+                film={f}
+                onPlay={() => {
+                  const film = filmOf(f);
+                  // on through whatever is chosen, not just what is showing
+                  if (film) play(film, bill(list.map(filmOf)));
+                }}
+              />
             </li>
           ))}
         </ul>
 
-        {shown < list.length && (
-          <div className="mt-12 flex justify-center">
-            <button type="button" onClick={() => setShown((n) => n + PAGE)} data-track="library-more" className="pill pill-outline px-7 py-3.5">
-              Show more <span className="tabular opacity-70">{list.length - shown}</span>
+        {visible.length < list.length && (
+          <div className="mt-12 flex justify-center md:mt-16">
+            <button type="button" onClick={() => setPages((n) => n + 1)} data-track="library-more" className="pill pill-outline px-7 py-4">
+              Show more films
             </button>
           </div>
         )}
@@ -96,33 +115,68 @@ export function Library({ posts }: { posts: LibraryPost[] }) {
   );
 }
 
-/**
- * A tile's picture. YouTube drops some Shorts' 9:16 still ("oardefault"); the
- * 16:9 one always exists, so a tile falls back to it, laid over a blurred copy,
- * and to a plain slate with the client's name if that fails too.
- */
-function Thumb({ post }: { post: LibraryPost }) {
-  const [src, setSrc] = useState(post.thumb);
-  const [vertical, setVertical] = useState(post.vertical);
+/** A row of choices, one of them on. On a phone it slides. */
+function Choices({ label, track, options, value, onChange, className }: { label: string; track: string; options: (readonly [string, number?])[]; value: string; onChange: (name: string) => void; className?: string }) {
+  return (
+    <div role="group" aria-label={label} className={cn("flex gap-2 max-md:-mx-5 max-md:overflow-x-auto max-md:px-5 max-md:py-1 max-md:[scrollbar-width:none] md:flex-wrap max-md:[&::-webkit-scrollbar]:hidden", className)}>
+      {options.map(([name, n]) => (
+        <button
+          key={name}
+          type="button"
+          aria-pressed={value === name}
+          data-track={track}
+          onClick={() => onChange(name)}
+          className={cn("pill shrink-0 whitespace-nowrap px-4 py-2.5 text-[11px] pointer-coarse:px-[18px] pointer-coarse:py-4", value === name ? "pill-solid" : "pill-outline")}
+        >
+          {name} {n != null && <span className="tabular opacity-70">{n}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Tile({ film, onPlay }: { film: LibraryFilm; onPlay: () => void }) {
+  // some went out with nothing but hashtags: those go by the client's name
+  const name = film.title ? `${film.title}, ${film.client}` : `A film for ${film.client}`;
+  const inside = (
+    <>
+      <span className={cn("block", film.wide ? "still !aspect-video" : "reel")}>
+        <Thumb film={film} />
+        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.5)] via-[rgba(0,0,0,0)_38%] to-transparent" />
+        <PlayMark away={!film.videoId} className="absolute bottom-3 left-3 h-9 w-9 [&_svg]:h-[14px] [&_svg]:w-[14px]" />
+      </span>
+      <span className="mt-3.5 line-clamp-3 break-words text-[15px] font-medium leading-[1.3] text-[color:var(--ink)] [text-wrap:pretty] md:text-[16px]">{film.title || film.client}</span>
+      {film.title && <span className="mono mt-1.5 block text-[10.5px]">{film.client}</span>}
+    </>
+  );
+  return film.videoId ? (
+    <button type="button" onClick={onPlay} data-track="library-post" aria-label={`Play: ${name}`} className="group block w-full text-left">
+      {inside}
+    </button>
+  ) : (
+    <a href={film.url} target="_blank" rel="noopener noreferrer" data-track="library-post" aria-label={`${name}, on ${film.platform} (opens in a new tab)`} className="group block">
+      {inside}
+    </a>
+  );
+}
+
+/** A film's picture, or a plain tile with the client's name should it fail. */
+function Thumb({ film }: { film: LibraryFilm }) {
   const [dead, setDead] = useState(false);
-  const fail = () => {
-    if (src.includes("i.ytimg.com/vi/") && !src.endsWith("/mqdefault.jpg")) {
-      setSrc(src.replace(/\/[a-z0-9_]+\.(jpg|webp)$/i, "/mqdefault.jpg"));
-      setVertical(false);
-    } else setDead(true);
-  };
   if (dead)
     return (
       <span className="absolute inset-0 grid place-items-center p-3 text-center">
-        <span className="mono text-[color:var(--ink-mid)]">{post.client}</span>
+        <span className="mono text-[color:var(--ink-mid)]">{film.client}</span>
       </span>
     );
-  return vertical ? (
-    <Image src={src} alt="" fill onError={fail} sizes="(max-width: 640px) 32vw, (max-width: 1024px) 24vw, 15vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-  ) : (
-    <>
-      <Image src={src} alt="" fill onError={fail} sizes="15vw" className="scale-125 object-cover opacity-60 blur-md" />
-      <Image src={src} alt="" fill onError={fail} sizes="(max-width: 640px) 32vw, 15vw" className="object-contain" />
-    </>
+  return (
+    <Image
+      src={film.thumb}
+      alt=""
+      fill
+      onError={() => setDead(true)}
+      sizes={film.wide ? "(max-width: 767px) 48vw, 31vw" : "(max-width: 767px) 28vw, (max-width: 1023px) 32vw, 16vw"}
+      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+    />
   );
 }

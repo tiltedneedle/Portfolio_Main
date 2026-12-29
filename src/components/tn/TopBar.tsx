@@ -3,26 +3,30 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CutLink } from "@/components/room/CutLink";
+import { Mark } from "@/components/tn/Mark";
 import { MenuPanel } from "@/components/tn/MenuPanel";
 import type { FeedItem } from "@/components/tn/home/Reels";
+import { CALL } from "@/lib/home-copy";
 import { useOnApplyHost } from "@/lib/use-on-apply-host";
 import { DOORS, type DoorKey } from "@/lib/tn";
 import { cn } from "@/lib/utils";
 
-/** Which of the four doors a page sits behind: the door itself or a page under it. */
+/** Which of the four pages a path sits under: the page itself or one behind it. */
 export function doorOf(path: string, onApply = false): DoorKey | null {
-  if (onApply || path.startsWith("/apply")) return "apply";
-  if (path.startsWith("/story")) return "story";
+  if (onApply) return null; // the landing page, at the root of its own address
+  if (path === "/work" || path.startsWith("/film/")) return "work";
   if (path.startsWith("/services")) return "services";
-  if (path === "/work" || path.startsWith("/film/") || path === "/case-studies") return "work";
+  if (path.startsWith("/about")) return "about";
+  if (path.startsWith("/book-a-call")) return "call";
   return null;
 }
 
 /**
- * The bar. The brief's four pages are always in view on a wide screen, the
- * page you are on lit by the lamp; on a phone they are behind Menu. Clear
- * over the page at the top; once the page has scrolled, the room's dark
- * slides in behind it.
+ * The bar: Work, Services, About, and the call as its one button. On a wide
+ * screen all four are in view, the page you are on lit by the lamp; on a
+ * phone the button stays and the pages are behind the menu. Clear over the
+ * page at the top; once the page has scrolled, the room's dark slides in
+ * behind it. Before it, for a keyboard, the way past it.
  */
 export function TopBar({ feed }: { feed: FeedItem[] }) {
   const pathname = usePathname();
@@ -46,22 +50,25 @@ export function TopBar({ feed }: { feed: FeedItem[] }) {
 
   return (
     <>
+      <a href="#main" className="skip-link pill pill-solid h-11 px-5">
+        Skip to the page
+      </a>
       <header
         data-site-bar=""
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500",
-          scrolled ? "bg-[rgba(11,11,12,0.84)] shadow-[0_1px_0_var(--rule)] backdrop-blur-md" : "bg-transparent"
+          scrolled ? "bg-[rgba(11,11,12,0.93)] shadow-[0_1px_0_var(--rule)] backdrop-blur-md" : "bg-transparent"
         )}
       >
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-6 px-5 md:h-[76px] md:px-8">
-          <CutLink href="/" aria-label="Tilted Needle, home" className="flex shrink-0 items-center gap-2.5 text-[color:var(--ink)]" data-track="logo">
-            <span className="mark h-7 md:h-8" aria-hidden="true" />
-            <span className="face text-[20px] tracking-[0.05em] md:text-[22px]">Tilted Needle</span>
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-5 md:h-[76px] md:gap-6 md:px-8">
+          <CutLink href="/" aria-label="Tilted Needle, home" className="flex h-11 shrink-0 items-center gap-2.5 text-[color:var(--ink)]" data-track="logo">
+            <Mark className="h-7 md:h-8" />
+            <span className="face text-[20px] tracking-[0.05em] max-[349px]:hidden md:text-[22px]">Tilted Needle</span>
           </CutLink>
 
-          <nav aria-label="Main" className="max-lg:hidden">
+          <nav aria-label="Main" className="ml-auto max-lg:hidden">
             <ul className="flex items-center gap-1">
-              {DOORS.map((d) => {
+              {DOORS.filter((d) => d.key !== "call").map((d) => {
                 const on = here === d.key;
                 return (
                   <li key={d.key}>
@@ -89,9 +96,14 @@ export function TopBar({ feed }: { feed: FeedItem[] }) {
             </ul>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <CutLink href="/book-demo" data-track="bar-book-demo" className="pill pill-outline px-4 py-2.5 text-[11.5px] max-sm:hidden">
-              Book a demo
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <CutLink
+              href={CALL.href}
+              aria-current={here === "call" ? "page" : undefined}
+              data-track="call-bar"
+              className={cn("pill h-11 px-4 text-[11.5px] md:px-5", here === "call" ? "pill-outline" : "pill-solid")}
+            >
+              {CALL.short}
             </CutLink>
             <button
               type="button"
@@ -99,13 +111,13 @@ export function TopBar({ feed }: { feed: FeedItem[] }) {
               aria-expanded={open}
               aria-controls="site-menu"
               data-track="menu-open"
-              className="group -mr-2 flex items-center gap-2.5 rounded-full px-3 py-2.5 font-[family-name:var(--font-mono)] text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[color:var(--ink)] transition-colors hover:bg-[color:var(--stage-3)]"
+              className="group -mr-3 flex h-11 min-w-11 items-center justify-center gap-2.5 rounded-full px-3 font-[family-name:var(--font-mono)] text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[color:var(--ink)] transition-colors hover:bg-[color:var(--stage-3)]"
             >
-              <span aria-hidden="true" className="flex w-[18px] flex-col items-end gap-[5px]">
+              <span aria-hidden="true" className="flex w-[20px] flex-col items-end gap-[6px] sm:w-[18px] sm:gap-[5px]">
                 <span className="h-[1.5px] w-full bg-current" />
                 <span className="h-[1.5px] w-2/3 bg-current transition-[width] duration-300 group-hover:w-full" />
               </span>
-              Menu
+              <span className="max-sm:sr-only">Menu</span>
             </button>
           </div>
         </div>

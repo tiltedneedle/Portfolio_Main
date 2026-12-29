@@ -1,3 +1,4 @@
+import { longDate } from "@/lib/clip";
 import data from "@/lib/published.json";
 
 /**
@@ -16,12 +17,20 @@ export type Published = {
   url: string;
   videoId: string | null;
   thumb: string;
-  /** false only for long-form YouTube, which is 16:9. */
+  /** false for a 16:9 film: some of YouTube's, and none of the other platforms'. */
   vertical: boolean;
   posted: string;
 };
 
 export const published = data as Published[];
+
+const onYouTube = new Map(published.flatMap((p) => (p.videoId ? [[p.videoId, p] as const] : [])));
+
+/** Where a film on YouTube went out, and when: "YouTube Shorts, 13 August 2026". */
+export function wentOut(videoId: string): string | undefined {
+  const p = onYouTube.get(videoId);
+  return p && PLATFORM_LABEL[p.platform] + ", " + longDate(p.posted);
+}
 
 export const PLATFORM_LABEL: Record<Published["platform"], string> = {
   youtube: "YouTube",
@@ -29,17 +38,3 @@ export const PLATFORM_LABEL: Record<Published["platform"], string> = {
   instagram: "Instagram",
   tiktok: "TikTok",
 };
-
-/** Newest post for a client, preferring a Short (embeddable, 9:16, own still). */
-export function publishedFor(client?: string): Published | undefined {
-  if (!client) return undefined;
-  const mine = published.filter((p) => p.client === client && p.vertical);
-  // EuroEyes publishes in German and English; the site is English.
-  const english = mine.filter((p) => !/[äöüß]/i.test(p.title + p.subject));
-  const pool = english.length ? english : mine;
-  return pool.find((p) => p.platform === "youtube_shorts") ?? pool[0];
-}
-
-// Lives in lib/embed so it can be imported without this index; re-exported
-// here for the board, which needs both.
-export { embedUrl } from "@/lib/embed";

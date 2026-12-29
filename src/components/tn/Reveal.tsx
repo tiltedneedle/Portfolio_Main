@@ -4,14 +4,12 @@ import { useEffect, useRef, type ElementType, type HTMLAttributes, type ReactNod
 import { belowFold } from "@/lib/below-fold";
 import { cn } from "@/lib/utils";
 
-export type RevealKind = "rise" | "left" | "mask" | "wipe" | "zoom";
-
 /**
- * A block that comes on as the reader reaches it, each kind a different
- * move (globals.css, "reveals"). It is served at rest: only a block still
- * below the fold once the page has settled is held back, and it is let go
- * a margin into view. With no script, in print, under reduced motion or in
- * a screenshot it simply reads.
+ * A block that comes on as the reader reaches it: words rise, a picture
+ * opens from its left edge (globals.css, "reveals"). It is served at rest:
+ * only a block still below the fold once the page has settled is held back,
+ * and it is let go a margin into view. With no script, in print, under
+ * reduced motion or in a screenshot it simply reads.
  */
 export function Reveal({
   kind = "rise",
@@ -22,7 +20,7 @@ export function Reveal({
   children,
   ...rest
 }: {
-  kind?: RevealKind;
+  kind?: "rise" | "wipe";
   /** seconds */
   delay?: number;
   as?: ElementType;

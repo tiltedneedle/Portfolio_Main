@@ -1,45 +1,40 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FilmDetail } from "@/components/tn/work/FilmDetail";
 import { JsonLd } from "@/components/JsonLd";
-import { filmBySlug, films, nextFilm } from "@/lib/films";
-import { PLATFORM_LABEL } from "@/lib/published";
-import { filmCards } from "@/lib/tn-data";
+import { StoryPage } from "@/components/tn/work/StoryPage";
 import { pageMeta } from "@/lib/page-meta";
+import { nextStory, stories, storyBySlug } from "@/lib/stories";
 import { breadcrumbSchema } from "@/lib/structured-data";
 
 export function generateStaticParams() {
-  return films.map((f) => ({ slug: f.slug }));
+  return stories.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const film = filmBySlug(slug);
-  if (!film) return {};
-  const title = film.title + " | " + film.client + " | Tilted Needle";
-  // The card's picture is this segment's own opengraph-image (the film's slate).
-  return pageMeta({ title, description: film.summary, path: "/film/" + film.slug, type: "video.other", homeCard: false });
+  const story = storyBySlug(slug);
+  if (!story) return {};
+  // The card's picture is this segment's own opengraph-image.
+  return pageMeta({
+    title: story.client + " | Case study | Tilted Needle",
+    description: story.line + " " + story.context,
+    path: "/film/" + story.slug,
+    homeCard: false,
+  });
 }
 
+/** A case study (components/tn/work/StoryPage). It keeps the address the film pages had. */
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const film = filmBySlug(slug);
-  if (!film) notFound();
-  const cards = filmCards();
-  const card = cards.find((c) => c.slug === film.slug)!;
-  const next = cards.find((c) => c.slug === nextFilm(film).slug)!;
+  const story = storyBySlug(slug);
+  if (!story) notFound();
   return (
     <>
-      <FilmDetail
-        film={card}
-        next={next}
-        embedId={film.embedId}
-        post={film.post ? { url: film.post.url, platform: PLATFORM_LABEL[film.post.platform] } : undefined}
-      />
+      <StoryPage story={story} next={nextStory(story)} />
       <JsonLd
         data={breadcrumbSchema([
-          { name: "Our work", path: "/work" },
-          { name: film.title, path: `/film/${film.slug}` },
+          { name: "Work", path: "/work" },
+          { name: story.client, path: `/film/${story.slug}` },
         ])}
       />
     </>

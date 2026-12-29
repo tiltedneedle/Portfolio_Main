@@ -21,7 +21,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=8KV3wifiTuo",
   "videoId": "8KV3wifiTuo",
-  "thumb": "https://i.ytimg.com/vi/8KV3wifiTuo/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/8KV3wifiTuo/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-09-03"
  },
@@ -86,22 +86,9 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=IFp82Ev3JDw",
   "videoId": "IFp82Ev3JDw",
-  "thumb": "https://i.ytimg.com/vi/IFp82Ev3JDw/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/IFp82Ev3JDw/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-08-30"
- },
- {
-  "id": "f2c3b0da-youtube_shorts",
-  "client": "EuroEyes",
-  "title": "👁️ Kopfschmerzen, verschwommenes Sehen oder trockene Augen? Zeit für einen Augencheck. ✨",
-  "subject": "",
-  "platform": "youtube_shorts",
-  "handle": "EuroEyesUK",
-  "url": "https://www.youtube.com/watch?v=FKrawNcWzmc",
-  "videoId": "FKrawNcWzmc",
-  "thumb": "https://i.ytimg.com/vi/FKrawNcWzmc/oardefault.jpg",
-  "vertical": true,
-  "posted": "2026-08-29"
  },
  {
   "id": "8ad0f84c-youtube_shorts",
@@ -437,7 +424,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=AkYzyC3zTF4",
   "videoId": "AkYzyC3zTF4",
-  "thumb": "https://i.ytimg.com/vi/AkYzyC3zTF4/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/AkYzyC3zTF4/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-08-16"
  },
@@ -555,19 +542,6 @@
   "url": "https://www.tiktok.com/@tiltedneedleteam/video/7673289288255147286",
   "videoId": null,
   "thumb": "https://tkmvuxjnfzbdpditvdbo.supabase.co/storage/v1/object/public/post-thumbnails/38c24e5a-af0a-4a4a-9440-0d8609b9c9a3.jpg",
-  "vertical": true,
-  "posted": "2026-08-13"
- },
- {
-  "id": "8f37ebfb-youtube_shorts",
-  "client": "EuroEyes",
-  "title": "Over 50? Your eyes change, but your options don’t stop. 👁️ Book your consultation 🔗",
-  "subject": "",
-  "platform": "youtube_shorts",
-  "handle": "EuroEyesUK",
-  "url": "https://www.youtube.com/watch?v=v6jEh3QDBKc",
-  "videoId": "v6jEh3QDBKc",
-  "thumb": "https://i.ytimg.com/vi/v6jEh3QDBKc/oardefault.jpg",
   "vertical": true,
   "posted": "2026-08-13"
  },
@@ -944,7 +918,7 @@
   "handle": "Ahmed.Amwell",
   "url": "https://www.youtube.com/watch?v=ACwsoGwlIho",
   "videoId": "ACwsoGwlIho",
-  "thumb": "https://i.ytimg.com/vi/ACwsoGwlIho/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/ACwsoGwlIho/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-08-10"
  },
@@ -1737,7 +1711,7 @@
   "handle": "Ahmed.Amwell",
   "url": "https://www.youtube.com/watch?v=MiTPzuCxgco",
   "videoId": "MiTPzuCxgco",
-  "thumb": "https://i.ytimg.com/vi/MiTPzuCxgco/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/MiTPzuCxgco/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-08-02"
  },
@@ -2647,7 +2621,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=OcT01xFp8wM",
   "videoId": "OcT01xFp8wM",
-  "thumb": "https://i.ytimg.com/vi/OcT01xFp8wM/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/OcT01xFp8wM/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-07-27"
  },
@@ -2790,7 +2764,7 @@
   "handle": "Ahmed.Amwell",
   "url": "https://www.youtube.com/watch?v=8cuClZGY_HA",
   "videoId": "8cuClZGY_HA",
-  "thumb": "https://i.ytimg.com/vi/8cuClZGY_HA/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/8cuClZGY_HA/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-07-26"
  },
@@ -3622,7 +3596,7 @@
   "handle": "Ahmed.Amwell",
   "url": "https://www.youtube.com/watch?v=3TaHO-MT6cw",
   "videoId": "3TaHO-MT6cw",
-  "thumb": "https://i.ytimg.com/vi/3TaHO-MT6cw/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/3TaHO-MT6cw/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-07-19"
  },
@@ -3960,7 +3934,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=Qf3Jc4L9Iik",
   "videoId": "Qf3Jc4L9Iik",
-  "thumb": "https://i.ytimg.com/vi/Qf3Jc4L9Iik/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/Qf3Jc4L9Iik/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-07-14"
  },
@@ -4077,7 +4051,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=Thb0T6wDIQM",
   "videoId": "Thb0T6wDIQM",
-  "thumb": "https://i.ytimg.com/vi/Thb0T6wDIQM/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/Thb0T6wDIQM/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-07-13"
  },
@@ -4454,7 +4428,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=GGWbbD7pblM",
   "videoId": "GGWbbD7pblM",
-  "thumb": "https://i.ytimg.com/vi/GGWbbD7pblM/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/GGWbbD7pblM/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-07-08"
  },
@@ -4636,7 +4610,7 @@
   "handle": "Ahmed.Amwell",
   "url": "https://www.youtube.com/watch?v=OwI_ukpqV3I",
   "videoId": "OwI_ukpqV3I",
-  "thumb": "https://i.ytimg.com/vi/OwI_ukpqV3I/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/OwI_ukpqV3I/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-07-05"
  },
@@ -4896,7 +4870,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=GAcAEFDL7hs",
   "videoId": "GAcAEFDL7hs",
-  "thumb": "https://i.ytimg.com/vi/GAcAEFDL7hs/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/GAcAEFDL7hs/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-06-30"
  },
@@ -5000,7 +4974,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=084bfhP1bNg",
   "videoId": "084bfhP1bNg",
-  "thumb": "https://i.ytimg.com/vi/084bfhP1bNg/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/084bfhP1bNg/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-06-29"
  },
@@ -5416,7 +5390,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=hXB5LGCqp8c",
   "videoId": "hXB5LGCqp8c",
-  "thumb": "https://i.ytimg.com/vi/hXB5LGCqp8c/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/hXB5LGCqp8c/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-06-18"
  },
@@ -5676,7 +5650,7 @@
   "handle": "thejetbusiness",
   "url": "https://www.youtube.com/watch?v=D_ubro-OuZ0",
   "videoId": "D_ubro-OuZ0",
-  "thumb": "https://i.ytimg.com/vi/D_ubro-OuZ0/oardefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/D_ubro-OuZ0/maxresdefault.jpg",
   "vertical": true,
   "posted": "2026-06-13"
  },
@@ -5780,7 +5754,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=hnADExoMwhw",
   "videoId": "hnADExoMwhw",
-  "thumb": "https://i.ytimg.com/vi/hnADExoMwhw/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/hnADExoMwhw/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-06-08"
  },
@@ -5832,7 +5806,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=CumWcSjMoAM",
   "videoId": "CumWcSjMoAM",
-  "thumb": "https://i.ytimg.com/vi/CumWcSjMoAM/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/CumWcSjMoAM/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-06-07"
  },
@@ -6313,7 +6287,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=ee9sy5PedvE",
   "videoId": "ee9sy5PedvE",
-  "thumb": "https://i.ytimg.com/vi/ee9sy5PedvE/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/ee9sy5PedvE/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-05-18"
  },
@@ -6365,7 +6339,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=LdKJeBbSHrs",
   "videoId": "LdKJeBbSHrs",
-  "thumb": "https://i.ytimg.com/vi/LdKJeBbSHrs/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/LdKJeBbSHrs/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-05-08"
  },
@@ -6391,7 +6365,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=qrTNumv5U5o",
   "videoId": "qrTNumv5U5o",
-  "thumb": "https://i.ytimg.com/vi/qrTNumv5U5o/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/qrTNumv5U5o/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-04-27"
  },
@@ -6469,7 +6443,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=mOqbmx5YQqk",
   "videoId": "mOqbmx5YQqk",
-  "thumb": "https://i.ytimg.com/vi/mOqbmx5YQqk/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/mOqbmx5YQqk/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-04-13"
  },
@@ -6495,7 +6469,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=bI7roCaqKs4",
   "videoId": "bI7roCaqKs4",
-  "thumb": "https://i.ytimg.com/vi/bI7roCaqKs4/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/bI7roCaqKs4/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-04-07"
  },
@@ -6508,7 +6482,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=kifBhL8nD9Q",
   "videoId": "kifBhL8nD9Q",
-  "thumb": "https://i.ytimg.com/vi/kifBhL8nD9Q/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/kifBhL8nD9Q/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-04-02"
  },
@@ -6521,7 +6495,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=glCa7SbXS1Q",
   "videoId": "glCa7SbXS1Q",
-  "thumb": "https://i.ytimg.com/vi/glCa7SbXS1Q/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/glCa7SbXS1Q/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-03-31"
  },
@@ -6534,7 +6508,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=AnlXz3rYF_M",
   "videoId": "AnlXz3rYF_M",
-  "thumb": "https://i.ytimg.com/vi/AnlXz3rYF_M/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/AnlXz3rYF_M/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-03-30"
  },
@@ -6547,7 +6521,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=3lzGX3BpV68",
   "videoId": "3lzGX3BpV68",
-  "thumb": "https://i.ytimg.com/vi/3lzGX3BpV68/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/3lzGX3BpV68/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-03-18"
  },
@@ -6573,7 +6547,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=SE_lxQavIeU",
   "videoId": "SE_lxQavIeU",
-  "thumb": "https://i.ytimg.com/vi/SE_lxQavIeU/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/SE_lxQavIeU/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-03-06"
  },
@@ -6586,7 +6560,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=c-AKQoMBCc0",
   "videoId": "c-AKQoMBCc0",
-  "thumb": "https://i.ytimg.com/vi/c-AKQoMBCc0/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/c-AKQoMBCc0/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-02-24"
  },
@@ -6599,7 +6573,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=fBuLOj1uZK4",
   "videoId": "fBuLOj1uZK4",
-  "thumb": "https://i.ytimg.com/vi/fBuLOj1uZK4/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/fBuLOj1uZK4/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-02-10"
  },
@@ -6651,7 +6625,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=PR9Mh6R1-XA",
   "videoId": "PR9Mh6R1-XA",
-  "thumb": "https://i.ytimg.com/vi/PR9Mh6R1-XA/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/PR9Mh6R1-XA/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-01-21"
  },
@@ -6664,7 +6638,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=SBD9CFfLSuI",
   "videoId": "SBD9CFfLSuI",
-  "thumb": "https://i.ytimg.com/vi/SBD9CFfLSuI/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/SBD9CFfLSuI/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-01-18"
  },
@@ -6677,7 +6651,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=ltzwxUFDov8",
   "videoId": "ltzwxUFDov8",
-  "thumb": "https://i.ytimg.com/vi/ltzwxUFDov8/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/ltzwxUFDov8/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-01-10"
  },
@@ -6690,7 +6664,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=NGYGKmE5WFo",
   "videoId": "NGYGKmE5WFo",
-  "thumb": "https://i.ytimg.com/vi/NGYGKmE5WFo/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/NGYGKmE5WFo/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-01-08"
  },
@@ -6716,7 +6690,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=3cwJauH3GM0",
   "videoId": "3cwJauH3GM0",
-  "thumb": "https://i.ytimg.com/vi/3cwJauH3GM0/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/3cwJauH3GM0/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-01-06"
  },
@@ -6729,7 +6703,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=aQhjiZ8A72k",
   "videoId": "aQhjiZ8A72k",
-  "thumb": "https://i.ytimg.com/vi/aQhjiZ8A72k/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/aQhjiZ8A72k/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-01-04"
  },
@@ -6742,7 +6716,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=rQj1iuAy_E4",
   "videoId": "rQj1iuAy_E4",
-  "thumb": "https://i.ytimg.com/vi/rQj1iuAy_E4/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/rQj1iuAy_E4/maxresdefault.jpg",
   "vertical": false,
   "posted": "2026-01-02"
  },
@@ -6755,7 +6729,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=WjYnNiHoB24",
   "videoId": "WjYnNiHoB24",
-  "thumb": "https://i.ytimg.com/vi/WjYnNiHoB24/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/WjYnNiHoB24/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-31"
  },
@@ -6768,7 +6742,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=h6D5oqLUjFE",
   "videoId": "h6D5oqLUjFE",
-  "thumb": "https://i.ytimg.com/vi/h6D5oqLUjFE/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/h6D5oqLUjFE/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-29"
  },
@@ -6781,7 +6755,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=rNk2XKH1ovE",
   "videoId": "rNk2XKH1ovE",
-  "thumb": "https://i.ytimg.com/vi/rNk2XKH1ovE/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/rNk2XKH1ovE/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-27"
  },
@@ -6820,7 +6794,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=qD6ZiIZPi1A",
   "videoId": "qD6ZiIZPi1A",
-  "thumb": "https://i.ytimg.com/vi/qD6ZiIZPi1A/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/qD6ZiIZPi1A/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-25"
  },
@@ -6833,7 +6807,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=yATep4jjoF4",
   "videoId": "yATep4jjoF4",
-  "thumb": "https://i.ytimg.com/vi/yATep4jjoF4/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/yATep4jjoF4/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-23"
  },
@@ -6846,7 +6820,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=S9pQruz5ipE",
   "videoId": "S9pQruz5ipE",
-  "thumb": "https://i.ytimg.com/vi/S9pQruz5ipE/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/S9pQruz5ipE/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-21"
  },
@@ -6859,7 +6833,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=Qqsu6r3l5Xo",
   "videoId": "Qqsu6r3l5Xo",
-  "thumb": "https://i.ytimg.com/vi/Qqsu6r3l5Xo/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/Qqsu6r3l5Xo/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-21"
  },
@@ -6872,8 +6846,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=ho4sjM5lfmI",
   "videoId": "ho4sjM5lfmI",
-  "thumb": "https://i.ytimg.com/vi/ho4sjM5lfmI/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/ho4sjM5lfmI/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-20"
  },
  {
@@ -6885,8 +6859,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=DINMzClU074",
   "videoId": "DINMzClU074",
-  "thumb": "https://i.ytimg.com/vi/DINMzClU074/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/DINMzClU074/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-20"
  },
  {
@@ -6898,8 +6872,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=1soQ4fxvmbo",
   "videoId": "1soQ4fxvmbo",
-  "thumb": "https://i.ytimg.com/vi/1soQ4fxvmbo/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/1soQ4fxvmbo/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-20"
  },
  {
@@ -6911,8 +6885,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=bWCHrhhmXtc",
   "videoId": "bWCHrhhmXtc",
-  "thumb": "https://i.ytimg.com/vi/bWCHrhhmXtc/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/bWCHrhhmXtc/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-20"
  },
  {
@@ -6924,8 +6898,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=4CRedZ8T748",
   "videoId": "4CRedZ8T748",
-  "thumb": "https://i.ytimg.com/vi/4CRedZ8T748/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/4CRedZ8T748/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-20"
  },
  {
@@ -6937,8 +6911,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=OPOvoCkRKxs",
   "videoId": "OPOvoCkRKxs",
-  "thumb": "https://i.ytimg.com/vi/OPOvoCkRKxs/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/OPOvoCkRKxs/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-20"
  },
  {
@@ -6950,8 +6924,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=J06CGC6KY0A",
   "videoId": "J06CGC6KY0A",
-  "thumb": "https://i.ytimg.com/vi/J06CGC6KY0A/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/J06CGC6KY0A/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-20"
  },
  {
@@ -6976,8 +6950,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=G99InfPUlHg",
   "videoId": "G99InfPUlHg",
-  "thumb": "https://i.ytimg.com/vi/G99InfPUlHg/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/G99InfPUlHg/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-19"
  },
  {
@@ -6989,8 +6963,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=IWvdFGcz3-4",
   "videoId": "IWvdFGcz3-4",
-  "thumb": "https://i.ytimg.com/vi/IWvdFGcz3-4/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/IWvdFGcz3-4/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-19"
  },
  {
@@ -7002,8 +6976,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=T_DHMPkTwAc",
   "videoId": "T_DHMPkTwAc",
-  "thumb": "https://i.ytimg.com/vi/T_DHMPkTwAc/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/T_DHMPkTwAc/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-19"
  },
  {
@@ -7015,7 +6989,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=oYO_E_qhGV4",
   "videoId": "oYO_E_qhGV4",
-  "thumb": "https://i.ytimg.com/vi/oYO_E_qhGV4/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/oYO_E_qhGV4/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-18"
  },
@@ -7028,7 +7002,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=N-JaRfLwmyY",
   "videoId": "N-JaRfLwmyY",
-  "thumb": "https://i.ytimg.com/vi/N-JaRfLwmyY/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/N-JaRfLwmyY/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-18"
  },
@@ -7041,8 +7015,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=3OOH4UabKHw",
   "videoId": "3OOH4UabKHw",
-  "thumb": "https://i.ytimg.com/vi/3OOH4UabKHw/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/3OOH4UabKHw/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-18"
  },
  {
@@ -7054,8 +7028,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=Li8antuiVEI",
   "videoId": "Li8antuiVEI",
-  "thumb": "https://i.ytimg.com/vi/Li8antuiVEI/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/Li8antuiVEI/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-18"
  },
  {
@@ -7067,8 +7041,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=8EI4JC1thqc",
   "videoId": "8EI4JC1thqc",
-  "thumb": "https://i.ytimg.com/vi/8EI4JC1thqc/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/8EI4JC1thqc/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-17"
  },
  {
@@ -7080,7 +7054,7 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=PvEZs1e9WMs",
   "videoId": "PvEZs1e9WMs",
-  "thumb": "https://i.ytimg.com/vi/PvEZs1e9WMs/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/PvEZs1e9WMs/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-12-17"
  },
@@ -7093,8 +7067,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=tIt1mO1PCvA",
   "videoId": "tIt1mO1PCvA",
-  "thumb": "https://i.ytimg.com/vi/tIt1mO1PCvA/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/tIt1mO1PCvA/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-17"
  },
  {
@@ -7106,8 +7080,8 @@
   "handle": "yusufnik8",
   "url": "https://www.youtube.com/watch?v=tLF9tcGaZsg",
   "videoId": "tLF9tcGaZsg",
-  "thumb": "https://i.ytimg.com/vi/tLF9tcGaZsg/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/tLF9tcGaZsg/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-12-17"
  },
  {
@@ -7119,7 +7093,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=chIxIYfVNXo",
   "videoId": "chIxIYfVNXo",
-  "thumb": "https://i.ytimg.com/vi/chIxIYfVNXo/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/chIxIYfVNXo/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-11-26"
  },
@@ -7132,7 +7106,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=EfWBnoZ4PGA",
   "videoId": "EfWBnoZ4PGA",
-  "thumb": "https://i.ytimg.com/vi/EfWBnoZ4PGA/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/EfWBnoZ4PGA/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-11-19"
  },
@@ -7145,7 +7119,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=MRVl1xdsoXs",
   "videoId": "MRVl1xdsoXs",
-  "thumb": "https://i.ytimg.com/vi/MRVl1xdsoXs/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/MRVl1xdsoXs/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-11-17"
  },
@@ -7158,7 +7132,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=6PDlXTO6Q1M",
   "videoId": "6PDlXTO6Q1M",
-  "thumb": "https://i.ytimg.com/vi/6PDlXTO6Q1M/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/6PDlXTO6Q1M/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-10-21"
  },
@@ -7171,7 +7145,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=1IwDtZQvcEQ",
   "videoId": "1IwDtZQvcEQ",
-  "thumb": "https://i.ytimg.com/vi/1IwDtZQvcEQ/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/1IwDtZQvcEQ/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-10-12"
  },
@@ -7184,7 +7158,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=n_j7iROqEzk",
   "videoId": "n_j7iROqEzk",
-  "thumb": "https://i.ytimg.com/vi/n_j7iROqEzk/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/n_j7iROqEzk/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-10-09"
  },
@@ -7197,7 +7171,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=CD2UGsbWpIo",
   "videoId": "CD2UGsbWpIo",
-  "thumb": "https://i.ytimg.com/vi/CD2UGsbWpIo/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/CD2UGsbWpIo/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-09-28"
  },
@@ -7210,7 +7184,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=KjirIo-XU3c",
   "videoId": "KjirIo-XU3c",
-  "thumb": "https://i.ytimg.com/vi/KjirIo-XU3c/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/KjirIo-XU3c/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-09-17"
  },
@@ -7249,7 +7223,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=6js39mCKPR8",
   "videoId": "6js39mCKPR8",
-  "thumb": "https://i.ytimg.com/vi/6js39mCKPR8/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/6js39mCKPR8/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-09-15"
  },
@@ -7262,7 +7236,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=lW_QZjgvE5w",
   "videoId": "lW_QZjgvE5w",
-  "thumb": "https://i.ytimg.com/vi/lW_QZjgvE5w/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/lW_QZjgvE5w/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-09-10"
  },
@@ -7275,7 +7249,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=W7aOWuUMnEc",
   "videoId": "W7aOWuUMnEc",
-  "thumb": "https://i.ytimg.com/vi/W7aOWuUMnEc/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/W7aOWuUMnEc/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-09-10"
  },
@@ -7288,7 +7262,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=XJIftAslPIY",
   "videoId": "XJIftAslPIY",
-  "thumb": "https://i.ytimg.com/vi/XJIftAslPIY/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/XJIftAslPIY/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-09-05"
  },
@@ -7301,7 +7275,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=3dsSlKT0kDc",
   "videoId": "3dsSlKT0kDc",
-  "thumb": "https://i.ytimg.com/vi/3dsSlKT0kDc/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/3dsSlKT0kDc/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-09-04"
  },
@@ -7314,7 +7288,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=-0Q2mEIYrtQ",
   "videoId": "-0Q2mEIYrtQ",
-  "thumb": "https://i.ytimg.com/vi/-0Q2mEIYrtQ/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/-0Q2mEIYrtQ/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-09-02"
  },
@@ -7327,7 +7301,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=OA2KzXXNu94",
   "videoId": "OA2KzXXNu94",
-  "thumb": "https://i.ytimg.com/vi/OA2KzXXNu94/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/OA2KzXXNu94/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-08-11"
  },
@@ -7340,7 +7314,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=pdcf_yD2u2Q",
   "videoId": "pdcf_yD2u2Q",
-  "thumb": "https://i.ytimg.com/vi/pdcf_yD2u2Q/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/pdcf_yD2u2Q/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-07-31"
  },
@@ -7353,7 +7327,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=U2pkNLZDeFs",
   "videoId": "U2pkNLZDeFs",
-  "thumb": "https://i.ytimg.com/vi/U2pkNLZDeFs/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/U2pkNLZDeFs/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-07-14"
  },
@@ -7366,7 +7340,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=1ByZ0MPDVdc",
   "videoId": "1ByZ0MPDVdc",
-  "thumb": "https://i.ytimg.com/vi/1ByZ0MPDVdc/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/1ByZ0MPDVdc/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-07-03"
  },
@@ -7379,7 +7353,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=TE8rjk31Y7U",
   "videoId": "TE8rjk31Y7U",
-  "thumb": "https://i.ytimg.com/vi/TE8rjk31Y7U/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/TE8rjk31Y7U/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-07-02"
  },
@@ -7392,7 +7366,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=riXOCdL-BFw",
   "videoId": "riXOCdL-BFw",
-  "thumb": "https://i.ytimg.com/vi/riXOCdL-BFw/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/riXOCdL-BFw/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-06-15"
  },
@@ -7405,7 +7379,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=dHuOi_7FYwc",
   "videoId": "dHuOi_7FYwc",
-  "thumb": "https://i.ytimg.com/vi/dHuOi_7FYwc/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/dHuOi_7FYwc/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-05-28"
  },
@@ -7418,7 +7392,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=sfZ40u_uFdo",
   "videoId": "sfZ40u_uFdo",
-  "thumb": "https://i.ytimg.com/vi/sfZ40u_uFdo/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/sfZ40u_uFdo/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-05-26"
  },
@@ -7431,7 +7405,7 @@
   "handle": "AmeerhNaran",
   "url": "https://www.youtube.com/watch?v=1uBvlg0woQY",
   "videoId": "1uBvlg0woQY",
-  "thumb": "https://i.ytimg.com/vi/1uBvlg0woQY/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/1uBvlg0woQY/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-05-09"
  },
@@ -7444,7 +7418,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=w0GEa4IcCg8",
   "videoId": "w0GEa4IcCg8",
-  "thumb": "https://i.ytimg.com/vi/w0GEa4IcCg8/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/w0GEa4IcCg8/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-04-25"
  },
@@ -7470,8 +7444,8 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=SMs5QmesFk0",
   "videoId": "SMs5QmesFk0",
-  "thumb": "https://i.ytimg.com/vi/SMs5QmesFk0/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/SMs5QmesFk0/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-03-07"
  },
  {
@@ -7483,7 +7457,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=qV0yUJQSz-c",
   "videoId": "qV0yUJQSz-c",
-  "thumb": "https://i.ytimg.com/vi/qV0yUJQSz-c/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/qV0yUJQSz-c/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-03-07"
  },
@@ -7496,8 +7470,8 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=6ipfuzM8QYc",
   "videoId": "6ipfuzM8QYc",
-  "thumb": "https://i.ytimg.com/vi/6ipfuzM8QYc/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/6ipfuzM8QYc/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-03-07"
  },
  {
@@ -7509,8 +7483,8 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=CeuF0A7UFCs",
   "videoId": "CeuF0A7UFCs",
-  "thumb": "https://i.ytimg.com/vi/CeuF0A7UFCs/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/CeuF0A7UFCs/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-03-06"
  },
  {
@@ -7522,7 +7496,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=NX03Np3Q-4o",
   "videoId": "NX03Np3Q-4o",
-  "thumb": "https://i.ytimg.com/vi/NX03Np3Q-4o/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/NX03Np3Q-4o/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-02-26"
  },
@@ -7535,7 +7509,7 @@
   "handle": "euroeyes",
   "url": "https://www.youtube.com/watch?v=mZZIvwlOZD8",
   "videoId": "mZZIvwlOZD8",
-  "thumb": "https://i.ytimg.com/vi/mZZIvwlOZD8/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/mZZIvwlOZD8/maxresdefault.jpg",
   "vertical": false,
   "posted": "2025-02-25"
  },
@@ -7548,8 +7522,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=9u1-b7OQRe4",
   "videoId": "9u1-b7OQRe4",
-  "thumb": "https://i.ytimg.com/vi/9u1-b7OQRe4/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/9u1-b7OQRe4/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-02-21"
  },
  {
@@ -7561,8 +7535,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=rsyzp983mbA",
   "videoId": "rsyzp983mbA",
-  "thumb": "https://i.ytimg.com/vi/rsyzp983mbA/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/rsyzp983mbA/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-02-18"
  },
  {
@@ -7574,8 +7548,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=iVdClwHZct8",
   "videoId": "iVdClwHZct8",
-  "thumb": "https://i.ytimg.com/vi/iVdClwHZct8/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/iVdClwHZct8/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-02-11"
  },
  {
@@ -7587,8 +7561,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=aDrHdSKgt0k",
   "videoId": "aDrHdSKgt0k",
-  "thumb": "https://i.ytimg.com/vi/aDrHdSKgt0k/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/aDrHdSKgt0k/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-02-07"
  },
  {
@@ -7600,8 +7574,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=Gk_OvIL9KwU",
   "videoId": "Gk_OvIL9KwU",
-  "thumb": "https://i.ytimg.com/vi/Gk_OvIL9KwU/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/Gk_OvIL9KwU/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-02-04"
  },
  {
@@ -7613,8 +7587,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=BIa8_YqqUCE",
   "videoId": "BIa8_YqqUCE",
-  "thumb": "https://i.ytimg.com/vi/BIa8_YqqUCE/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/BIa8_YqqUCE/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-02-02"
  },
  {
@@ -7626,8 +7600,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=OGMnzHEM23s",
   "videoId": "OGMnzHEM23s",
-  "thumb": "https://i.ytimg.com/vi/OGMnzHEM23s/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/OGMnzHEM23s/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-02-01"
  },
  {
@@ -7639,8 +7613,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=VtuwsE16ziM",
   "videoId": "VtuwsE16ziM",
-  "thumb": "https://i.ytimg.com/vi/VtuwsE16ziM/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/VtuwsE16ziM/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-01-27"
  },
  {
@@ -7652,8 +7626,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=s1Nq4UgUDeU",
   "videoId": "s1Nq4UgUDeU",
-  "thumb": "https://i.ytimg.com/vi/s1Nq4UgUDeU/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/s1Nq4UgUDeU/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-01-13"
  },
  {
@@ -7665,8 +7639,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=ty3i6g5s6PQ",
   "videoId": "ty3i6g5s6PQ",
-  "thumb": "https://i.ytimg.com/vi/ty3i6g5s6PQ/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/ty3i6g5s6PQ/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-01-10"
  },
  {
@@ -7678,8 +7652,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=qDAl-F9KYAI",
   "videoId": "qDAl-F9KYAI",
-  "thumb": "https://i.ytimg.com/vi/qDAl-F9KYAI/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/qDAl-F9KYAI/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-01-08"
  },
  {
@@ -7691,8 +7665,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=B_ZaReRni3E",
   "videoId": "B_ZaReRni3E",
-  "thumb": "https://i.ytimg.com/vi/B_ZaReRni3E/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/B_ZaReRni3E/oardefault.jpg",
+  "vertical": true,
   "posted": "2025-01-06"
  },
  {
@@ -7704,8 +7678,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=jKflw5b8CVU",
   "videoId": "jKflw5b8CVU",
-  "thumb": "https://i.ytimg.com/vi/jKflw5b8CVU/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/jKflw5b8CVU/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-12-31"
  },
  {
@@ -7717,8 +7691,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=f3zB7EOV_O0",
   "videoId": "f3zB7EOV_O0",
-  "thumb": "https://i.ytimg.com/vi/f3zB7EOV_O0/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/f3zB7EOV_O0/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-12-24"
  },
  {
@@ -7730,8 +7704,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=FlMwuZzkttc",
   "videoId": "FlMwuZzkttc",
-  "thumb": "https://i.ytimg.com/vi/FlMwuZzkttc/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/FlMwuZzkttc/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-12-22"
  },
  {
@@ -7743,8 +7717,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=onIZuuqtuJg",
   "videoId": "onIZuuqtuJg",
-  "thumb": "https://i.ytimg.com/vi/onIZuuqtuJg/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/onIZuuqtuJg/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-12-19"
  },
  {
@@ -7756,8 +7730,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=fK3eLh4Y2SY",
   "videoId": "fK3eLh4Y2SY",
-  "thumb": "https://i.ytimg.com/vi/fK3eLh4Y2SY/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/fK3eLh4Y2SY/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-12-17"
  },
  {
@@ -7769,8 +7743,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=0aW6K2-a4gc",
   "videoId": "0aW6K2-a4gc",
-  "thumb": "https://i.ytimg.com/vi/0aW6K2-a4gc/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/0aW6K2-a4gc/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-12-09"
  },
  {
@@ -7782,8 +7756,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=F3Xd35Fcx8k",
   "videoId": "F3Xd35Fcx8k",
-  "thumb": "https://i.ytimg.com/vi/F3Xd35Fcx8k/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/F3Xd35Fcx8k/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-12-05"
  },
  {
@@ -7795,8 +7769,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=2nmpDrfa9A4",
   "videoId": "2nmpDrfa9A4",
-  "thumb": "https://i.ytimg.com/vi/2nmpDrfa9A4/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/2nmpDrfa9A4/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-12-01"
  },
  {
@@ -7808,8 +7782,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=HoKlO_lENsM",
   "videoId": "HoKlO_lENsM",
-  "thumb": "https://i.ytimg.com/vi/HoKlO_lENsM/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/HoKlO_lENsM/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-30"
  },
  {
@@ -7821,8 +7795,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=Xc1vpASPFcE",
   "videoId": "Xc1vpASPFcE",
-  "thumb": "https://i.ytimg.com/vi/Xc1vpASPFcE/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/Xc1vpASPFcE/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-29"
  },
  {
@@ -7834,8 +7808,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=bxi5ETkYpcY",
   "videoId": "bxi5ETkYpcY",
-  "thumb": "https://i.ytimg.com/vi/bxi5ETkYpcY/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/bxi5ETkYpcY/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-27"
  },
  {
@@ -7847,8 +7821,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=7FIU-AYIkvI",
   "videoId": "7FIU-AYIkvI",
-  "thumb": "https://i.ytimg.com/vi/7FIU-AYIkvI/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/7FIU-AYIkvI/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-26"
  },
  {
@@ -7860,8 +7834,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=yrsBFOXzgfU",
   "videoId": "yrsBFOXzgfU",
-  "thumb": "https://i.ytimg.com/vi/yrsBFOXzgfU/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/yrsBFOXzgfU/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-26"
  },
  {
@@ -7873,8 +7847,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=KYKmKi6Rm88",
   "videoId": "KYKmKi6Rm88",
-  "thumb": "https://i.ytimg.com/vi/KYKmKi6Rm88/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/KYKmKi6Rm88/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-24"
  },
  {
@@ -7886,8 +7860,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=_3XOaAvsWN4",
   "videoId": "_3XOaAvsWN4",
-  "thumb": "https://i.ytimg.com/vi/_3XOaAvsWN4/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/_3XOaAvsWN4/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-19"
  },
  {
@@ -7899,8 +7873,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=mD57ddAqHVs",
   "videoId": "mD57ddAqHVs",
-  "thumb": "https://i.ytimg.com/vi/mD57ddAqHVs/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/mD57ddAqHVs/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-12"
  },
  {
@@ -7912,8 +7886,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=dlL2ip-RiFI",
   "videoId": "dlL2ip-RiFI",
-  "thumb": "https://i.ytimg.com/vi/dlL2ip-RiFI/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/dlL2ip-RiFI/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-06"
  },
  {
@@ -7925,8 +7899,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=KoVUYTR68i8",
   "videoId": "KoVUYTR68i8",
-  "thumb": "https://i.ytimg.com/vi/KoVUYTR68i8/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/KoVUYTR68i8/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-11-03"
  },
  {
@@ -7938,8 +7912,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=4lFAyG2akYk",
   "videoId": "4lFAyG2akYk",
-  "thumb": "https://i.ytimg.com/vi/4lFAyG2akYk/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/4lFAyG2akYk/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-10-29"
  },
  {
@@ -7951,8 +7925,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=FohmWPuGNLE",
   "videoId": "FohmWPuGNLE",
-  "thumb": "https://i.ytimg.com/vi/FohmWPuGNLE/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/FohmWPuGNLE/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-10-24"
  },
  {
@@ -7964,8 +7938,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=rVUfGWyGz4s",
   "videoId": "rVUfGWyGz4s",
-  "thumb": "https://i.ytimg.com/vi/rVUfGWyGz4s/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/rVUfGWyGz4s/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-10-22"
  },
  {
@@ -7977,8 +7951,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=Sh9uk7G2pS8",
   "videoId": "Sh9uk7G2pS8",
-  "thumb": "https://i.ytimg.com/vi/Sh9uk7G2pS8/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/Sh9uk7G2pS8/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-10-20"
  },
  {
@@ -7990,7 +7964,7 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=KNpv2P2HqbE",
   "videoId": "KNpv2P2HqbE",
-  "thumb": "https://i.ytimg.com/vi/KNpv2P2HqbE/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/KNpv2P2HqbE/maxresdefault.jpg",
   "vertical": false,
   "posted": "2024-10-18"
  },
@@ -8003,7 +7977,7 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=fcTmXi1R0oU",
   "videoId": "fcTmXi1R0oU",
-  "thumb": "https://i.ytimg.com/vi/fcTmXi1R0oU/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/fcTmXi1R0oU/maxresdefault.jpg",
   "vertical": false,
   "posted": "2024-10-18"
  },
@@ -8016,7 +7990,7 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=z-6ZRgvTgkA",
   "videoId": "z-6ZRgvTgkA",
-  "thumb": "https://i.ytimg.com/vi/z-6ZRgvTgkA/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/z-6ZRgvTgkA/maxresdefault.jpg",
   "vertical": false,
   "posted": "2024-10-18"
  },
@@ -8029,7 +8003,7 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=ckYgQKdnTb0",
   "videoId": "ckYgQKdnTb0",
-  "thumb": "https://i.ytimg.com/vi/ckYgQKdnTb0/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/ckYgQKdnTb0/maxresdefault.jpg",
   "vertical": false,
   "posted": "2024-10-18"
  },
@@ -8042,7 +8016,7 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=u_v5Efh3y2c",
   "videoId": "u_v5Efh3y2c",
-  "thumb": "https://i.ytimg.com/vi/u_v5Efh3y2c/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/u_v5Efh3y2c/maxresdefault.jpg",
   "vertical": false,
   "posted": "2024-10-18"
  },
@@ -8055,7 +8029,7 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=rLUlqoVEjB8",
   "videoId": "rLUlqoVEjB8",
-  "thumb": "https://i.ytimg.com/vi/rLUlqoVEjB8/mqdefault.jpg",
+  "thumb": "https://i.ytimg.com/vi/rLUlqoVEjB8/maxresdefault.jpg",
   "vertical": false,
   "posted": "2024-10-18"
  },
@@ -8068,8 +8042,8 @@
   "handle": "EuroEyesUK",
   "url": "https://www.youtube.com/watch?v=uVi6awor_ps",
   "videoId": "uVi6awor_ps",
-  "thumb": "https://i.ytimg.com/vi/uVi6awor_ps/mqdefault.jpg",
-  "vertical": false,
+  "thumb": "https://i.ytimg.com/vi/uVi6awor_ps/oardefault.jpg",
+  "vertical": true,
   "posted": "2024-10-18"
  },
  {

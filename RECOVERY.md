@@ -2,15 +2,15 @@
 
 **Status (2026-09-04):** the site no longer depends on the lost files for its
 picture. `scripts/published.mjs` exports the studio's published index (Route
-3b below) into `src/lib/published.json`; the library shows those 499 clips
-with durable stills and plays the YouTube ones in place, and the films use
-the same index for their posters and embedded cuts. Three films (Celine,
-Gauthier, Rastah) have no index entry and show their slates until Route 1
-or 2 below returns their files. Everything below still applies to getting
-the original exports back.
+3b below) into `src/lib/published.json`; the library shows those clips with
+durable stills and plays the YouTube ones in place, and each case study names
+the published films it shows (`src/lib/stories.ts`). Everything below still
+applies to getting the original exports back. Since the December 2026 redesign
+the site no longer carries the dead addresses either: the three data files
+that list the 144 filenames are in git history.
 
-Every video URL in this repo (6 films, 30 portfolio items, 109 board clips,
-144 in total) points at `https://d6lso8oygmnu9.cloudfront.net/videos/…`.
+Every video URL the first site used (6 films, 30 portfolio items, 109 board
+clips, 144 in total) pointed at `https://d6lso8oygmnu9.cloudfront.net/videos/…`.
 That CloudFront distribution belonged to the AWS account behind the old
 Amplify deployment, which was lost. Verified 2026-09-03/04:
 
@@ -33,7 +33,9 @@ Every filename is an edit export: `week-in-the-life-vf3-captioned`,
 `being-realistic-v8-captioned`, `my-business-philosophy-fv`. The editors
 who cut them have the masters and the captioned exports on their drives,
 Dropbox, Frame.io or the NAS. Ask for the 144 files by the names in
-`src/lib/case-studies-data.ts`, `site-data.ts` and `board-videos.ts`.
+`src/lib/case-studies-data.ts`, `site-data.ts` and `board-videos.ts`. The
+first is on `main`; git history has all three
+(`git log --all --oneline -- src/lib/board-videos.ts`).
 
 ## Route 2: recover the AWS account (likely still holds everything)
 
@@ -182,7 +184,8 @@ The site names clips by their edit filenames (`being-realistic-v8-captioned`) an
 
 1. Upload them somewhere the studio controls (Cloudflare R2 with a public
    bucket, or Supabase Storage; both serve video with range requests).
-2. Replace the host in the three data files (one find-and-replace of
-   `https://d6lso8oygmnu9.cloudfront.net/videos/`).
-3. `node scripts/posters.mjs` to extract posters and durations.
-4. `npm run build`, verify, commit `public/posters` and `src/lib/posters.json`.
+2. Point the films in `src/lib/stories.ts` at them. Today each one names a
+   published post and opens the platform's own player (`ClipCard`,
+   `Screening`), so playing the studio's own files needs a `<video>` there,
+   with captions.
+3. `npm run copies` for any new pictures, `npm run build`, verify, commit.

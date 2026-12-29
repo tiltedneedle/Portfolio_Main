@@ -17,7 +17,7 @@
  * Each visit is a fresh browser following one of a few personas: it lands
  * on a page from a source (a search, a social profile, a typed address),
  * moves the pointer on curved paths, scrolls and reads, lingers over the
- * home page's doors, opens the menu, follows links. The tracker marks its
+ * home page's moving doors, opens the menu, follows links. The tracker marks its
  * events as simulated (localStorage "tn-sim"), the API dates them back by
  * the day the visit stands for, and /insights can show them, hide them
  * ("Real only") or show nothing else.
@@ -122,18 +122,18 @@ const PERSONAS = [
   ["doors", 20],
   ["films", 13],
   ["services", 12],
-  ["story", 10],
-  ["menu", 10],
-  ["enquiry", 8],
+  ["about", 9],
+  ["menu", 9],
+  ["enquiry", 10],
   ["returning", 5],
 ];
-const PHONE_SHARE = { bounce: 0.65, doors: 0.5, films: 0.7, services: 0.35, story: 0.4, menu: 0.6, enquiry: 0.45, returning: 0.4 };
+const PHONE_SHARE = { bounce: 0.65, doors: 0.5, films: 0.7, services: 0.35, about: 0.4, menu: 0.6, enquiry: 0.45, returning: 0.4 };
 const SOURCES_FOR = {
   bounce: [["direct", 3], ["instagram", 4], ["tiktok", 2], ["google", 2], ["linkedin", 1]],
   doors: [["direct", 4], ["instagram", 3], ["linkedin", 2], ["google", 2], ["youtube", 1]],
   films: [["instagram", 4], ["tiktok", 3], ["youtube", 2], ["direct", 1]],
   services: [["google", 5], ["linkedin", 2], ["direct", 2]],
-  story: [["linkedin", 4], ["direct", 2], ["google", 2]],
+  about: [["linkedin", 4], ["direct", 2], ["google", 2]],
   menu: [["direct", 3], ["instagram", 2], ["google", 1]],
   enquiry: [["direct", 3], ["linkedin", 2], ["instagram", 2], ["google", 2]],
   returning: [["direct", 1]],
@@ -471,7 +471,9 @@ class Visit {
 
   /** To one of the site's places, by the top bar or the menu. */
   async go(key) {
-    const inBar = ["story", "services", "work", "apply", "book-demo"].includes(key);
+    // the call button is in the bar at every width; the pages, on a desktop
+    if (key === "call" && this.chance(0.7) && (await this.click('[data-track="call-bar"]'))) return true;
+    const inBar = ["work", "services", "about"].includes(key);
     if (!this.mobile && inBar && this.chance(0.7) && (await this.click(`[data-track="bar-${key}"]`))) return true;
     return this.viaMenu(key);
   }
@@ -483,28 +485,25 @@ class Visit {
     return this.click(`[data-track="menu-${key}"]`);
   }
 
-  /** The home page's stage: look about, linger over a door or two. */
+  /** The home page: look about, linger over a moving door or two, and read on down. */
   async home() {
     await this.pause(500, 1500);
-    if (this.mobile) {
-      if (this.chance(0.75)) await this.read(this.r(0.3, 1));
-      return;
+    if (!this.mobile) {
+      await this.wander(this.int(1, 3));
+      for (let i = 0, n = this.int(1, 3); i < n; i++) {
+        await this.hover(`[data-track-hover="door-${this.pick(["work", "services", "about", "call"])}"]`, this.r(300, 2200));
+        if (this.chance(0.4)) await this.wander(1);
+      }
     }
-    await this.wander(this.int(1, 3));
-    for (let i = 0, n = this.int(1, 4); i < n; i++) {
-      await this.hover(`[data-track-hover="door-${this.pick(["story", "services", "work", "apply"])}"]`, this.r(300, 2200));
-      if (this.chance(0.4)) await this.wander(1);
-    }
+    if (this.chance(0.75)) await this.read(this.r(0.25, 1));
+    if (this.chance(0.2)) await this.click('[data-track^="question-"]', { nav: false });
   }
 
   /** What people do on the page they are on, without leaving it. */
   async browse() {
     const p = this.path();
     if (p === "/") return this.home();
-    if (p === "/story") {
-      if (!this.mobile && this.chance(0.4)) await this.click('[data-track^="story-rail-"]', { nav: false });
-      return this.read(this.r(0.45, 1), 1.2);
-    }
+    if (p === "/about") return this.read(this.r(0.45, 1), 1.2);
     if (p === "/services") {
       if (this.chance(0.4)) await this.click('[data-track^="services-jump-"]', { nav: false });
       return this.read(this.r(0.3, 0.9));
@@ -514,13 +513,15 @@ class Visit {
       if (this.chance(0.3)) await this.click('[data-track="service-faq"]', { nav: false });
       return;
     }
-    if (p === "/case-studies") {
-      if (this.chance(0.45)) for (let i = 0, n = this.int(1, 3); i < n; i++) await this.click('[data-track="case-deck-next"]', { nav: false });
-      return this.read(this.r(0.3, 0.8));
+    if (p === "/work") {
+      if (this.chance(0.3)) {
+        await this.click('[data-track="work-to-library"]', { nav: false });
+        await this.click('[data-track="library-filter"]', { nav: false });
+      }
+      return this.read(this.r(0.15, 0.7));
     }
-    if (p === "/work") return this.read(this.r(0.15, 0.7));
     if (p.startsWith("/film/")) return this.read(this.r(0.3, 0.9));
-    if (p === "/apply" || p === "/apply/enquiry" || p === "/apply/referral") {
+    if (p === "/book-a-call" || p === "/apply" || p === "/apply/enquiry" || p === "/apply/referral") {
       // Looks the form over, field by field, and types nothing.
       await this.read(this.r(0.2, 0.7));
       if (!this.mobile) {
@@ -542,42 +543,41 @@ class Visit {
   async onward() {
     const p = this.path();
     if (p === "/") {
-      const k = this.weighted([["work", 38], ["services", 26], ["story", 20], ["apply", 16]]);
-      if (!this.mobile && this.chance(0.25)) return this.click(k === "apply" ? '[data-track="hero-apply"]' : '[data-track="hero-work"]');
+      const k = this.weighted([["story", 30], ["work", 24], ["call", 20], ["services", 16], ["about", 10]]);
+      if (k === "story") return this.click('[data-track="selected-story"], [data-track="selected-name"]');
+      if (k === "call") return this.click(this.pick(['[data-track="call-hero"]', '[data-track="call-selected-work"]', '[data-track="call-closing"]']));
+      if (k === "work" && this.chance(0.5)) return this.click('[data-track="hero-see-work"]');
       return this.click(`[data-track="door-${k}"]`);
     }
     if (p === "/work") {
-      const k = this.weighted([["film", 70], ["cases", 30]]);
-      if (k === "film") return this.click('a[href^="/film/"][data-track^="film-"]');
-      return this.click(this.pick(['[data-track="work-to-cases"]', '[data-track="work-cases-open"]']));
+      const k = this.weighted([["story", 75], ["call", 25]]);
+      return this.click(k === "story" ? '[data-track="story-open"]' : '[data-track="call-closing"]');
     }
     if (p.startsWith("/film/")) {
-      const k = this.weighted([["next", 45], ["apply", 25], ["back", 15], ["play", 15]]);
+      const k = this.weighted([["next", 45], ["call", 25], ["back", 15], ["play", 15]]);
       if (k === "play") {
-        await this.click('[data-track="film-play"], [data-track="film-play-button"]', { nav: false });
+        await this.click('[data-track="story-clip"]', { nav: false });
         await this.pause(1500, 4500);
         await this.page.keyboard.press("Escape").catch(() => {});
-        return this.click('[data-track="film-next"]');
+        return this.click('[data-track="story-next"]');
       }
-      return this.click({ next: '[data-track="film-next"]', apply: '[data-track="film-work-with-us"]', back: '[data-track="film-back"]' }[k]);
+      return this.click({ next: '[data-track="story-next"]', call: '[data-track="call-story"], [data-track="call-closing"]', back: '[data-track="story-back"]' }[k]);
     }
-    if (p === "/case-studies") return this.click(this.chance(0.6) ? '[data-track^="result-"]' : '[data-track^="case-open-"]');
     if (p === "/services") {
-      const k = this.weighted([["detail", 60], ["demo", 20], ["work", 20]]);
-      if (k === "detail") return this.click('a[href^="/services/"][data-track^="services-"]');
-      return this.click(k === "demo" ? '[data-track="services-book-demo"]' : '[data-track="services-see-work"]');
+      const k = this.weighted([["detail", 45], ["call", 30], ["library", 25]]);
+      return this.click({ detail: 'a[href^="/services/"][data-track^="services-"]', call: '[data-track="call-closing"]', library: '[data-track="services-library"]' }[k]);
     }
     if (p.startsWith("/services/")) {
-      const k = this.weighted([["demo", 45], ["all", 25], ["cta", 30]]);
-      return this.click({ demo: '[data-track="service-book-demo"]', all: '[data-track="service-all-services"]', cta: '[data-track="service-cta-book-demo"]' }[k]);
+      const k = this.weighted([["call", 50], ["next", 30], ["back", 20]]);
+      return this.click({ call: '[data-track="call-service"], [data-track="call-closing"]', next: '[data-track="service-next"]', back: '[data-track="service-back"]' }[k]);
     }
-    if (p === "/story") {
-      const k = this.weighted([["results", 30], ["work", 35], ["apply", 20], ["menu", 15]]);
-      if (k === "menu") return this.go(this.pick(["work", "services", "cases"]));
-      return this.click(`[data-track="story-${k}"]`);
+    if (p === "/about") {
+      const k = this.weighted([["work", 40], ["call", 35], ["careers", 25]]);
+      if (k === "careers") return this.click('[data-track="about-careers"]');
+      return k === "call" ? this.click('[data-track="call-closing"]') : this.go("work");
     }
-    // Work with us is the end of the road: its form is on the page, and a
-    // simulated visitor never types into it or sends it.
+    // The booking page is the end of the road, and so is Work with us: each
+    // has its form on it, and a simulated visitor never types into one.
     return false;
   }
 }
@@ -586,7 +586,7 @@ class Visit {
 
 const FLOWS = {
   async bounce(v) {
-    await v.land(v.pick(["/", "/", "/", "/work", "/services", "/story"]));
+    await v.land(v.pick(["/", "/", "/", "/work", "/services", "/about"]));
     await v.pause(1500, 5000);
     if (v.chance(0.6)) await v.read(v.r(0.1, 0.45));
     if (v.chance(0.4)) await v.wander(v.int(2, 4));
@@ -598,7 +598,7 @@ const FLOWS = {
     await v.browse();
     if (v.chance(0.55) && (await v.onward())) await v.browse();
     if (v.chance(0.3)) {
-      await v.go(v.weighted([["work", 3], ["services", 2], ["apply", 2], ["story", 1], ["cases", 2]]));
+      await v.go(v.weighted([["work", 4], ["services", 2], ["call", 3], ["about", 1]]));
       await v.browse();
     }
   },
@@ -606,7 +606,7 @@ const FLOWS = {
     await v.land(v.chance(0.8) ? "/work" : "/");
     if (v.path() === "/") {
       await v.home();
-      await v.click(v.mobile || v.chance(0.5) ? '[data-track="door-work"]' : '[data-track="hero-work"]');
+      await v.click(v.chance(0.5) ? '[data-track="door-work"]' : '[data-track="hero-see-work"]');
     }
     await v.browse();
     for (let i = 0, n = v.int(1, 3); i < n; i++) {
@@ -614,7 +614,7 @@ const FLOWS = {
       await v.browse();
     }
     if (v.chance(0.25)) {
-      await v.go("apply");
+      await v.go("call");
       await v.browse();
     }
   },
@@ -630,8 +630,8 @@ const FLOWS = {
       if (v.chance(0.5) && (await v.onward())) await v.browse();
     }
   },
-  async story(v) {
-    await v.land("/story");
+  async about(v) {
+    await v.land("/about");
     await v.browse();
     if (v.chance(0.7) && (await v.onward())) {
       await v.browse();
@@ -639,29 +639,29 @@ const FLOWS = {
     }
   },
   async menu(v) {
-    await v.land(v.pick(["/", "/", "/work", "/services", "/story"]));
+    await v.land(v.pick(["/", "/", "/work", "/services", "/about"]));
     await v.pause(800, 2500);
     for (let i = 0, n = v.chance(0.45) ? 2 : 1; i < n; i++) {
-      const key = v.weighted([["work", 30], ["services", 22], ["story", 16], ["apply", 12], ["cases", 12], ["book-demo", 5], ["careers", 3]]);
+      const key = v.weighted([["work", 34], ["services", 24], ["about", 16], ["call", 17], ["apply", 5], ["careers", 4]]);
       if (!(await v.viaMenu(key))) break;
       await v.browse();
     }
   },
   async enquiry(v) {
-    await v.land(v.pick(["/", "/", "/work", "/story"]));
+    // one in five arrives on the landing page, which has a form of its own
+    await v.land(v.pick(["/", "/", "/work", "/about", "/apply"]));
     await v.browse();
-    if (v.path() === "/") await v.click(v.mobile ? '[data-track="door-apply"]' : v.pick(['[data-track="hero-apply"]', '[data-track="door-apply"]']));
-    else await v.go("apply");
-    if (v.path() !== "/apply") return;
-    await v.browse();
-    if (v.chance(0.85) && (await v.onward())) await v.browse();
+    if (v.path() === "/apply") return;
+    if (v.path() === "/") await v.click(v.pick(['[data-track="call-hero"]', '[data-track="call-bar"]', '[data-track="call-closing"]', '[data-track="door-call"]']));
+    else await v.go("call");
+    if (v.path() === "/book-a-call") await v.browse();
   },
   async returning(v) {
-    await v.land(v.pick(["/case-studies", "/work", "/"]));
+    await v.land(v.pick(["/services", "/work", "/"]));
     await v.browse();
     if (await v.onward()) await v.browse();
-    if (v.chance(0.5)) {
-      await v.go("apply");
+    if (v.chance(0.5) && v.path() !== "/book-a-call") {
+      await v.go("call");
       await v.browse();
     }
   },
@@ -742,7 +742,7 @@ if (!res?.ok) {
 const sitemap = await fetch(new URL("/sitemap.xml", BASE), { signal: AbortSignal.timeout(90000) })
   .then((r) => r.text())
   .catch(() => "");
-const warm = new Set(["/", "/story", "/services", "/work", "/case-studies", "/apply", "/apply/enquiry", "/apply/referral", "/book-demo", "/careers"]);
+const warm = new Set(["/", "/work", "/services", "/about", "/book-a-call", "/apply", "/apply/enquiry", "/apply/referral", "/careers"]);
 for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   try {
     const p = new URL(m[1]).pathname;

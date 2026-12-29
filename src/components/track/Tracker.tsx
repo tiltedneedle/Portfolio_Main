@@ -2,11 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { pageView, startTracking } from "@/lib/track/client";
+import { rememberSource } from "@/lib/source";
+import { pageView, startTracking, trackingAllowed } from "@/lib/track/client";
 
 /**
  * Starts the tracker (lib/track/client.ts) and tells it about every page
- * view: the first load, each client-side change, and Back and Forward.
+ * view: the first load, each client-side change, and Back and Forward. It
+ * also notes where the visit came from, for the enquiry form (lib/source).
  */
 export function Tracker() {
   const pathname = usePathname();
@@ -18,6 +20,7 @@ export function Tracker() {
 
   useEffect(() => {
     startTracking();
+    if (trackingAllowed()) rememberSource();
     const onPop = () => (popped.current = window.location.pathname);
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);

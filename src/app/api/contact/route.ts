@@ -3,6 +3,9 @@ import { NextResponse } from "next/server";
 const CONTACT_TO = process.env.CONTACT_TO || "info@tiltedneedle.com";
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const CONTACT_FROM = process.env.CONTACT_FROM;
+// Optional: the inbound webhook of a CRM. With it set, every sales enquiry is
+// posted there as JSON as well as emailed.
+const LEAD_WEBHOOK_URL = process.env.LEAD_WEBHOOK_URL;
 
 const SUBJECTS: Record<string, string> = {
   contact: "New enquiry — Tilted Needle",
@@ -15,10 +18,16 @@ const SUBJECTS: Record<string, string> = {
   // message. Its button goes on to Calendly, so this one may or may not be
   // followed by a booking.
   work: "New enquiry (Work with us) — Tilted Needle",
+  // The strategy call (/book-a-call): sent as the visitor goes on to choose
+  // a time, so it too may or may not be followed by a booking.
+  call: "New enquiry (strategy call) — Tilted Needle",
 };
 
+// The forms a sales lead comes from: what the CRM hears about.
+const LEADS = new Set(["call", "work", "enquiry"]);
+
 // Longest value we'll accept per field, and the overall body cap.
-const MAX_FIELD = { name: 200, email: 320, company: 200, role: 200, experience: 200, link: 2000, message: 5000, phone: 40, code: 8, handle: 100 };
+const MAX_FIELD = { name: 200, email: 320, company: 200, role: 200, experience: 200, link: 2000, message: 5000, phone: 40, code: 8, handle: 100, profile: 300, help: 400, objective: 200, timing: 200, budget: 200, source: 800 };
 const MAX_BODY_BYTES = 16 * 1024;
 
 // Per-IP sliding window. In-memory, so it's per server instance — a real
@@ -82,6 +91,13 @@ type Payload = {
   phone?: string;
   /** The apply enquiry's Instagram handle. */
   handle?: string;
+  /** The strategy call's answers, and where the visit came from (lib/source). */
+  profile?: string;
+  help?: string;
+  objective?: string;
+  timing?: string;
+  budget?: string;
+  source?: string;
   /** The hidden field (lib/honeypot). Only bots fill it in. */
   trap?: string;
 };
@@ -104,6 +120,15 @@ function renderBody(payload: Payload) {
     add("Phone", [payload.code, payload.phone].filter((s) => s && s.trim()).join(" "));
     add("Instagram", payload.handle);
     add("Company or brand", payload.company);
+  } else if (payload.type === "call") {
+    add("Name", payload.name);
+    add("Email", payload.email);
+    add("Profile", payload.profile);
+    add("Help needed", payload.help);
+    add("Main objective", payload.objective);
+    add("Timing", payload.timing);
+    add("Indicative monthly budget", payload.budget);
+    add("Found us through", payload.source);
   } else {
     add("Name", payload.name);
     add("Email", payload.email);
@@ -112,6 +137,58 @@ function renderBody(payload: Payload) {
   add("Message", payload.message);
 
   return rows.join("\n");
+}
+
+/** Sends the enquiry to the studio's inbox. True only once the mail service has taken it. */
+async function sendMail(payload: Payload, subject: string): Promise<boolean> {
+  if (!RESEND_API_KEY || !CONTACT_FROM) return false;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      // A provider that hangs must not hang the visitor: past this the client
+      // gets the mailto fallback, which is the same outcome as a 5xx.
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: CONTACT_FROM,
+        to: [CONTACT_TO],
+        reply_to: payload.email?.trim(),
+        subject,
+        text: renderBody(payload),
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Hands a sales enquiry to the CRM. True only once the CRM has taken it. */
+async function sendLead(payload: Payload, type: string): Promise<boolean> {
+  if (!LEAD_WEBHOOK_URL || !LEADS.has(type)) return false;
+  // The forms' own fields and nothing else a request may have carried.
+  const lead: Record<string, string> = { form: type };
+  for (const field of Object.keys(MAX_FIELD) as Array<keyof typeof MAX_FIELD>) {
+    const value = payload[field]?.trim();
+    if (value) lead[field] = value;
+  }
+  try {
+    const res = await fetch(LEAD_WEBHOOK_URL, {
+      method: "POST",
+      signal: AbortSignal.timeout(8000),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lead),
+    });
+    // The status only: what someone wrote never goes into a log.
+    if (!res.ok) console.error("contact: the CRM webhook answered " + res.status);
+    return res.ok;
+  } catch {
+    console.error("contact: the CRM webhook did not answer");
+    return false;
+  }
 }
 
 export async function POST(request: Request) {
@@ -202,37 +279,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Please enter a phone number we can reach you on." }, { status: 400 });
   }
 
-  // No transport configured: tell the client to fall back to a mailto: link so
-  // the enquiry still reaches us rather than silently failing.
-  if (!RESEND_API_KEY || !CONTACT_FROM) {
-    return NextResponse.json({ ok: false, fallback: true, to: CONTACT_TO, subject });
-  }
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      // A provider that hangs must not hang the visitor: past this the client
-      // gets the mailto fallback, which is the same outcome as a 5xx.
-      signal: AbortSignal.timeout(8000),
-      headers: {
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: CONTACT_FROM,
-        to: [CONTACT_TO],
-        reply_to: payload.email.trim(),
-        subject,
-        text: renderBody(payload),
-      }),
-    });
-
-    if (!res.ok) {
-      return NextResponse.json({ ok: false, fallback: true, to: CONTACT_TO, subject });
-    }
-
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ ok: false, fallback: true, to: CONTACT_TO, subject });
-  }
+  // Told to both at once; either one having it is enough to say it arrived.
+  // With neither, the client falls back to a mailto: link, so the enquiry
+  // still reaches us rather than silently failing.
+  const [mailed, handed] = await Promise.all([sendMail(payload, subject), sendLead(payload, type)]);
+  if (mailed || handed) return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: false, fallback: true, to: CONTACT_TO, subject });
 }

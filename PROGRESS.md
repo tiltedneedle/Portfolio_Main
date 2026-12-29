@@ -20,6 +20,53 @@ on 3400 first, or the start fails with EADDRINUSE and you verify a stale
 build). Visual checks go through Playwright, screenshots into the session
 scratchpad, never into the repo.
 
+## New layout, wording and pages (2026-12-28, branch `redesign`)
+
+The room, the faces and the colours stay. The pages, their order and their
+words are new, and the README describes them as they are now: Work, Services,
+About and Book a call in the bar; one case study a page at `/film/<slug>`; a
+booking page that asks a few questions before the calendar; `/story`,
+`/case-studies` and `/book-demo` folded into the pages they now point at.
+
+- **Draft and live.** Anything not finished carries a `waiting` note and
+  shows only in a draft, with a label. The live site leaves it out
+  (`src/lib/draft.ts`; README, Draft and live). Test both builds.
+- **Figures** are shown with a date and what was counted, or not at all. The
+  share cards and the site's description no longer carry totals.
+- **The CRM**: `LEAD_WEBHOOK_URL` posts each sales enquiry as JSON, beside the
+  email. Not set anywhere yet.
+- **The work leads.** Every page opens on frames from the films, shown large
+  (README, Case studies and The look), and some bands are lit.
+- **The showreel** (2026-12-29) comes straight after the home page's opening:
+  one screen that holds still while scrolling cuts from client to client, with
+  the needle running along a strip of their frames (`REEL` in
+  `src/lib/stories.ts`). It is the only screen on the site that holds still.
+- **One player** (`Screening`, 2026-12-29): it opens on the film's own frame,
+  counts the films it was opened among and goes on to the next. Each case
+  study also has one film the width of the screen (`feature`).
+- **Movement** (2026-12-29): pictures open like a shutter as they come up and
+  drift a little in their frames, all on the compositor and all still with
+  less motion asked for. A box that hides what runs past it must be
+  `overflow: clip`, not `hidden`: `hidden` makes it the scroller that
+  `animation-timeline: view()` follows, and nothing moves.
+- **A page changes under the sheet** (`src/lib/cut.ts`, 2026-12-29). The
+  route used to be pushed as the sheet began to rise; it was usually ready,
+  so the new page was seen first and covered afterwards. It is pushed now
+  once the page is covered, and the whole move is a second, not 1.4.
+- **The frames were chosen and cut again (2026-12-29).** The first set was
+  upright frames cropped to fit, soft and often with half a caption in them.
+  Now they are wide cuts from above the captions, each drawn whole. Exports of
+  the films without captions would be sharper still.
+- **The library** went through the same: 53 upright films had been filed as
+  landscape, its first films are picked by eye, and titles lose their emoji,
+  hashtags and handles.
+- **Weight**, on a phone read to the end: the home page 1.5 MB (2.7 in the
+  first draft, and the showreel is new), Work 1.0 (1.9), The Jet Business
+  0.8 (1.2).
+- Everything below this section describes the site as it was before, and the
+  parts it names (the slate, the sequence, the films' data) are gone from this
+  branch. They are still on `main`.
+
 ## Pictures without Vercel's optimizer (2026-12-19)
 
 The client portal on the same Vercel account used up the free plan's image
