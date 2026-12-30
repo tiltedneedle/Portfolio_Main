@@ -15,7 +15,7 @@ export default function SiteLayout({
       <main id="main" tabIndex={-1}>
         <Screening>{children}</Screening>
       </main>
-      <SiteFooter draft={DRAFT} education={DRAFT || EDUCATION_READY} results={RESULTS_OPEN} />
+      <SiteFooter education={DRAFT || EDUCATION_READY} results={RESULTS_OPEN} />
     </>
   );
 }

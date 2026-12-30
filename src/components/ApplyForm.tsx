@@ -8,8 +8,7 @@ import { Honeypot } from "@/components/Honeypot";
 import { HONEYPOT } from "@/lib/honeypot";
 import { submitForm } from "@/lib/submit-form";
 import { EASE_OUT_EXPO, SETTLED, lifted } from "@/lib/design-tokens";
-import { ENQUIRY, REFERRAL } from "@/lib/apply-data";
-import { DIAL_CODES } from "@/lib/phone";
+import { DIAL_CODES, ENQUIRY, REFERRAL } from "@/lib/apply-data";
 import { trackEvent } from "@/lib/track/client";
 
 /**

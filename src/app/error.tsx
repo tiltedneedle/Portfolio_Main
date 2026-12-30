@@ -25,14 +25,14 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
           This take <span className="em-serif">broke.</span>
         </h1>
         <p className="mt-8 max-w-[44ch] text-[17px] leading-relaxed text-[color:var(--ink-mid)]">
-          Something went wrong on our side while this page loaded. Try it again, or go back to the reel.
+          Something went wrong on our side while this page loaded. Try it again, or go back to the home page.
         </p>
         <div className="mt-10 flex items-center gap-8">
           <button type="button" onClick={() => retry()} className="pill pill-solid px-7 py-3 text-[15px]">
             Try again
           </button>
           <Link href="/" className="slate-link text-[13px]">
-            Back to the reel
+            Back to the home page
           </Link>
         </div>
       </div>

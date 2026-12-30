@@ -17,7 +17,7 @@ export function Missing() {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
           <CutLink href="/" className="pill pill-solid whitespace-nowrap px-7 py-3 text-[15px]">
-            Back to the reel
+            Back to the home page
           </CutLink>
           <CutLink href={CALL.href} className="slate-link whitespace-nowrap text-[13px]" data-track="call-404">
             {CALL.label}

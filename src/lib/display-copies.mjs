@@ -55,15 +55,6 @@ const copies = {
       1280
     ]
   },
-  "/people/yusuf.jpg": {
-    "base": "/display/people/yusuf-9d543422",
-    "widths": [
-      128,
-      384,
-      640,
-      1280
-    ]
-  },
   "/results/jet-youtube-2023-09-06.png": {
     "base": "/display/results/jet-youtube-2023-09-06-28b57853",
     "widths": [

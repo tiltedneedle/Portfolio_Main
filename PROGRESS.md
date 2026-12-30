@@ -36,13 +36,15 @@ booking page that asks a few questions before the calendar; `/story`,
 - **Filled in** (2026-12-30). All eight case studies are told in full, with the
   counts that stood on each account's public page that day; the third one shown
   on the home page is Ameerh Naran's. Before and after, Education, the budget
-  bands, a client on film and a line from the press are in the live build. One
-  thing still waits: a photograph (`people.ts`), and with it both people go
-  live.
-- **The CRM** (2026-12-30): sales enquiries go to GoHighLevel, beside the
-  email, once two variables are set (README, GoHighLevel). Not set anywhere
-  yet. The booking form asks for a phone number, optional. The calendar is
-  still Calendly's; a GoHighLevel one works too, by changing one address.
+  bands, a client on film and a line from the press are in. Nothing waits any
+  more: a draft and the live build show the same pages.
+- **The forms** work as they do on `main`: each one emails the studio, and the
+  two that lead to a call go on to Calendly. A CRM connection, with a phone
+  number on the booking form, was built and taken out again on 2026-12-30
+  (205ef75 has it).
+- **Ready to publish** (2026-12-30). `main` is joined into this branch, which
+  already had each of its updates, so publishing is moving `main` up to it.
+  Every address `main` serves answers here, in place or by a redirect.
 - **The work leads.** Every page opens on frames from the films (README, Case
   studies and The look), and some bands are lit.
 - **Calmer below the headline** (2026-12-30). Everything after the opening was

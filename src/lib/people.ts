@@ -1,39 +1,7 @@
 import { CUT, FULL, type Shot } from "@/lib/clip";
-import { DRAFT, type Pending } from "@/lib/draft";
 import { CREW } from "@/lib/examples";
 
-/**
- * The people behind the work.
- *
- * To put someone on the site: add their photograph under public/people, run
- * scripts/display-copies.mjs, name it here and delete the `waiting` note. They
- * go on the live site together: until everyone has a photograph, only the
- * draft shows them.
- */
-export type Person = Pending & {
-  name: string;
-  title?: string;
-  bio?: string;
-  photo?: { src: string; width: number; height: number };
-};
-
-const PEOPLE: Person[] = [
-  {
-    name: "Zain",
-    title: "Strategy",
-    bio: "Zain works on what a client should be known for, who needs to hear it, and which ideas are worth their time.",
-    waiting: "Photograph to come",
-  },
-  {
-    name: "Yusuf",
-    title: "Creative",
-    bio: "Yusuf is on set with our clients, from London to Dubai, turning what they know into films people want to watch.",
-    photo: { src: "/people/yusuf.jpg", width: 800, height: 800 },
-  },
-];
-
-export const people: Person[] = DRAFT || PEOPLE.every((p) => !p.waiting) ? PEOPLE : [];
-
+/** The people behind the work, as a team: the line about it, and frames of it at work. */
 export const TEAM = {
   label: "Who you work with",
   title: "The people behind the work.",

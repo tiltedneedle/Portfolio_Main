@@ -5,7 +5,7 @@ import { HeroDust } from "@/components/room/HeroDust";
 import { CallFlow } from "@/components/tn/call/CallFlow";
 import { Kicker } from "@/components/tn/Needle";
 import { PairLine } from "@/components/tn/results/Pair";
-import { CALENDAR, CALENDAR_HOSTS } from "@/lib/calendar";
+import { CALENDLY } from "@/lib/calendly";
 import { enquiryOptions } from "@/lib/enquiry";
 import { pageMeta } from "@/lib/page-meta";
 import { pairs } from "@/lib/results";
@@ -29,8 +29,9 @@ const COVERS = [
 const proof = pairs.find((p) => p.before);
 
 export default function BookACall() {
-  // Where the calendar comes from, connected while the form is being filled in.
-  for (const host of CALENDAR_HOSTS) preconnect(host);
+  // The calendar's two hosts, connected while the form is being filled in.
+  preconnect("https://assets.calendly.com");
+  preconnect("https://calendly.com");
   return (
     <section data-track-section="hero" className="relative">
       <HeroDust />
@@ -58,7 +59,7 @@ export default function BookACall() {
           <CallFlow options={enquiryOptions()} />
           <noscript>
             <p className="mt-10 text-[17px] leading-[1.6] text-[color:var(--ink)]">
-              This form needs JavaScript. You can go straight to <a href={CALENDAR}>our calendar</a>, or write to <a href={"mailto:" + EMAIL}>{EMAIL}</a>.
+              This form needs JavaScript. You can go straight to <a href={CALENDLY}>our calendar</a>, or write to <a href={"mailto:" + EMAIL}>{EMAIL}</a>.
             </p>
           </noscript>
           <p className="mt-12 border-t border-[color:var(--rule)] pt-6 text-[15px] leading-[1.55] text-[color:var(--ink-mid)]">

@@ -29,7 +29,7 @@ export const testimonials: Testimonial[] = [
     // The film does not name them, so neither does the site.
     quote: "I think we have done very much business, good videos.",
     name: "A client of three years",
-    role: "Asked by Yusuf, on camera, how it has been",
+    role: "Asked on camera how it has been",
     video: { id: "p6gHErzUYD8", still: "/work/client-on-film.jpg", runs: "0:29" },
   },
 ];

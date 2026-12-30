@@ -643,11 +643,6 @@ select.ask-input option {
   background: var(--stage-2);
   color: var(--ink);
 }
-/* The dialling codes: the closed box shows the code, laid over it, where the
-   country's name would not fit (tn/call/Phone). */
-select.ask-code {
-  color: transparent;
-}
 .ask-input::placeholder {
   color: var(--ink-mid);
 }
@@ -1140,12 +1135,6 @@ select.ask-code {
   text-transform: uppercase;
   color: var(--tally-ink);
 }
-/* An empty seat: where a picture or a quote will go. */
-.seat {
-  border: 1px dashed var(--rule-strong);
-  border-radius: 14px;
-}
-
 /* ============================================================== the column
    Everything under a page's first screen is held in it, with a margin on
    either side: nothing runs from one edge of the window to the other. */

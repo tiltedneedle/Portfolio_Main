@@ -12,10 +12,9 @@ const [forClients, careers] = MORE;
  * The foot of every page: its name, which is also the way home, who the
  * studio is, the pages, how to reach it and where to follow it. The
  * invitation above it is the page's own (Closing).
- * Results and Education are listed once their pages are open. In a draft it also says what the
- * labels on the page mean.
+ * Results and Education are listed once their pages are open.
  */
-export function SiteFooter({ draft, education, results }: { draft?: boolean; education?: boolean; results?: boolean }) {
+export function SiteFooter({ education, results }: { education?: boolean; results?: boolean }) {
   const [year, setYear] = useState(BUILD_YEAR);
   useEffect(() => {
     const now = new Date().getFullYear();
@@ -83,12 +82,6 @@ export function SiteFooter({ draft, education, results }: { draft?: boolean; edu
 
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[color:var(--rule)] py-6 md:mt-16 md:flex-row md:items-center">
           <p className="mono">&copy; {year} Tilted Needle</p>
-          {draft && (
-            <p className="held max-w-none">
-              <span className="held-tag">Draft</span>
-              Anything labelled like this is waiting on the studio, and does not show on the live site.
-            </p>
-          )}
           <div className="flex gap-6">
             <CutLink href="/privacy" className="mono underline-draw">
               Privacy

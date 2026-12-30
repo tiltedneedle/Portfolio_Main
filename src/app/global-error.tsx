@@ -16,7 +16,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
         <main style={{ padding: "0 24px", maxWidth: 640, margin: "0 auto" }}>
           <p style={{ fontFamily: "ui-monospace, Consolas, monospace", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8e8a82" }}>Error / Cut short</p>
           <h1 style={{ fontSize: "clamp(48px, 10.8vw, 106px)", lineHeight: 0.95, margin: "24px 0 0", fontWeight: 800, textTransform: "uppercase", color: "#f2efe9" }}>This take broke.</h1>
-          <p style={{ marginTop: 24, fontSize: 17, lineHeight: 1.6, color: "#8e8a82" }}>Something went wrong on our side while this page loaded. Try it again, or go back to the reel.</p>
+          <p style={{ marginTop: 24, fontSize: 17, lineHeight: 1.6, color: "#8e8a82" }}>Something went wrong on our side while this page loaded. Try it again, or go back to the home page.</p>
           <div style={{ marginTop: 32, display: "flex", alignItems: "center", gap: 32 }}>
             <button type="button" onClick={() => retry()} style={{ background: "#f2efe9", color: "#0b0b0c", border: 0, borderRadius: 999, padding: "12px 28px", fontSize: 15, fontWeight: 500, cursor: "pointer" }}>
               Try again
@@ -25,7 +25,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
                 so client-side navigation cannot be trusted. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/" style={{ color: "#f2efe9", fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase" }}>
-              Back to the reel
+              Back to the home page
             </a>
           </div>
         </main>
