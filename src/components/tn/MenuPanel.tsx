@@ -7,15 +7,16 @@ import { CutLink } from "@/components/room/CutLink";
 import { HeroDust } from "@/components/room/HeroDust";
 import { StudioClocks } from "@/components/room/Readouts";
 import { Mark } from "@/components/tn/Mark";
-import { CallReel, ServicesReel, StoryReel, WorkReel, type FeedItem } from "@/components/tn/home/Reels";
+import { CallReel, ResultsReel, ServicesReel, StoryReel, WorkReel, type FeedItem } from "@/components/tn/home/Reels";
 import { HERO } from "@/lib/home-copy";
 import { useFocusTrap } from "@/lib/use-focus-trap";
-import { DOORS, EMAIL, MORE, PLACES, SOCIALS, type DoorKey } from "@/lib/tn";
+import { EMAIL, MORE, pages, PLACES, SOCIALS, type PageKey } from "@/lib/tn";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const CURTAIN = [0.76, 0, 0.24, 1] as const;
 
-function Preview({ door, feed }: { door: DoorKey; feed: FeedItem[] }) {
+function Preview({ door, feed }: { door: PageKey; feed: FeedItem[] }) {
+  if (door === "results") return <ResultsReel />;
   if (door === "about") return <StoryReel />;
   if (door === "services") return <ServicesReel />;
   if (door === "work") return <WorkReel items={feed} />;
@@ -24,7 +25,7 @@ function Preview({ door, feed }: { door: DoorKey; feed: FeedItem[] }) {
 
 /**
  * The menu: the whole screen, the room's dark drawn down over the page like
- * a screen. The four pages set huge and numbered, the one you are on lit by
+ * a screen. The main pages set huge and numbered, the one you are on lit by
  * the lamp; pointing at one (or tabbing to it) shows its reel beside the
  * list, so you see where a door leads before you open it. Underneath, the
  * pages one step further in, how to reach the studio, the two studios'
@@ -33,10 +34,10 @@ function Preview({ door, feed }: { door: DoorKey; feed: FeedItem[] }) {
  * A dialog: focus is held inside while it is open, Escape or Close shuts
  * it, and the page behind does not scroll.
  */
-export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClose: () => void; here: DoorKey | null; feed: FeedItem[] }) {
+export function MenuPanel({ open, onClose, here, feed, results }: { open: boolean; onClose: () => void; here: PageKey | null; feed: FeedItem[]; results?: boolean }) {
   const panel = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [peek, setPeek] = useState<DoorKey | null>(null);
+  const [peek, setPeek] = useState<PageKey | null>(null);
   useFocusTrap(open, panel);
 
   useEffect(() => {
@@ -52,8 +53,9 @@ export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClos
     };
   }, [open, onClose]);
 
-  const shown: DoorKey = peek ?? here ?? "work";
-  const shownDoor = DOORS.find((d) => d.key === shown)!;
+  const doors = pages(results);
+  const shown: PageKey = peek ?? here ?? "work";
+  const shownDoor = doors.find((d) => d.key === shown) ?? doors[0];
   const ticker = [HERO.eyebrow, PLACES].join("   ·   ") + "   ·   ";
 
   return (
@@ -101,7 +103,7 @@ export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClos
                     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPeek(null);
                   }}
                 >
-                  {DOORS.map((d, i) => {
+                  {doors.map((d, i) => {
                     const on = here === d.key;
                     const dim = peek != null && peek !== d.key;
                     return (
@@ -122,7 +124,7 @@ export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClos
                         >
                           <span className="mono self-start pt-[0.6em] text-[11px] md:text-[12px]">0{i + 1}</span>
                           <span
-                            className="menu-link text-[clamp(46px,7vw,124px)] transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-focus-visible:translate-x-3 [@media(max-height:820px)]:text-[clamp(42px,5.8vw,96px)]"
+                            className="menu-link text-[clamp(44px,5.6vw,100px)] transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-focus-visible:translate-x-3 [@media(max-height:820px)]:text-[clamp(40px,4.7vw,80px)]"
                             style={{ color: dim ? "var(--ink-faint)" : undefined }}
                           >
                             {d.label}
@@ -170,7 +172,7 @@ export function MenuPanel({ open, onClose, here, feed }: { open: boolean; onClos
 
             {/* one step further in, and how to reach the studio */}
             <m.div
-              className="relative mx-auto grid w-full max-w-[1600px] grid-cols-2 gap-x-8 gap-y-8 border-t border-[color:var(--rule)] px-5 py-8 md:grid-cols-4 md:px-8"
+              className="relative mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-x-5 gap-y-8 border-t border-[color:var(--rule)] px-5 py-8 md:grid-cols-4 md:gap-x-8 md:px-8"
               initial={reduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.55 }}

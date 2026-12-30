@@ -16,6 +16,17 @@ export const DOORS = [
 
 export type DoorKey = (typeof DOORS)[number]["key"];
 
+/** Before and after. It stands after Work in the lists below once it is open (lib/results). */
+export const RESULTS = { key: "results", href: "/results", label: "Results", note: "Accounts before we started, and now" } as const;
+
+export type PageKey = DoorKey | typeof RESULTS.key;
+
+/** The site's main pages, in the order the bar, the menu and the footer name them. */
+export const pages = (results?: boolean) => {
+  const [work, ...rest] = DOORS;
+  return results ? [work, RESULTS, ...rest] : [...DOORS];
+};
+
 /**
  * The pages one step behind the doors: in the menu and the footer. The first
  * is for clients and the second for people looking for a job, so the footer

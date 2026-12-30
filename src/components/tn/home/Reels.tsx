@@ -225,6 +225,40 @@ export function StoryReel() {
   );
 }
 
+/* ------------------------------------------------------------- results */
+
+/**
+ * One account's page, empty and then full: the light climbs the card, and
+ * what it uncovers is the same page with something on it.
+ */
+export function ResultsReel() {
+  return (
+    <div className="reel h-full w-full">
+      <AccountPage className="absolute inset-0 h-full w-full text-[color:var(--ink-mid)]" />
+      <div className="anim-lights absolute inset-0 bg-[#f2efe9] text-[#0b0b0c]">
+        <AccountPage full className="absolute inset-0 h-full w-full" />
+      </div>
+    </div>
+  );
+}
+
+function AccountPage({ full, className }: { full?: boolean; className?: string }) {
+  const drawn = full ? { fill: "currentColor" } : { fill: "none", stroke: "currentColor", strokeWidth: 0.7, strokeDasharray: "2.4 1.9" };
+  return (
+    <svg viewBox="0 0 90 160" className={className} aria-hidden="true">
+      <text x="8" y={full ? 151 : 15} fontSize="5" fontWeight="600" letterSpacing="0.7" fill="currentColor" className="font-[family-name:var(--font-mono)]">
+        {full ? "AFTER" : "BEFORE"}
+      </text>
+      <circle cx="45" cy="43" r="14" {...drawn} />
+      <rect x="27" y="63" width="36" height="6" rx="1.6" {...drawn} />
+      <rect x="33" y="73" width="24" height="3.4" rx="1.2" {...drawn} />
+      {[0, 1, 2, 3, 4, 5].map((k) => (
+        <rect key={k} x={8 + (k % 3) * 25.5} y={85 + Math.floor(k / 3) * 28} width="23" height="25" rx="1.6" opacity={full ? [1, 0.72, 0.86, 0.6, 1, 0.78][k] : 1} {...drawn} />
+      ))}
+    </svg>
+  );
+}
+
 /* --------------------------------------------------------- book a call */
 
 /**

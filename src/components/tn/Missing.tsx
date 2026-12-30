@@ -7,7 +7,7 @@ export function Missing() {
     <div className="flex min-h-screen items-center">
       <div className="page-col py-32">
         <p className="mono mb-8">
-          404 <span className="text-[color:var(--ink-faint)]">/</span> Missing reel
+          404 / Missing reel
         </p>
         <h1 className="display max-w-[10ch] text-[length:var(--t-page)]">
           Nothing on this <span className="em-serif">slate.</span>

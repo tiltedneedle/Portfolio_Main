@@ -33,6 +33,7 @@ export function wipeLabel(path: string) {
   const p = path.split(/[?#]/)[0].replace(/\/$/, "") || "/";
   if (p === "/") return "Tilted Needle";
   if (p.startsWith("/work") || p.startsWith("/film")) return "Work";
+  if (p.startsWith("/results")) return "Results";
   if (p.startsWith("/services")) return "Services";
   if (p.startsWith("/about")) return "About";
   if (p.startsWith("/book-a-call")) return "Book a call";

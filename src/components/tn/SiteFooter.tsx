@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CutLink } from "@/components/room/CutLink";
 import { WHO } from "@/lib/home-copy";
-import { DOORS, EMAIL, MORE, PLACES, SOCIALS } from "@/lib/tn";
+import { EMAIL, MORE, pages, PLACES, SOCIALS } from "@/lib/tn";
 
 const BUILD_YEAR = new Date().getFullYear();
 const [forClients, careers] = MORE;
@@ -12,10 +12,10 @@ const [forClients, careers] = MORE;
  * The foot of every page: its name, which is also the way home, who the
  * studio is, the pages, how to reach it and where to follow it. The
  * invitation above it is the page's own (Closing).
- * Education is listed once its page is open. In a draft it also says what the
+ * Results and Education are listed once their pages are open. In a draft it also says what the
  * labels on the page mean.
  */
-export function SiteFooter({ draft, education }: { draft?: boolean; education?: boolean }) {
+export function SiteFooter({ draft, education, results }: { draft?: boolean; education?: boolean; results?: boolean }) {
   const [year, setYear] = useState(BUILD_YEAR);
   useEffect(() => {
     const now = new Date().getFullYear();
@@ -44,7 +44,7 @@ export function SiteFooter({ draft, education }: { draft?: boolean; education?: 
           <nav aria-label="Footer" className="md:col-span-2 md:col-start-7">
             <span className={head}>Pages</span>
             <ul className="flex flex-col gap-3 pointer-coarse:gap-5">
-              {[...DOORS, forClients].map((d) => (
+              {[...pages(results), forClients].map((d) => (
                 <li key={d.key}>
                   <CutLink href={d.href} className={link} data-track={"footer-" + d.key}>
                     {d.label}

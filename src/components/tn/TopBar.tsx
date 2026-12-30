@@ -8,13 +8,14 @@ import { MenuPanel } from "@/components/tn/MenuPanel";
 import type { FeedItem } from "@/components/tn/home/Reels";
 import { CALL } from "@/lib/home-copy";
 import { useOnApplyHost } from "@/lib/use-on-apply-host";
-import { DOORS, type DoorKey } from "@/lib/tn";
+import { pages, type PageKey } from "@/lib/tn";
 import { cn } from "@/lib/utils";
 
-/** Which of the four pages a path sits under: the page itself or one behind it. */
-export function doorOf(path: string, onApply = false): DoorKey | null {
+/** Which of the main pages a path sits under: the page itself or one behind it. */
+export function doorOf(path: string, onApply = false): PageKey | null {
   if (onApply) return null; // the landing page, at the root of its own address
   if (path === "/work" || path.startsWith("/film/")) return "work";
+  if (path === "/results") return "results";
   if (path.startsWith("/services")) return "services";
   if (path.startsWith("/about")) return "about";
   if (path.startsWith("/book-a-call")) return "call";
@@ -22,13 +23,14 @@ export function doorOf(path: string, onApply = false): DoorKey | null {
 }
 
 /**
- * The bar: Work, Services, About, and the call as its one button. On a wide
- * screen all four are in view, the page you are on lit by the lamp; on a
- * phone the button stays and the pages are behind the menu. Clear over the
+ * The bar: Work, Results once it is open, Services, About, and the call as
+ * its one button. On a wide screen all of them are in view, the page you are
+ * on lit by the lamp; on a phone the button stays and the pages are behind the
+ * menu. Clear over the
  * page at the top; once the page has scrolled, the room's dark slides in
  * behind it. Before it, for a keyboard, the way past it.
  */
-export function TopBar({ feed }: { feed: FeedItem[] }) {
+export function TopBar({ feed, results }: { feed: FeedItem[]; results?: boolean }) {
   const pathname = usePathname();
   const onApply = useOnApplyHost();
   const here = doorOf(pathname, onApply);
@@ -68,7 +70,7 @@ export function TopBar({ feed }: { feed: FeedItem[] }) {
 
           <nav aria-label="Main" className="ml-auto max-lg:hidden">
             <ul className="flex items-center gap-1">
-              {DOORS.filter((d) => d.key !== "call").map((d) => {
+              {pages(results).filter((d) => d.key !== "call").map((d) => {
                 const on = here === d.key;
                 return (
                   <li key={d.key}>
@@ -122,7 +124,7 @@ export function TopBar({ feed }: { feed: FeedItem[] }) {
           </div>
         </div>
       </header>
-      <MenuPanel open={open} onClose={() => setOpen(false)} here={here} feed={feed} />
+      <MenuPanel open={open} onClose={() => setOpen(false)} here={here} feed={feed} results={results} />
     </>
   );
 }

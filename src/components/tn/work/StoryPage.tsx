@@ -8,12 +8,14 @@ import { Frames } from "@/components/tn/Frames";
 import { Held } from "@/components/tn/Held";
 import { LastWord } from "@/components/tn/Needle";
 import { PageHead } from "@/components/tn/PageHead";
+import { Pair } from "@/components/tn/results/Pair";
 import { Reveal } from "@/components/tn/Reveal";
 import { Together } from "@/components/tn/Screening";
 import { ShotCard } from "@/components/tn/ShotCard";
 import { Go } from "@/components/tn/work/StoryIndex";
 import { bill, filmOfClip, filmOfShot, type Clip, type Shot } from "@/lib/clip";
-import { CLOSING } from "@/lib/home-copy";
+import { CLOSING, RESULTS_COPY } from "@/lib/home-copy";
+import { pairOf } from "@/lib/results";
 import type { Line, Source, Story } from "@/lib/stories";
 import { inLibrary, storyFilms } from "@/lib/tn-data";
 import { cn } from "@/lib/utils";
@@ -52,7 +54,9 @@ export function StoryPage({ story, next }: { story: Story; next: Story }) {
         <Account story={story} films={told ? [] : films} />
         {told && <Idea lines={story.approach!} feature={feature} films={films} story={story} />}
         {story.results.length > 0 && <Results story={story} />}
-        {story.feedback && <Said line={story.feedback} />}
+        <Changed story={story} />
+        {story.press && <Said title="In the press" line={story.press} />}
+        {story.feedback && <Said title="In their words" line={story.feedback} />}
         <Ask note={story.missing} films={shots.length + films.length > 0} />
         <Next story={next} />
       </article>
@@ -233,11 +237,36 @@ function Results({ story }: { story: Story }) {
 }
 
 /** What the client says. Until there is something to quote, the draft keeps its place in one line. */
-function Said({ line }: { line: Line }) {
+/** The client's own account, before and after, where there is one to show (lib/results). */
+function Changed({ story }: { story: Story }) {
+  const pair = pairOf(story.slug);
+  if (!pair) return null;
+  return (
+    <section data-track-section="story-before-after" className="page-col py-[var(--band)]">
+      <Reveal kind="rise" className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <h2 className="display text-[length:var(--t-title)]">
+          <LastWord text={RESULTS_COPY.title} />
+        </h2>
+        <CutLink href="/results" data-track="story-results-all" className="slate-link text-[12.5px]">
+          {RESULTS_COPY.more}
+        </CutLink>
+      </Reveal>
+      <Pair pair={pair} from="story-before-after" className="mt-8 md:mt-10" />
+      <Held note={pair.waiting} className="mt-4" />
+    </section>
+  );
+}
+
+function Said({ title, line }: { title: string; line: Line }) {
   return (
     <section className={cn("page-col", line.text ? "pt-[var(--band)]" : "flex flex-wrap items-center gap-x-8 gap-y-4 pt-10")}>
-      <h2 className="mono">In their words</h2>
+      <h2 className="mono">{title}</h2>
       {line.text && <blockquote className="mt-4 max-w-[36ch] text-[clamp(23px,2.2vw,36px)] font-medium leading-[1.24] text-[color:var(--ink)] [text-wrap:pretty]">&ldquo;{line.text}&rdquo;</blockquote>}
+      {line.source && (
+        <p className="mt-4 text-[17px]">
+          <From source={line.source} />
+        </p>
+      )}
       <Held note={line.waiting} className={line.text ? "mt-5" : undefined} />
     </section>
   );
@@ -306,7 +335,7 @@ function From({ source }: { source: Source }) {
       target="_blank"
       rel="noopener noreferrer"
       data-track="story-source"
-      className="whitespace-nowrap text-[0.84em] text-[color:var(--ink-mid)] underline decoration-[color:var(--rule-strong)] underline-offset-4 transition-colors hover:text-[color:var(--ink)]"
+      className="text-[0.84em] text-[color:var(--ink-mid)] underline sm:whitespace-nowrap decoration-[color:var(--rule-strong)] underline-offset-4 transition-colors hover:text-[color:var(--ink)]"
     >
       {source.label} <span aria-hidden="true">&#8599;</span>
       <span className="sr-only">(opens in a new tab)</span>

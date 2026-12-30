@@ -41,6 +41,7 @@ const PAGES = {
   "/": ["src/lib/home-copy.ts", "src/lib/stories.ts", "src/lib/examples.ts", "src/lib/people.ts", "src/lib/questions.ts", "src/lib/testimonials.ts"],
   "/work": ["src/lib/stories.ts", "src/lib/published.json"],
   "/film/*": ["src/lib/stories.ts"],
+  "/results": ["src/lib/results.ts", "src/lib/testimonials.ts"],
   "/services": ["src/lib/home-copy.ts", "src/lib/services-copy.ts", "src/lib/examples.ts"],
   "/services/*": ["src/lib/services-data.ts"],
   "/about": ["src/lib/about-copy.ts", "src/lib/people.ts"],

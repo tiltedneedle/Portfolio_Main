@@ -55,6 +55,24 @@ const copies = {
       1280
     ]
   },
+  "/results/jet-youtube-2026-12-30.png": {
+    "base": "/display/results/jet-youtube-2026-12-30-b820f38f",
+    "widths": [
+      128,
+      384,
+      640,
+      1280
+    ]
+  },
+  "/results/youmi-youtube-2026-12-30.png": {
+    "base": "/display/results/youmi-youtube-2026-12-30-12043f98",
+    "widths": [
+      128,
+      384,
+      640,
+      1280
+    ]
+  },
   "/white-logo.png": {
     "base": "/display/white-logo-94647cc7",
     "widths": [

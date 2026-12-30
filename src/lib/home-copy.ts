@@ -19,6 +19,16 @@ export const HERO = {
   second: { label: "See the work", href: "/work" },
 } as const;
 
+/** The before-and-after page (/results) and its band on the home page (which clients: lib/results). */
+export const RESULTS_COPY = {
+  label: "Results",
+  title: "Before and after.",
+  lede: "The same account, twice: on the day we started, and now.",
+  description: "Clients' own accounts on the day we started and today: the count each page showed, its date and a screenshot of it.",
+  more: "See the results",
+  counting: "Every count is the one on the account's own page, on the date beside it. This is what happened for these clients. How yours grows depends on your field, your subject and how often you publish.",
+} as const;
+
 /** Over the row of films under the headline (which films: lib/stories, filmRow). */
 export const FILMS = { label: "The films", title: "Watch a few.", body: "One film each, from five of our clients." } as const;
 

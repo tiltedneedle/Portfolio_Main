@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { servicesList } from "@/lib/services-data";
 import { READY as EDUCATION_READY } from "@/lib/education";
+import { READY as RESULTS_READY } from "@/lib/results";
 import { SITE_URL } from "@/lib/site";
 import { stories } from "@/lib/stories";
 import { privacyLastUpdated, termsLastUpdated } from "@/lib/legal-data";
@@ -37,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
     { path: "", changeFrequency: "weekly", priority: 1 },
     { path: "/work", changeFrequency: "weekly", priority: 0.9 },
+    ...(RESULTS_READY ? [{ path: "/results", changeFrequency: "monthly" as const, priority: 0.9 }] : []),
     { path: "/services", changeFrequency: "monthly", priority: 0.9 },
     { path: "/about", changeFrequency: "monthly", priority: 0.8 },
     { path: "/book-a-call", changeFrequency: "monthly", priority: 0.8 },

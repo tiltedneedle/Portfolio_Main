@@ -9,6 +9,9 @@ const HOME_CARD = {
   alt: "Tilted Needle. " + HERO.title.join(" "),
 };
 
+/** For an address that leads nowhere, and for a page that is not open yet: the tab does not claim to be the home page. */
+export const NOT_HERE: Metadata = { title: "Page not found | Tilted Needle" };
+
 type PageMeta = {
   title: string;
   description: string;

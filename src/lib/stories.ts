@@ -54,6 +54,8 @@ export type Story = {
   approach?: Line[];
   clips: Clip[];
   results: Result[];
+  /** What the press said about the work, word for word, and where. */
+  press?: Line;
   /** What the client said, in their own words. */
   feedback?: Line;
   /** The draft's note on the parts nobody has written yet. */
@@ -178,6 +180,10 @@ const STORIES: Entry[] = [
       },
       { value: "1B+", label: "Views", waiting: "Period, platforms and source to add" },
     ],
+    press: {
+      text: "produced by a talented young team at TiltedNeedle",
+      source: { label: "BlueSky Business Aviation News on Steve Varsano's videos, 30 November 2023", url: "https://www.blueskynews.aero/issue-726/bizav-newsreel-301123.html" },
+    },
     feedback: { text: "", waiting: "Steve Varsano's own words, or a short video with captions" },
   },
   {
@@ -570,6 +576,7 @@ function cut(s: Entry): Story {
     approach: s.approach && shown(s.approach),
     clips: shown(s.clips).map((c) => ({ ...c, of })),
     results: shown(s.results),
+    press: ready(s.press),
     feedback: ready(s.feedback),
     missing: missing(s),
   };

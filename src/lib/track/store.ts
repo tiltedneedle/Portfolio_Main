@@ -50,6 +50,7 @@ export function pageGroup(p: string) {
   // a visit kept from before a page moved counts for the page it moved to
   if (p === "/work" || p === "/case-studies") return "Work";
   if (p.startsWith("/film/")) return "A case study";
+  if (p === "/results") return "Results";
   if (p === "/services") return "Services";
   if (p.startsWith("/services/")) return "A service";
   if (p === "/about" || p === "/story") return "About";

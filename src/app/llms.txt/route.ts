@@ -1,6 +1,7 @@
 import { applyUrl } from "@/lib/apply-host";
 import { EDUCATION, READY as EDUCATION_READY } from "@/lib/education";
-import { CALL, CAPABILITIES } from "@/lib/home-copy";
+import { CALL, CAPABILITIES, RESULTS_COPY } from "@/lib/home-copy";
+import { READY as RESULTS_READY } from "@/lib/results";
 import { servicesList } from "@/lib/services-data";
 import { SITE_URL } from "@/lib/site";
 import { stories } from "@/lib/stories";
@@ -45,6 +46,7 @@ export function GET() {
     "",
     `- [Home](${page("/")})`,
     `- [Work](${page("/work")}): the case studies, then everything the studio has published, on one board`,
+    ...(RESULTS_READY ? [`- [Results](${page("/results")}): ${RESULTS_COPY.description}`] : []),
     `- [Services](${page("/services")}): strategy, production and distribution, part by part`,
     `- [About](${page("/about")}): how the studio thinks, where it began and the people in it`,
     `- [${CALL.label}](${page(CALL.href)}): a few questions, then a time in the calendar`,

@@ -26,9 +26,10 @@ file, and every place that shows it follows.
 
 | Page | Words |
 |---|---|
-| `/` | `home-copy.ts`, with `stories.ts`, `examples.ts`, `testimonials.ts`, `people.ts` and `questions.ts` |
+| `/` | `home-copy.ts`, with `stories.ts`, `results.ts`, `examples.ts`, `testimonials.ts`, `people.ts` and `questions.ts` |
 | `/work` | `stories.ts` (the case studies) and `published.json` (everything published) |
 | `/film/[slug]` | `stories.ts`: one case study a page, each with its own share card |
+| `/results` | `results.ts` and `testimonials.ts`: before and after. On the live site it opens with the first pair that is ready, and answers 404 until then |
 | `/services` | `home-copy.ts` (the three capabilities) and `services-copy.ts` |
 | `/services/[slug]` | `services-data.ts` |
 | `/about` | `about-copy.ts` and `people.ts` |
@@ -39,7 +40,8 @@ file, and every place that shows it follows.
 | `/apply/enquiry`, `/apply/referral` | `apply-data.ts` |
 | `/privacy`, `/terms` | `legal-data.ts` |
 
-The pages in the bar, the menu and the footer come from `tn.ts`. The one main
+The pages in the bar, the menu and the footer come from `tn.ts`; Results joins
+them, the home page and the sitemap once it is open. The one main
 button ("Book a strategy call") is `CallButton`, and its label and address are
 `CALL` in `home-copy.ts`.
 
@@ -69,7 +71,7 @@ component may import their types, never their values.
 
 `stories.ts` holds one entry a client. The page is made from whatever the
 entry has: starting situation, objective, role, approach, films, results,
-feedback. A result needs a date and says what was counted, and views won by
+what the press said, feedback. A result needs a date and says what was counted, and views won by
 clipping are kept apart from views on a client's own accounts. The three
 marked `lead` are shown in full on the home page.
 
@@ -101,6 +103,38 @@ under the home page's headline, one a client.
 
 Under a story go its own `clips`, made up to three or four out of the library.
 `/work?client=<slug>#library` opens the library on that client.
+
+## Before and after
+
+`results.ts` holds one entry an account: how many followed it when the work
+began, and how many do now, each with its date. The page at `/results` shows
+them all, the first also stands on the home page and beside the booking form,
+and each one stands on its client's case study.
+
+To add one:
+
+1. Take a screenshot of the top of the account's page today, cropped to the
+   name, the picture and the counts (a phone's width reads best). Find one from
+   the month the work began. An account that did not exist yet needs none: it
+   starts at 0, on the day it was opened.
+2. Put them in `public/results` as `<client>-<platform>-<date>.png` and run
+   `npm run copies`.
+3. Add the entry: `before` and `after` with the count as the page shows it, the
+   date the screenshot was taken, and where the count can be checked.
+4. Leave a `waiting` note on it until the client has said yes, then delete the
+   note.
+
+A count without a date, or a screenshot that has been altered, does not go in.
+Bringing one up to date means a new screenshot, its count and its date together.
+
+## Testimonials
+
+`testimonials.ts` holds what clients have said, on the home page and on
+`/results`. The section is made for films: upright, 30 to 60 seconds, with
+captions. Put the film on YouTube (unlisted will do), a still from it in
+`public`, and give the entry the film's id, the still, how long it runs and the
+best line in it, word for word. A client who would rather write goes in with a
+quote and no film. The live site has no such section until the first real one.
 
 ## Playing a film
 

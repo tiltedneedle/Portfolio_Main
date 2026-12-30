@@ -8,13 +8,13 @@ import { Reveal } from "@/components/tn/Reveal";
 import { DRAFT } from "@/lib/draft";
 import { EDUCATION, READY } from "@/lib/education";
 import { CALL } from "@/lib/home-copy";
-import { pageMeta } from "@/lib/page-meta";
+import { NOT_HERE, pageMeta } from "@/lib/page-meta";
 import { EMAIL } from "@/lib/tn";
 
 const OPEN = DRAFT || READY;
 
 export function generateMetadata(): Metadata {
-  if (!OPEN) return {};
+  if (!OPEN) return NOT_HERE;
   return {
     ...pageMeta({ title: "Education | Tilted Needle", path: "/education", description: EDUCATION.lede }),
     // Out of search until the offer is confirmed, wherever the draft is seen.
