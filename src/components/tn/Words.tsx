@@ -2,23 +2,23 @@ import Image from "next/image";
 import { CutLink } from "@/components/room/CutLink";
 import { CallButton } from "@/components/tn/CallButton";
 import { TestimonialVideo } from "@/components/tn/TestimonialVideo";
-import { Held } from "@/components/tn/Held";
+import { From } from "@/components/tn/From";
 import { Kicker, LastWord } from "@/components/tn/Needle";
 import { Reveal } from "@/components/tn/Reveal";
-import { seats, testimonials, type Testimonial } from "@/lib/testimonials";
+import { wentOut } from "@/lib/published";
+import { inThePress, testimonials, type Testimonial } from "@/lib/testimonials";
 
 /**
  * Clients, in their own words: each on film, upright, as people will have met
  * the rest of the work, with the best line out of it, who said it and their
  * business. One alone has its words beside it; more stand three to a row, and
- * on a phone they are a row to swipe (globals.css, "said"). Until
- * lib/testimonials has a real one the live site has no such section; the draft
- * shows the empty seats and who has been asked for.
+ * on a phone they are a row to swipe (globals.css, "said"). Under them, a line
+ * from the press. With nobody in lib/testimonials there is no such section.
  *
  * `ask` puts the call after them, for a page that does not ask again just below.
  */
 export function Words({ ask }: { ask?: boolean }) {
-  if (testimonials.length === 0 && seats.length === 0) return null;
+  if (testimonials.length === 0) return null;
   // on a phone the row is swiped, so with nothing in it to press a keyboard has to be able to reach the row itself
   const still = !testimonials.some((t) => t.video || t.story);
   return (
@@ -32,26 +32,28 @@ export function Words({ ask }: { ask?: boolean }) {
           <p className="mt-5 max-w-[32ch] text-[17px] leading-[1.5] text-[color:var(--ink-soft)] [text-wrap:pretty]">What it is like to work with us, from the people who do.</p>
         </Reveal>
 
-        <ul className="said lg:col-span-8 lg:row-span-2" tabIndex={still ? 0 : undefined}>
-          {testimonials.map((t, i) => (
-            <Reveal key={t.name} as="li" kind="rise" delay={i * 0.07}>
-              <Said by={t} />
-            </Reveal>
-          ))}
-          {seats.map((s, i) => (
-            <Reveal key={s.from} as="li" kind="rise" delay={(testimonials.length + i) * 0.07}>
-              <span className="said-seat seat" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M7 4.5v15a.6.6 0 0 0 .9.5l12-7.5a.6.6 0 0 0 0-1L7.9 4a.6.6 0 0 0-.9.5Z" />
-                </svg>
-              </span>
+        <div className="min-w-0 lg:col-span-8 lg:row-span-2">
+          <ul className="said" tabIndex={still ? 0 : undefined}>
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} as="li" kind="rise" delay={i * 0.07}>
+                <Said by={t} />
+              </Reveal>
+            ))}
+          </ul>
+          {inThePress && (
+            <Reveal kind="rise" className="mt-9 grid grid-cols-1 gap-x-10 gap-y-3 border-t border-[color:var(--rule)] pt-7 md:mt-11 md:grid-cols-[auto_minmax(0,1fr)]">
+              <h3 className="mono md:pt-1.5">In the press</h3>
               <div>
-                <p className="face text-[24px] text-[color:var(--ink-mid)]">{s.from}</p>
-                <Held note={s.needs} className="mt-3" />
+                <blockquote className="text-[18px] font-medium leading-[1.4] text-[color:var(--ink)] [text-wrap:pretty] md:text-[20px]">&ldquo;{inThePress.text}&rdquo;</blockquote>
+                {inThePress.source && (
+                  <p className="mt-2 text-[16px] [&_a]:whitespace-normal">
+                    <From source={inThePress.source} />
+                  </p>
+                )}
               </div>
             </Reveal>
-          ))}
-        </ul>
+          )}
+        </div>
 
         {ask && (
           <Reveal kind="rise" delay={0.1} className="lg:col-span-4">
@@ -68,7 +70,7 @@ function Said({ by }: { by: Testimonial }) {
     <figure className="contents">
       {by.video && (
         <TestimonialVideo
-          film={{ id: by.video.id, title: by.name + " on working with Tilted Needle", still: by.video.still, client: by.role, story: by.story }}
+          film={{ id: by.video.id, title: by.name + " on working with Tilted Needle", still: by.video.still, story: by.story, out: wentOut(by.video.id) }}
           runs={by.video.runs}
         >
           <Image src={by.video.still} alt="" fill sizes="(max-width: 767px) 64vw, 260px" className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]" />

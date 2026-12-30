@@ -11,7 +11,7 @@ import { Questions } from "@/components/tn/Questions";
 import { Words } from "@/components/tn/Words";
 import { Working } from "@/components/tn/Working";
 import { AT_WORK } from "@/lib/people";
-import { filmRow, leadStories, RESERVED } from "@/lib/stories";
+import { filmRow, leadStories } from "@/lib/stories";
 import { feedItems } from "@/lib/tn-data";
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function Home() {
         }
       />
       <Films films={filmRow} />
-      <SelectedWork stories={leadStories} reserved={RESERVED} />
+      <SelectedWork stories={leadStories} />
       <BeforeAfter />
       <WhatWeDo />
       <Working />

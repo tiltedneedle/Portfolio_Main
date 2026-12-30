@@ -1,11 +1,11 @@
 import type { Pending } from "@/lib/draft";
 
 /**
- * The education offer's page (/education). It is a draft until the offer is
- * confirmed: the live site answers 404 and nothing there links to it. To put
- * it out, fill in the `waiting` lines and set READY.
+ * The education offer's page (/education), second to the agency: the footer and
+ * the questions lead to it, the bar does not. Set READY to false to take it off
+ * the live site: it then answers 404 and nothing links to it.
  */
-export const READY = false;
+export const READY = true;
 
 export const EDUCATION = {
   label: "Education",
@@ -23,9 +23,9 @@ export const EDUCATION = {
     ],
   },
   offer: [
-    { title: "What you learn", waiting: "Topics to add" },
-    { title: "How it is taught", waiting: "Format to add: course, workshop or one to one" },
-    { title: "What it costs", waiting: "Price, and how to buy, to add" },
+    { title: "What you learn", body: "What you should be known for, where ideas come from, how to write a script, film it and edit it, and how to read the numbers after you publish." },
+    { title: "How it is taught", body: "One to one, or with your team. We agree the format with you, around what you already know." },
+    { title: "What it costs", body: "That depends on the format and how many people take part. Ask us, and you will have the details before you decide." },
   ] satisfies (Pending & { title: string; body?: string })[],
   duty: {
     title: "Your part.",

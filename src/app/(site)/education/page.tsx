@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CutLink } from "@/components/room/CutLink";
-import { Held } from "@/components/tn/Held";
 import { LastWord } from "@/components/tn/Needle";
 import { PageHead } from "@/components/tn/PageHead";
 import { Reveal } from "@/components/tn/Reveal";
@@ -25,7 +24,7 @@ export function generateMetadata(): Metadata {
 /**
  * The education offer, kept apart from the agency: what each one is, side by
  * side, and whose job the work is. Its way in is a question by email, not the
- * strategy call. Not on the live site until lib/education says it is ready.
+ * strategy call. lib/education can take the page off the live site.
  */
 export default function Education() {
   if (!OPEN) notFound();
@@ -38,7 +37,6 @@ export default function Education() {
           <a href={mail} data-track="education-ask" className="pill pill-solid px-7 py-[17px]">
             {ask.label}
           </a>
-          {!READY && <Held note="This page stays off the live site until the offer is confirmed" />}
         </div>
       </PageHead>
 
@@ -93,9 +91,7 @@ export default function Education() {
             {offer.map((o) => (
               <li key={o.title} className="grid grid-cols-1 items-baseline gap-x-8 gap-y-4 border-t border-[color:var(--rule)] py-5 md:grid-cols-12 md:py-6">
                 <h3 className="face text-[clamp(26px,1.9vw,32px)] leading-none text-[color:var(--ink)] md:col-span-5">{o.title}</h3>
-                <div className="md:col-span-7">
-                  <Held note={o.waiting} />
-                </div>
+                <p className="max-w-[52ch] text-[17px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty] md:col-span-7">{o.body}</p>
               </li>
             ))}
           </ul>

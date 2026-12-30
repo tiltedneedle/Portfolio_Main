@@ -29,19 +29,19 @@ file, and every place that shows it follows.
 | `/` | `home-copy.ts`, with `stories.ts`, `results.ts`, `examples.ts`, `testimonials.ts`, `people.ts` and `questions.ts` |
 | `/work` | `stories.ts` (the case studies) and `published.json` (everything published) |
 | `/film/[slug]` | `stories.ts`: one case study a page, each with its own share card |
-| `/results` | `results.ts` and `testimonials.ts`: before and after. On the live site it opens with the first pair that is ready, and answers 404 until then |
+| `/results` | `results.ts` and `testimonials.ts`: before and after. With no pair ready to show, the live site answers 404 and nothing links to it |
 | `/services` | `home-copy.ts` (the three capabilities) and `services-copy.ts` |
 | `/services/[slug]` | `services-data.ts` |
 | `/about` | `about-copy.ts` and `people.ts` |
 | `/book-a-call` | `enquiry.ts` (the questions' choices) and the page itself |
-| `/education` | `education.ts`: a draft, so the live site answers 404 |
+| `/education` | `education.ts`: the footer and one of the questions lead to it, the bar does not. `READY` set to false takes it off the live site |
 | `/careers` | `CareersPage.tsx` |
 | `/apply` | `work-with-us.ts`: the landing page at apply.tiltedneedle.com |
 | `/apply/enquiry`, `/apply/referral` | `apply-data.ts` |
 | `/privacy`, `/terms` | `legal-data.ts` |
 
-The pages in the bar, the menu and the footer come from `tn.ts`; Results joins
-them, the home page and the sitemap once it is open. The one main
+The pages in the bar, the menu and the footer come from `tn.ts`; Results is in
+them, on the home page and in the sitemap for as long as it is open. The one main
 button ("Book a strategy call") is `CallButton`, and its label and address are
 `CALL` in `home-copy.ts`.
 
@@ -71,9 +71,17 @@ component may import their types, never their values.
 
 `stories.ts` holds one entry a client. The page is made from whatever the
 entry has: starting situation, objective, role, approach, films, results,
-what the press said, feedback. A result needs a date and says what was counted, and views won by
-clipping are kept apart from views on a client's own accounts. The three
-marked `lead` are shown in full on the home page.
+what the press said, feedback. The three marked `lead` are shown in full on the
+home page, each with the first of its `results`.
+
+**Figures.** A figure has a date, says what was counted and, where there is a
+page to check it on, links to it. The ones here are the counts on each
+account's own public page on 30 December 2026: to bring one up to date, read
+the page again and change the count and the date together. Views won by clipping
+are kept apart from views on a client's own accounts. `counts` marks a story
+with an account that was there before the work was, so its page heads them "By
+the numbers", not "The results". A figure that the client's before and after
+already shows is not said twice.
 
 A story's `shots` are frames out of its films, and they are what the site
 shows large (`clip.ts` has the shapes). They are in `public/work`; run
@@ -122,8 +130,7 @@ To add one:
    `npm run copies`.
 3. Add the entry: `before` and `after` with the count as the page shows it, the
    date the screenshot was taken, and where the count can be checked.
-4. Leave a `waiting` note on it until the client has said yes, then delete the
-   note.
+4. Leave a `waiting` note on it for as long as it is not to be shown.
 
 A count without a date, or a screenshot that has been altered, does not go in.
 Bringing one up to date means a new screenshot, its count and its date together.
@@ -135,7 +142,18 @@ Bringing one up to date means a new screenshot, its count and its date together.
 captions. Put the film on YouTube (unlisted will do), a still from it in
 `public`, and give the entry the film's id, the still, how long it runs and the
 best line in it, word for word. A client who would rather write goes in with a
-quote and no film. The live site has no such section until the first real one.
+quote and no film. One alone has its words beside it; more stand three to a
+row. With nobody in the list there is no such section. Nobody is named who is
+not named in the film or has not said they may be. Under them stands a line
+from the press (`inThePress`).
+
+## The people
+
+`people.ts` holds who is introduced by name on the home page and on About: a
+photograph in `public/people` (then `npm run copies`), a title and a sentence or
+two on their part in the work. The photographs are shown in black and white, so
+ones from different cameras sit together. They go on the live site together:
+until everyone in the list has a photograph, only a draft shows them.
 
 ## Playing a film
 

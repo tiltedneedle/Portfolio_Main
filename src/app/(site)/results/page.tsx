@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CallButton } from "@/components/tn/CallButton";
 import { Closing } from "@/components/tn/Closing";
-import { Held } from "@/components/tn/Held";
 import { LastWord } from "@/components/tn/Needle";
 import { PageHead } from "@/components/tn/PageHead";
 import { Reveal } from "@/components/tn/Reveal";
@@ -10,7 +9,7 @@ import { NamedPair } from "@/components/tn/results/Pair";
 import { Words } from "@/components/tn/Words";
 import { RESULTS_COPY } from "@/lib/home-copy";
 import { NOT_HERE, pageMeta } from "@/lib/page-meta";
-import { OPEN, pairs, READY, TO_COME } from "@/lib/results";
+import { OPEN, pairs, READY } from "@/lib/results";
 
 export function generateMetadata(): Metadata {
   if (!OPEN) return NOT_HERE;
@@ -40,12 +39,6 @@ export default function Results() {
             <NamedPair key={p.client + p.counted} pair={p} from="results" />
           ))}
         </div>
-        {TO_COME && (
-          <div className="seat mt-16 flex flex-col justify-between gap-x-10 gap-y-4 p-6 md:mt-20 md:flex-row md:items-center md:px-8">
-            <p className="face text-[24px] leading-[1.1] text-[color:var(--ink-mid)] [text-wrap:balance]">{TO_COME.clients.join(", ")}</p>
-            <Held note={TO_COME.needs} className="shrink-0 md:max-w-[40ch]" />
-          </div>
-        )}
         <Reveal kind="rise" className="mt-14 flex flex-col justify-between gap-x-14 gap-y-7 border-t border-[color:var(--rule)] pt-8 md:flex-row md:items-center">
           <p className="max-w-[62ch] text-[16px] leading-[1.55] text-[color:var(--ink-mid)] [text-wrap:pretty]">{RESULTS_COPY.counting}</p>
           <CallButton from="results" className="shrink-0 max-md:self-start" />

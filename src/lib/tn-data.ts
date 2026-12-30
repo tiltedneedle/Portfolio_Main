@@ -104,8 +104,9 @@ const LEADS = [
 ];
 // And these last: a frame its words fill, or one that is mostly dark or blurred.
 const LAST = new Set(["50898542", "ad9abb0c", "06360d09", "2d6dec69", "9089ec61", "47616bdf", "56e6e85c"]);
-// Not here at all: one piece of news posted three times is in once, and a still with nothing on it is no picture.
-const LEFT_OUT = new Set(["ce65f597", "1f0ccd02", "3505ca31"]);
+// Not here at all: one piece of news posted three times is in once, a still with nothing on it is no picture,
+// and one is led by a picture of somebody the studio does not work for.
+const LEFT_OUT = new Set(["ce65f597", "1f0ccd02", "3505ca31", "06360d09"]);
 
 // Accounts named inside a sentence, by the names they go by. Any other is dropped.
 const ACCOUNTS: Record<string, string> = { thejetbusiness: "The Jet Business", flexjet: "Flexjet", stevevarsano: "Steve Varsano", areteyachts: "Arete & Co", european: "European" };

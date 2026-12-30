@@ -6,13 +6,15 @@ import { wentOut } from "@/lib/published";
  * The case studies: one entry a client, and one page each at /film/<slug>.
  *
  * What is written here is either public (each client's own site and channels,
- * and the press named as a source) or the studio's own published posts.
+ * and the press named as a source) or the studio's own published films, where
+ * it says how the work with a client began and what was done.
  * A part that is not finished carries a `waiting` note, and lib/draft keeps it
- * off the live site until the note is deleted. To finish a story: replace the
- * text, then delete its note.
+ * off the live site until the note is deleted.
  *
- * Two rules for figures. A result needs a date and says what was counted.
- * Views won by clipping are never added to views on a client's own accounts.
+ * Two rules for figures. A result needs a date and says what was counted: the
+ * ones here are the counts on each account's own public page, on the day they
+ * name. Views won by clipping are never added to views on a client's own
+ * accounts.
  */
 
 export type Source = { label: string; url: string };
@@ -54,15 +56,13 @@ export type Story = {
   approach?: Line[];
   clips: Clip[];
   results: Result[];
+  /** An account was there before the work was: the page heads its counts as numbers, not as what the work came to. */
+  counts?: true;
   /** What the press said about the work, word for word, and where. */
   press?: Line;
   /** What the client said, in their own words. */
   feedback?: Line;
-  /** The draft's note on the parts nobody has written yet. */
-  missing?: string;
 };
-
-const OURS = "Credit to add";
 
 /** A story as it is written below: the frames it is listed by, and the one it features, are named out of its `shots`. */
 type Entry = Omit<Story, "home" | "face" | "feature"> & { home?: string[]; face: string[]; feature?: [name: string, keep: string] };
@@ -116,8 +116,7 @@ const STORIES: Entry[] = [
       },
     ],
     situation: {
-      text: "Very few people ever buy a corporate jet, and most of the sale happens in private. From the outside, it is hard to know where to begin.",
-      waiting: "Starting numbers to add",
+      text: "Corporate aviation is one of the most private businesses in the world, and very few people ever see a sale. When we began in 2023, Steve Varsano had about 3,000 followers.",
     },
     objective: {
       text: "Find new customers. That is the reason Steve Varsano gives for going onto social media in the first place.",
@@ -126,10 +125,7 @@ const STORIES: Entry[] = [
         url: "https://www.corporatejetinvestor.com/news/flexjet-buys-the-jet-business/",
       },
     },
-    role: {
-      items: ["Ideas and scripts", "Filming", "Editing", "Publishing"],
-      waiting: "Exact scope and start date to add",
-    },
+    role: { items: ["Ideas and scripts", "Filming", "Editing", "Publishing"] },
     approach: [
       {
         text: "Each film starts with a question someone might really ask. What does a $15M jet cost to own? How do you buy one for $25M? Why do two that look the same carry different prices?",
@@ -171,20 +167,18 @@ const STORIES: Entry[] = [
       },
     ],
     results: [
+      { value: "4M+", label: "Followers", detail: "2.5M on TikTok, 1.3M on YouTube and 488K on Instagram, on 30 December 2026." },
       {
-        value: "4M+",
-        label: "Followers",
-        detail: "Across TikTok, YouTube and Instagram in June 2026.",
-        source: { label: "RockWater, June 2026", url: "https://wearerockwater.com/flexjet-buys-the-jet-business/" },
-        waiting: "Client sign-off to come",
+        value: "725M+",
+        label: "YouTube views",
+        detail: "On the channel's own page, on 30 December 2026.",
+        source: { label: "youtube.com/@TheJetBusiness", url: "https://www.youtube.com/@TheJetBusiness/about" },
       },
-      { value: "1B+", label: "Views", waiting: "Period, platforms and source to add" },
     ],
     press: {
       text: "produced by a talented young team at TiltedNeedle",
       source: { label: "BlueSky Business Aviation News on Steve Varsano's videos, 30 November 2023", url: "https://www.blueskynews.aero/issue-726/bizav-newsreel-301123.html" },
     },
-    feedback: { text: "", waiting: "Steve Varsano's own words, or a short video with captions" },
   },
   {
     slug: "luxury-beauty-brand",
@@ -205,7 +199,6 @@ const STORIES: Entry[] = [
         alt: "A person in a straw hat smiles at the camera from the back of a car",
         keep: "50% 14%",
         film: { id: "NY7r0fIoX74", title: "Should we be posting more?!" },
-        waiting: OURS,
       },
       {
         src: "/work/youmi-set.jpg",
@@ -215,16 +208,13 @@ const STORIES: Entry[] = [
         film: { id: "VLc98MZRCqw", title: "how we started Youmi's YouTube channel" },
       },
     ],
-    situation: {
-      text: "A large following on Instagram and Snapchat, and no YouTube channel.",
-      waiting: "Dates to add",
-    },
-    objective: { text: "To be written with the client.", waiting: "The client's objective, in their words" },
-    role: {
-      items: ["Starting the YouTube channel", "Filming", "Editing"],
-      waiting: "Exact scope and start date to add",
-    },
-    approach: [{ text: "Easy conversation, straight to camera, with captions in both English and Arabic.", waiting: "Producer to check" }],
+    situation: { text: "A large following on Instagram and Snapchat, and no YouTube channel." },
+    objective: { text: "Open the channel, and fill it with the life behind the business." },
+    role: { items: ["Starting the YouTube channel", "Filming", "Editing", "Publishing", "Clipping"] },
+    approach: [
+      { text: "Follow the day as it happens. At home, in the office, in meetings, on the road, with family and friends: the vlogs are filmed as life goes on." },
+      { text: "Every vlog is then cut into short films for YouTube Shorts, Instagram and TikTok, so one day of filming becomes months of content." },
+    ],
     clips: [
       {
         id: "VLc98MZRCqw",
@@ -241,22 +231,22 @@ const STORIES: Entry[] = [
         title: "Should we be posting more?!",
         posted: "2026-08-31",
         still: "/work/youmi-portrait.jpg",
-        waiting: OURS,
       },
     ],
     results: [
-      { value: "50M+", label: "Organic views", detail: "On the client's own accounts.", waiting: "Period and source to add" },
-      { value: "2M+", label: "Followers", waiting: "Accounts, period and source to add" },
+      { value: "329K", label: "YouTube subscribers", detail: "In the channel's first 13 months, to 30 December 2026." },
+      { value: "49M", label: "Views", detail: "On the channel, over 388 videos, to 30 December 2026." },
     ],
-    feedback: { text: "", waiting: "Youmi's own words, or a short video with captions" },
   },
   {
     slug: "aviation-hypercars",
     client: "Ameerh Naran",
     field: "Aviation and cars",
     place: "London",
+    lead: true,
     line: "A founder's week, from private jets to hypercars.",
     context: "The founder of Vimana Private Jets, a private jet broker, and of Naran Automotive.",
+    home: ["naran-cabin"],
     face: ["naran-cabin"],
     feature: ["naran-helmet", "50% 36%"],
     shots: [
@@ -304,6 +294,13 @@ const STORIES: Entry[] = [
         film: { id: "sfZ40u_uFdo", title: "What It Takes To Be A Racing Driver", wide: true },
       },
     ],
+    situation: { text: "Two companies, one founder, and no YouTube channel. It opened in March 2025." },
+    objective: { text: "Put the person in front of both businesses: the jets and the cars." },
+    role: { items: ["Ideas", "Filming", "Editing", "Publishing"] },
+    approach: [
+      { text: "Follow the founder's week. A flight, a meeting, a track day, a race." },
+      { text: "The long films go on YouTube. Short ones, cut for the feed, go out on Instagram, TikTok and YouTube Shorts." },
+    ],
     clips: [
       {
         id: "0ZEOkKHVZSk",
@@ -322,9 +319,15 @@ const STORIES: Entry[] = [
         still: "https://i.ytimg.com/vi/SfmkLv9GNa8/oardefault.jpg",
       },
     ],
+    counts: true,
     results: [
-      { value: "25M+", label: "Views", waiting: "Period, platforms and source to add" },
-      { value: "500k+", label: "Followers", waiting: "Accounts, period and source to add" },
+      {
+        value: "2.5M+",
+        label: "YouTube views",
+        detail: "From the day the channel opened, in March 2025, to 30 December 2026.",
+        source: { label: "youtube.com/@AmeerhNaran", url: "https://www.youtube.com/@AmeerhNaran/about" },
+      },
+      { value: "260K+", label: "Followers", detail: "194K on Instagram, 48K on TikTok and 19K on YouTube, on 30 December 2026." },
     ],
   },
   {
@@ -368,6 +371,10 @@ const STORIES: Entry[] = [
         film: { id: "G6D8HLeDOrA", title: "ICL‑OP Schritt für Schritt" },
       },
     ],
+    situation: { text: "Eye surgery is easy to put off. People have questions, and a leaflet rarely answers them." },
+    objective: { text: "Answer what a patient would ask before booking, in English and in German." },
+    role: { items: ["Ideas and scripts", "Filming", "Editing", "Publishing"] },
+    approach: [{ text: "Teach, and let people decide. Surgeons explain each treatment in plain words, and the camera goes into the operating theatre to show it." }],
     clips: [
       {
         id: "lQzSiy-grWo",
@@ -386,7 +393,11 @@ const STORIES: Entry[] = [
         still: "https://i.ytimg.com/vi/_Bnds7UrVWM/oardefault.jpg",
       },
     ],
-    results: [{ value: "12M+", label: "TikTok views", waiting: "Paid or organic, the period and the source to add" }],
+    counts: true,
+    results: [
+      { value: "5M+", label: "YouTube views", detail: "On the UK and German channels together, on 30 December 2026.", source: { label: "youtube.com/@EuroEyesUK", url: "https://www.youtube.com/@EuroEyesUK/about" } },
+      { value: "200+", label: "Posts published", detail: "On YouTube, Instagram and TikTok, from October 2024 to September 2026." },
+    ],
   },
   {
     slug: "high-end-interior-design",
@@ -403,7 +414,7 @@ const STORIES: Entry[] = [
         src: "/work/celine-car.jpg",
         ratio: CUT,
         alt: "A person smiles in the back of a car, phone in hand",
-        waiting: OURS,
+        film: { id: "S1yoGjXeXMQ", title: "A productive conversation around a hotel project we’d absolutely love to take on." },
       },
       {
         src: "/work/set-yacht.jpg",
@@ -419,6 +430,10 @@ const STORIES: Entry[] = [
         film: { id: "yEN_FW-UsoA", title: "How we make content for the world's best interior designer!" },
       },
     ],
+    situation: { text: "A design is judged by the finished room. The work behind it is rarely seen. We began in 2023." },
+    objective: { text: "Show the designer as well as the design." },
+    role: { items: ["Ideas", "Filming", "Editing"] },
+    approach: [{ text: "Follow the working week. Meetings, journeys, a hotel project, a day on the water: Noor Charchafchi talks it through as it happens." }],
     clips: [
       {
         id: "S1yoGjXeXMQ",
@@ -427,12 +442,12 @@ const STORIES: Entry[] = [
         title: "A productive conversation around a hotel project we’d absolutely love to take on.",
         posted: "2026-08-31",
         still: "https://i.ytimg.com/vi/S1yoGjXeXMQ/oardefault.jpg",
-        waiting: OURS,
       },
     ],
+    counts: true,
     results: [
-      { value: "6M+", label: "Organic views", detail: "In the first seven days.", waiting: "Which seven days, and the source, to add" },
-      { value: "200k+", label: "New Instagram followers", detail: "In the first seven days.", waiting: "Which seven days, and the source, to add" },
+      { value: "597K", label: "Instagram followers", detail: "On the page on 30 December 2026.", source: { label: "instagram.com/celineinteriordesign", url: "https://www.instagram.com/celineinteriordesign/" } },
+      { value: "2.3M", label: "YouTube views", detail: "On the channel, on 30 December 2026.", source: { label: "youtube.com/@CelineInteriorDesign", url: "https://www.youtube.com/@CelineInteriorDesign/about" } },
     ],
   },
   {
@@ -453,6 +468,10 @@ const STORIES: Entry[] = [
         film: { id: "x1ODHrsOAjw", title: "Watches & Wonders 2026: Frankie & Antoni Break Down Every Major Drop", wide: true },
       },
     ],
+    situation: { text: "Watches at this level are bought on trust, and trust is hard to put in a shop window." },
+    objective: { text: "Let people get to know the dealer before they buy." },
+    role: { items: ["Ideas", "Filming", "Editing"] },
+    approach: [{ text: "Talk shop, on camera. What is new, what it is worth and what they would buy themselves, from the table where the watches change hands." }],
     clips: [
       {
         url: "https://www.instagram.com/p/DbI4BNviXEj/",
@@ -471,9 +490,10 @@ const STORIES: Entry[] = [
         shape: "wide",
       },
     ],
+    counts: true,
     results: [
-      { value: "10M+", label: "Views", detail: "In six months.", waiting: "Which six months, and the source, to add" },
-      { value: "130k+", label: "New followers", detail: "In six months.", waiting: "Which six months, and the source, to add" },
+      { value: "12.7M", label: "YouTube views", detail: "On Frankie Mardell's channel, on 30 December 2026.", source: { label: "youtube.com/@frankiemardell-trilogy", url: "https://www.youtube.com/@frankiemardell-trilogy/about" } },
+      { value: "51K", label: "Instagram followers", detail: "On the shop's page on 30 December 2026.", source: { label: "instagram.com/trilogyjewellers", url: "https://www.instagram.com/trilogyjewellers/" } },
     ],
   },
   {
@@ -486,24 +506,29 @@ const STORIES: Entry[] = [
     context: "A French restaurant in Soho, London, with an entirely vegan menu since 2021.",
     face: ["gauthier-chef"],
     shots: [
-      { src: "/work/gauthier-chef.jpg", ratio: CUT, alt: "A person in glasses talks to camera in a steel kitchen", waiting: OURS },
-      { src: "/work/gauthier-croissants.jpg", ratio: CUT, alt: "Croissants on a dark plate", waiting: OURS },
+      {
+        src: "/work/gauthier-chef.jpg",
+        ratio: CUT,
+        alt: "A person in glasses talks to camera in a steel kitchen",
+        film: { id: "uMDp2WaEX7Q", title: "Who said French cuisine can’t be vegan?" },
+      },
+      { src: "/work/gauthier-croissants.jpg", ratio: CUT, alt: "Croissants on a dark plate" },
     ],
+    situation: { text: "French cooking without meat, butter or cream takes some explaining." },
+    objective: { text: "Make people curious enough to book a table." },
+    role: { items: ["Ideas", "Filming", "Editing"] },
+    approach: [{ text: "Let the chef explain it. Alexis Gauthier talks from the kitchen, one dish and one question at a time." }],
     clips: [
       {
         id: "uMDp2WaEX7Q",
         url: "https://www.youtube.com/watch?v=uMDp2WaEX7Q",
         platform: "YouTube",
-        title: "WHO SAID FRENCH CUISINE CAN’T BE VEGAN?",
+        title: "Who said French cuisine can’t be vegan?",
         posted: "2026-08-31",
         still: "https://i.ytimg.com/vi/uMDp2WaEX7Q/oardefault.jpg",
-        waiting: OURS,
       },
     ],
-    results: [
-      { value: "14M+", label: "Views", waiting: "Period, platforms and source to add" },
-      { value: "120k", label: "Followers", waiting: "Accounts, period and source to add" },
-    ],
+    results: [],
   },
   {
     slug: "e-commerce-scale",
@@ -519,10 +544,13 @@ const STORIES: Entry[] = [
         ratio: CUT,
         alt: "A person in sunglasses, a tall cap and a patterned jacket waves, drawings of clothes pinned up behind",
         film: { id: "8XqZkt7fI4E", title: "The Archive Delivery; Live Now on our website" },
-        waiting: OURS,
       },
-      { src: "/work/rastah-coat.jpg", ratio: CUT, alt: "A person in a hood, sunglasses and a black coat holds up a phone in the same studio", waiting: OURS },
+      { src: "/work/rastah-coat.jpg", ratio: CUT, alt: "A person in a hood, sunglasses and a black coat holds up a phone in the same studio" },
     ],
+    situation: { text: "The clothes carry a lot of history, and a product photograph does not tell it." },
+    objective: { text: "Give each release its story." },
+    role: { items: ["Ideas", "Filming", "Editing"] },
+    approach: [{ text: "Film in the studio, among the drawings. The clothes are worn and talked about in the room where they were thought up." }],
     clips: [
       {
         id: "8XqZkt7fI4E",
@@ -531,32 +559,16 @@ const STORIES: Entry[] = [
         title: "The Archive Delivery; Live Now on our website",
         posted: "2026-08-31",
         still: "https://i.ytimg.com/vi/8XqZkt7fI4E/oardefault.jpg",
-        waiting: OURS,
       },
     ],
-    results: [
-      { value: "14M+", label: "Views", waiting: "Period, platforms and source to add" },
-      { value: "105k", label: "Followers", detail: "Up from 12k.", waiting: "Accounts, period and source to add" },
-    ],
+    counts: true,
+    results: [{ value: "337K", label: "Instagram followers", detail: "On the label's page on 30 December 2026.", source: { label: "instagram.com/rastahofficial", url: "https://www.instagram.com/rastahofficial/" } }],
   },
 ];
 
 /** A thing this build may show, or nothing. */
 function ready<T extends Pending>(x: T | undefined): T | undefined {
   return x && (DRAFT || !x.waiting) ? x : undefined;
-}
-
-/** The parts of a story still to be written, for the draft's label. */
-function missing(s: Entry): string | undefined {
-  if (!DRAFT) return undefined;
-  const parts = [
-    !s.situation && "where the client started",
-    !s.objective && "their objective",
-    !s.role && "exactly what we did",
-    !s.approach && "the approach",
-    !s.feedback && "their feedback",
-  ].filter(Boolean);
-  return parts.length ? "Still to write with the client: " + parts.join(", ") : undefined;
 }
 
 /** A story as this build may show it: on the live site, without what is still waiting. */
@@ -578,7 +590,6 @@ function cut(s: Entry): Story {
     results: shown(s.results),
     press: ready(s.press),
     feedback: ready(s.feedback),
-    missing: missing(s),
   };
 }
 
@@ -601,9 +612,6 @@ export type RowFilm = { clip: Clip; client: string; field: string };
 const ROW = ["v=ealHy50xGIg", "v=VLc98MZRCqw", "v=SfmkLv9GNa8", "v=_Bnds7UrVWM", "/DbI4BNviXEj/"];
 
 export const filmRow: RowFilm[] = ROW.flatMap((end) => stories.flatMap((s) => s.clips.filter((c) => c.url.endsWith(end)).map((clip) => ({ clip, client: s.client, field: s.field }))));
-
-/** The third lead story's seat, held in the draft until there is one. */
-export const RESERVED: string | undefined = DRAFT ? "Client, footage and permission to be confirmed" : undefined;
 
 /** A client's case study, by its slug. */
 export const storyOf = (client?: string) => stories.find((s) => s.client === client)?.slug;

@@ -13,7 +13,6 @@ const QUESTIONS: Question[] = [
     question: "How much of my time will this require?",
     answer:
       "Your time goes into three things: telling us about the business, approving ideas and edits, and being there to film. We plan each shoot to capture several weeks of content at once, and agree the filming days with you in advance.",
-    waiting: "Usual hours or filming days to add",
   },
   {
     question: "What if I am uncomfortable on camera?",
@@ -43,7 +42,6 @@ const QUESTIONS: Question[] = [
     question: "How is investment determined?",
     answer:
       "By the scope: how much we film and edit, how often you publish, where we film and which parts you want us to run. We work on monthly retainers, and agree the scope and the fee before work starts.",
-    waiting: "Wording to approve",
   },
   {
     question: "How do we measure progress?",
@@ -54,7 +52,6 @@ const QUESTIONS: Question[] = [
     question: "How does the agency service differ from education?",
     answer:
       "With the agency, our team does the work: strategy, scripts, filming, editing and publishing. With education, we teach you how to do it, and putting it into practice is your responsibility. They are separate offers.",
-    waiting: "Goes live with the education page",
   },
 ];
 

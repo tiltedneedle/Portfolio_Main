@@ -1,13 +1,14 @@
 import { CUT, FULL, type Shot } from "@/lib/clip";
-import { shown, type Pending } from "@/lib/draft";
+import { DRAFT, type Pending } from "@/lib/draft";
 import { CREW } from "@/lib/examples";
 
 /**
  * The people behind the work.
  *
- * To put someone on the site: add their photograph under public/people, fill
- * in their title and two sentences on their part in the work, and delete the
- * `waiting` note. Until then they show in the draft only.
+ * To put someone on the site: add their photograph under public/people, run
+ * scripts/display-copies.mjs, name it here and delete the `waiting` note. They
+ * go on the live site together: until everyone has a photograph, only the
+ * draft shows them.
  */
 export type Person = Pending & {
   name: string;
@@ -17,11 +18,21 @@ export type Person = Pending & {
 };
 
 const PEOPLE: Person[] = [
-  { name: "Zain", waiting: "A photograph, a title, and two sentences on their part in the strategy and the creative" },
-  { name: "Yusuf", waiting: "A photograph, a title, and two sentences on their part in the strategy and the creative" },
+  {
+    name: "Zain",
+    title: "Strategy",
+    bio: "Zain works on what a client should be known for, who needs to hear it, and which ideas are worth their time.",
+    waiting: "Photograph to come",
+  },
+  {
+    name: "Yusuf",
+    title: "Creative",
+    bio: "Yusuf is on set with our clients, from London to Dubai, turning what they know into films people want to watch.",
+    photo: { src: "/people/yusuf.jpg", width: 800, height: 800 },
+  },
 ];
 
-export const people: Person[] = shown(PEOPLE);
+export const people: Person[] = DRAFT || PEOPLE.every((p) => !p.waiting) ? PEOPLE : [];
 
 export const TEAM = {
   label: "Who you work with",

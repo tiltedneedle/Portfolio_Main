@@ -33,6 +33,12 @@ booking page that asks a few questions before the calendar; `/story`,
   (`src/lib/draft.ts`; README, Draft and live). Test both builds.
 - **Figures** are shown with a date and what was counted, or not at all. The
   share cards and the site's description no longer carry totals.
+- **Filled in** (2026-12-30). All eight case studies are told in full, with the
+  counts that stood on each account's public page that day; the third one shown
+  on the home page is Ameerh Naran's. Before and after, Education, the budget
+  bands, a client on film and a line from the press are in the live build. One
+  thing still waits: a photograph (`people.ts`), and with it both people go
+  live.
 - **The CRM** (2026-12-30): sales enquiries go to GoHighLevel, beside the
   email, once two variables are set (README, GoHighLevel). Not set anywhere
   yet. The booking form asks for a phone number, optional. The calendar is

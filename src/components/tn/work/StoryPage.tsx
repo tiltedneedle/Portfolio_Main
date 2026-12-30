@@ -5,6 +5,7 @@ import { ClipCard } from "@/components/tn/ClipCard";
 import { FilmStrip } from "@/components/tn/FilmStrip";
 import { FrameRow } from "@/components/tn/FrameRow";
 import { Frames } from "@/components/tn/Frames";
+import { From } from "@/components/tn/From";
 import { Held } from "@/components/tn/Held";
 import { LastWord } from "@/components/tn/Needle";
 import { PageHead } from "@/components/tn/PageHead";
@@ -16,7 +17,7 @@ import { Go } from "@/components/tn/work/StoryIndex";
 import { bill, filmOfClip, filmOfShot, type Clip, type Shot } from "@/lib/clip";
 import { CLOSING, RESULTS_COPY } from "@/lib/home-copy";
 import { pairOf } from "@/lib/results";
-import type { Line, Source, Story } from "@/lib/stories";
+import type { Line, Story } from "@/lib/stories";
 import { inLibrary, storyFilms } from "@/lib/tn-data";
 import { cn } from "@/lib/utils";
 
@@ -53,11 +54,11 @@ export function StoryPage({ story, next }: { story: Story; next: Story }) {
         />
         <Account story={story} films={told ? [] : films} />
         {told && <Idea lines={story.approach!} feature={feature} films={films} story={story} />}
-        {story.results.length > 0 && <Results story={story} />}
+        <Results story={story} />
         <Changed story={story} />
         {story.press && <Said title="In the press" line={story.press} />}
         {story.feedback && <Said title="In their words" line={story.feedback} />}
-        <Ask note={story.missing} films={shots.length + films.length > 0} />
+        <Ask films={shots.length + films.length > 0} />
         <Next story={next} />
       </article>
     </Together>
@@ -176,7 +177,7 @@ function Idea({ lines, feature, films, story }: { lines: Line[]; feature?: Shot;
             <InLibrary story={story} />
           </Reveal>
           <div className="lg:col-span-9">
-            <Uprights clips={films} across={4} />
+            <Uprights clips={films} across={Math.max(3, films.length)} />
           </div>
         </div>
       )}
@@ -186,8 +187,8 @@ function Idea({ lines, feature, films, story }: { lines: Line[]; feature?: Shot;
 
 /** Films as they went out, side by side; on a phone, a row to swipe (globals.css, "the film row"). */
 function Uprights({ clips, across = clips.length }: { clips: Clip[]; across?: number }) {
-  // one by itself has a caption beside it on a phone
-  if (clips.length === 1) return <ClipCard clip={clips[0]} dated small sizes="(max-width: 767px) 28vw, 20vw" track="story-clip" className="max-lg:grid max-lg:max-w-[460px] max-lg:grid-cols-[minmax(0,44%)_minmax(0,1fr)] max-lg:items-end max-lg:gap-4" />;
+  // one by itself keeps the size it would have in a row, with its caption beside it on a phone
+  if (clips.length === 1) return <ClipCard clip={clips[0]} dated small sizes="(max-width: 767px) 28vw, 20vw" track="story-clip" className="lg:max-w-[270px] max-lg:grid max-lg:max-w-[460px] max-lg:grid-cols-[minmax(0,44%)_minmax(0,1fr)] max-lg:items-end max-lg:gap-4" />;
   return (
     <ul className="film-row" style={{ ["--n" as string]: across }}>
       {clips.map((c, i) => (
@@ -209,16 +210,20 @@ function InLibrary({ story, className }: { story: Story; className?: string }) {
   );
 }
 
-/** What came of it, in the light. */
+/** What came of it, in the light: whatever the account's before and after, just below, does not say already. */
 function Results({ story }: { story: Story }) {
+  const pair = pairOf(story.slug);
+  const said = pair && [pair.after.count, ...(pair.also ?? []).map((a) => a.value)];
+  const results = story.results.filter((r) => !said?.includes(r.value));
+  if (!results.length) return null;
   return (
     <section data-track-section="story-results" className="lit">
       <div className="page-col grid grid-cols-1 gap-x-12 gap-y-9 py-[var(--band)] lg:grid-cols-12">
         <Reveal as="h2" kind="rise" className="display text-[length:var(--t-title)] lg:col-span-4">
-          The <span className="em-serif">results.</span>
+          <LastWord text={story.counts ? "By the numbers." : "The results."} />
         </Reveal>
         <ul className="grid grid-cols-1 gap-x-12 gap-y-9 sm:grid-cols-2 lg:col-span-8">
-          {story.results.map((r, i) => (
+          {results.map((r, i) => (
             <Reveal key={r.label} as="li" kind="rise" delay={i * 0.06}>
               <p className="display text-[clamp(64px,5.6vw,96px)]">{r.value}</p>
               <p className="mt-2 text-[18px] font-medium text-[color:var(--ink)] md:text-[20px]">{r.label}</p>
@@ -236,7 +241,6 @@ function Results({ story }: { story: Story }) {
   );
 }
 
-/** What the client says. Until there is something to quote, the draft keeps its place in one line. */
 /** The client's own account, before and after, where there is one to show (lib/results). */
 function Changed({ story }: { story: Story }) {
   const pair = pairOf(story.slug);
@@ -257,6 +261,7 @@ function Changed({ story }: { story: Story }) {
   );
 }
 
+/** What the press or the client says, word for word. */
 function Said({ title, line }: { title: string; line: Line }) {
   return (
     <section className={cn("page-col", line.text ? "pt-[var(--band)]" : "flex flex-wrap items-center gap-x-8 gap-y-4 pt-10")}>
@@ -273,10 +278,9 @@ function Said({ title, line }: { title: string; line: Line }) {
 }
 
 /** The one thing asked of whoever has read this far, before the next story. `films`: whether the page has any to point at. */
-function Ask({ note, films }: { note?: string; films: boolean }) {
+function Ask({ films }: { films: boolean }) {
   return (
     <section data-track-section="story-ask" className="page-col py-[var(--band)]">
-      {note && <Held note={note} className="mb-9 max-w-none" />}
       <div className="grid grid-cols-1 items-end gap-x-12 gap-y-6 lg:grid-cols-12">
         <Reveal as="h2" kind="rise" className="display text-[length:var(--t-title)] lg:col-span-7">
           <LastWord text={films ? "Want films like these?" : "Want films of your own?"} />
@@ -325,20 +329,5 @@ function Text({ line }: { line: Line }) {
       </p>
       <Held note={line.waiting} className="mt-3.5" />
     </div>
-  );
-}
-
-function From({ source }: { source: Source }) {
-  return (
-    <a
-      href={source.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-track="story-source"
-      className="text-[0.84em] text-[color:var(--ink-mid)] underline sm:whitespace-nowrap decoration-[color:var(--rule-strong)] underline-offset-4 transition-colors hover:text-[color:var(--ink)] pointer-coarse:-my-[13px] pointer-coarse:inline-block pointer-coarse:py-[13px]"
-    >
-      {source.label} <span aria-hidden="true">&#8599;</span>
-      <span className="sr-only">(opens in a new tab)</span>
-    </a>
   );
 }

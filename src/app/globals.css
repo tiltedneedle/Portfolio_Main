@@ -1042,20 +1042,6 @@ select.ask-code {
   color: var(--ink);
   text-wrap: pretty;
 }
-.said-seat {
-  display: grid;
-  aspect-ratio: 9 / 16;
-  place-items: center;
-}
-.said-seat svg {
-  width: 62px;
-  padding: 19px 17px 19px 21px;
-  border: 1.5px dashed var(--rule-strong);
-  border-radius: 50%;
-  fill: none;
-  stroke: var(--ink-mid);
-  stroke-width: 1.4;
-}
 @media (min-width: 768px) {
   .said {
     display: grid;

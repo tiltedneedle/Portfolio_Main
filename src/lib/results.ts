@@ -1,4 +1,4 @@
-import { DRAFT, shown, type Pending } from "@/lib/draft";
+import { shown, type Pending } from "@/lib/draft";
 
 /**
  * Before and after: one account at two moments, each as the account's own
@@ -14,10 +14,9 @@ import { DRAFT, shown, type Pending } from "@/lib/draft";
  * empty page in its place. Where nobody kept a screenshot, the Internet
  * Archive may have a dated copy of the page (web.archive.org).
  *
- * To put one out, take its `waiting` line away once the studio has confirmed
- * the day the work began and the client is happy to have it shown. The page
- * opens on the live site, and joins the bar, the menu, the footer and the
- * sitemap, with the first one that is ready (OPEN).
+ * One that is not finished carries a `waiting` note and shows only in a draft.
+ * The page is on the live site, and in the bar, the menu, the footer and the
+ * sitemap, for as long as there is one that is ready (OPEN).
  */
 export type End = {
   /** The count, as the page shows it: "329K". */
@@ -75,7 +74,6 @@ const PAIRS: Pair[] = [
       source: { label: "youtube.com/@TheJetBusiness", url: "https://www.youtube.com/@TheJetBusiness" },
     },
     also: [{ value: "694", label: "Videos" }],
-    waiting: "The month we started, and the client's yes",
   },
   {
     client: "Youmi",
@@ -102,7 +100,6 @@ const PAIRS: Pair[] = [
       { value: "388", label: "Videos" },
       { value: "49M", label: "Views" },
     ],
-    waiting: "Start date to confirm, and Youmi's yes",
   },
 ];
 
@@ -112,14 +109,6 @@ export const pairs = shown(PAIRS);
 export const OPEN = pairs.length > 0;
 /** Whether it may be found by search: once something on it is ready. */
 export const READY = PAIRS.some((p) => !p.waiting);
-
-/** The draft's note on the clients who are still to be added. The live site has none. */
-export const TO_COME: { clients: string[]; needs: string } | undefined = DRAFT
-  ? {
-      clients: ["Ameerh Naran", "EuroEyes", "Celine", "Trilogy Jewellers", "Gauthier Soho", "Rastah"],
-      needs: "For each: a screenshot of the account from the month we started, and one from today",
-    }
-  : undefined;
 
 /** The one that belongs to a case study. */
 export const pairOf = (story: string) => pairs.find((p) => p.story === story);

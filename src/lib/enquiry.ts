@@ -27,12 +27,10 @@ export const TIMINGS = ["As soon as possible", "In the next three months", "Late
 
 /**
  * The budget bands: a guide to what someone has in mind, never a price list.
- * While `waiting` is here the live site asks for the figure in words instead.
- * Delete it once the bands are approved.
+ * With a `waiting` note on them the live site asks for the figure in words.
  */
 const BUDGET: Pending & { bands: string[] } = {
   bands: ["Under £3,000 a month", "£3,000 to £6,000 a month", "£6,000 to £10,000 a month", "Over £10,000 a month", "Not sure yet"],
-  waiting: "Ranges to approve",
 };
 
 export type EnquiryOptions = {

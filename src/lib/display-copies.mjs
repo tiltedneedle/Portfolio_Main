@@ -55,6 +55,15 @@ const copies = {
       1280
     ]
   },
+  "/people/yusuf.jpg": {
+    "base": "/display/people/yusuf-9d543422",
+    "widths": [
+      128,
+      384,
+      640,
+      1280
+    ]
+  },
   "/results/jet-youtube-2023-09-06.png": {
     "base": "/display/results/jet-youtube-2023-09-06-28b57853",
     "widths": [
@@ -126,6 +135,14 @@ const copies = {
       384,
       640,
       1280
+    ]
+  },
+  "/work/client-on-film.jpg": {
+    "base": "/display/work/client-on-film-9a93130a",
+    "widths": [
+      128,
+      384,
+      640
     ]
   },
   "/work/euroeyes-clinic.jpg": {

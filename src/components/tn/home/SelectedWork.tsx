@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * whole story. The picture changes sides from one to the next. What was done
  * and what came of it show once they are confirmed (lib/stories).
  */
-export function SelectedWork({ stories, reserved }: { stories: Story[]; reserved?: string }) {
+export function SelectedWork({ stories }: { stories: Story[] }) {
   return (
     <section data-track-section="selected-work" className="page-col py-[var(--band)]">
       <Reveal kind="rise" className="flex flex-col justify-between gap-x-12 gap-y-4 md:flex-row md:items-end">
@@ -31,7 +31,6 @@ export function SelectedWork({ stories, reserved }: { stories: Story[]; reserved
             <Preview story={s} flip={i % 2 === 1} />
           </Together>
         ))}
-        {reserved && <Reserved note={reserved} />}
       </div>
 
       <Reveal kind="rise" className="mt-14 flex flex-wrap items-center gap-x-9 gap-y-6 md:mt-16">
@@ -97,17 +96,5 @@ function Preview({ story, flip }: { story: Story; flip?: boolean }) {
         </CutLink>
       </Reveal>
     </article>
-  );
-}
-
-/** The draft's third seat. The live site never shows it. */
-function Reserved({ note }: { note: string }) {
-  return (
-    <div className="seat flex flex-col justify-between gap-x-10 gap-y-4 p-6 md:flex-row md:items-center md:px-8">
-      <p className="display text-[32px] text-[color:var(--ink-mid)]">
-        <LastWord text="Third story." />
-      </p>
-      <Held note={note} />
-    </div>
   );
 }
