@@ -91,14 +91,14 @@ export function LegalPage({ title, lastUpdated, sections }: Props) {
 
   return (
     <div className="bg-[var(--paper)]">
-      <section className="pt-32 md:pt-40 pb-12 md:pb-16">
+      <section className="pb-10 pt-28 md:pb-12 md:pt-32">
         <div className="mx-auto max-w-[900px] px-6 md:px-[60px]">
           {/* The title, the date and the first section enter in CSS
               (globals.css, .enter-rise), from the first paint; as Framer
               Motion props they waited for hydration, and the first section's
               paragraph is the page's largest paint. Later sections keep their
               reveal on scroll. */}
-          <h1 className="enter-rise display text-[clamp(56px,9.6vw,144px)]">
+          <h1 className="enter-rise display text-[clamp(52px,6vw,96px)]">
             <LastWordSerif text={title} />
           </h1>
           <p className="enter-rise mono mt-6" style={{ animationDelay: "0.1s" }}>

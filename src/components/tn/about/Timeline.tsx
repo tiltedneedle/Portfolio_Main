@@ -9,8 +9,8 @@ import { useReduced } from "@/lib/use-reduced";
 import { cn } from "@/lib/utils";
 
 /**
- * London, Dubai, the world: a frame from a film made in each, across the
- * screen, and under them a line that is drawn as the page is read, each year
+ * London, Dubai, the world: a frame from a film made in each, side by side,
+ * and under them a line that is drawn as the page is read, each year
  * lit as it is reached.
  */
 export function Timeline() {
@@ -25,7 +25,7 @@ export function Timeline() {
         {TIMELINE.map((s, k) => (
           <li key={s.year}>
             <Reveal as="span" kind="wipe" delay={k * 0.16} className="places-face">
-              <Image src={s.shot.src} alt={s.shot.alt} fill sizes="34vw" loading="lazy" style={{ objectPosition: s.shot.keep }} className="object-cover" />
+              <Image src={s.shot.src} alt={s.shot.alt} fill sizes="(max-width: 767px) 32vw, 28vw" loading="lazy" style={{ objectPosition: s.shot.keep }} className="object-cover" />
             </Reveal>
             <Stop k={k} n={TIMELINE.length} year={s.year} place={s.place} progress={progress} />
           </li>
@@ -53,10 +53,10 @@ function Stop({ k, n, year, place, progress }: { k: number; n: number; year: str
         className={cn("places-dot", last ? "bg-[color:var(--tally)] shadow-[0_0_14px_var(--tally-glow)]" : "bg-[color:var(--ink)]")}
         style={{ opacity: lit, scale: dot }}
       />
-      <m.span className="face block text-[clamp(38px,8.6vw,150px)] leading-[0.88] text-[color:var(--ink)]" style={{ opacity: word }}>
+      <m.span className="face block text-[clamp(30px,3.5vw,60px)] leading-[0.9] text-[color:var(--ink)]" style={{ opacity: word }}>
         {year}
       </m.span>
-      <span className="mono mt-3 block max-md:text-[10.5px]">{place}</span>
+      <span className="mono mt-2.5 block max-md:text-[10.5px]">{place}</span>
     </span>
   );
 }

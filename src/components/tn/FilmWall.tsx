@@ -7,8 +7,8 @@ import { useReduced } from "@/lib/use-reduced";
 import { cn } from "@/lib/utils";
 
 /**
- * The published work in two rows, edge to edge, each row drawn along by the
- * page as it is scrolled, one to the left and one to the right. It is still
+ * The published work in two rows, each drawn along by the page as it is
+ * scrolled, one to the left and one to the right (globals.css, "the wall"). It is still
  * whenever the reader is. Decoration: the library on /work is the same films
  * to look through.
  */
@@ -25,7 +25,7 @@ export function FilmWall({ stills, className }: { stills: string[]; className?: 
         <m.div key={r} className="film-wall-row" style={{ x: reduced ? "-6%" : r ? back : on }}>
           {row.map((src) => (
             <span key={src}>
-              <Image src={src} alt="" fill sizes="(max-width: 640px) 28vw, (max-width: 768px) 30vw, 15vw" className="object-cover" />
+              <Image src={src} alt="" fill sizes="(max-width: 767px) 28vw, 12vw" className="object-cover" />
             </span>
           ))}
         </m.div>

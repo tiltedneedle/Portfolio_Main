@@ -1,94 +1,77 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { CutLink } from "@/components/room/CutLink";
-import { HeroDust } from "@/components/room/HeroDust";
 import { CallButton } from "@/components/tn/CallButton";
 import { ClipCard } from "@/components/tn/ClipCard";
 import { FilmStrip } from "@/components/tn/FilmStrip";
 import { FrameRow } from "@/components/tn/FrameRow";
+import { Frames } from "@/components/tn/Frames";
 import { Held } from "@/components/tn/Held";
 import { LastWord } from "@/components/tn/Needle";
+import { PageHead } from "@/components/tn/PageHead";
 import { Reveal } from "@/components/tn/Reveal";
 import { Together } from "@/components/tn/Screening";
-import { Feature } from "@/components/tn/work/Feature";
+import { ShotCard } from "@/components/tn/ShotCard";
+import { Go } from "@/components/tn/work/StoryIndex";
 import { bill, filmOfClip, filmOfShot, type Clip, type Shot } from "@/lib/clip";
 import { CLOSING } from "@/lib/home-copy";
-import { wideFace, type Line, type Source, type Story } from "@/lib/stories";
+import type { Line, Source, Story } from "@/lib/stories";
 import { inLibrary, storyFilms } from "@/lib/tn-data";
 import { cn } from "@/lib/utils";
 
 /**
- * A case study. The name with the story in a line, and the work across the
- * screen straight after; the facts; who the client is, where they started and
- * what they wanted; one film with the whole width; the idea, set large, and
- * films that came of it, upright, as they went out; the results, with their
- * dates and what was counted; and what the client says.
+ * A case study. The name with the story in a line, and the work straight
+ * after; the facts; who the client is, where they started and what they
+ * wanted; the idea beside the film that shows it best, and the films that
+ * came of it, as they went out; the results, with their dates and what was
+ * counted; what the client says; and the way on.
  *
  * A part with nothing in it yet is left out, and the draft says what is still
- * to come (lib/stories). No film is on the page twice, and the player goes
- * through all of them. One film by itself stands beside who the client is.
+ * to come (lib/stories). Where nobody has written the idea yet, the films
+ * stand beside who the client is. No film is on the page twice, and the
+ * player goes through all of them.
  */
 export function StoryPage({ story, next }: { story: Story; next: Story }) {
   const told = !!story.approach?.length;
-  const { feature } = story;
-  const strip = (story.shots ?? []).filter((s) => s.src !== feature?.src).map((s) => (feature?.film && s.film?.id === feature.film.id ? { ...s, film: undefined } : s));
+  const feature = told ? story.feature : undefined;
+  const shots = (story.shots ?? []).filter((s) => s.src !== feature?.src).map((s) => (feature?.film && s.film?.id === feature.film.id ? { ...s, film: undefined } : s));
   const films = storyFilms(story, told ? 4 : 3);
-  const one = !told && films.length === 1 ? films[0] : undefined;
   return (
-    <Together films={bill([...strip.map(filmOfShot), feature && filmOfShot(feature), ...films.map(filmOfClip)])}>
+    <Together films={bill([...shots.map(filmOfShot), feature && filmOfShot(feature), ...films.map(filmOfClip)])}>
       <article>
-        <Top story={story} shots={strip} />
-        <Account story={story} film={one} />
-        {feature && <Feature shot={feature} />}
-        {told ? <Idea lines={story.approach!} films={films} story={story} /> : films.length > 1 && <Films clips={films} story={story} />}
+        <PageHead
+          kicker={
+            <CutLink href="/work" data-track="story-back" className="underline-draw">
+              &larr; All the work
+            </CutLink>
+          }
+          title={story.client}
+          titleClass={story.client.length <= 16 ? "text-[clamp(76px,7.6vw,132px)]" : "text-[clamp(60px,5.6vw,98px)]"}
+          lede={<span className="block max-w-[26ch] text-[clamp(20px,1.6vw,26px)] font-medium leading-[1.28] text-[color:var(--ink)] [text-wrap:balance]">{story.line}</span>}
+          below={shots.length > 0 && <Pictures shots={shots} label={"Films made with " + story.client} />}
+        />
+        <Account story={story} films={told ? [] : films} />
+        {told && <Idea lines={story.approach!} feature={feature} films={films} story={story} />}
         {story.results.length > 0 && <Results story={story} />}
         {story.feedback && <Said line={story.feedback} />}
-
-        <Ask note={story.missing} films={!!feature || strip.length + films.length > 0} />
+        <Ask note={story.missing} films={shots.length + films.length > 0} />
         <Next story={next} />
       </article>
     </Together>
   );
 }
 
-/** The name's size: it and the line beside it leave the first screen to the pictures. */
-const NAME = (n: number) => (n <= 6 ? "text-[min(33vw,230px)] lg:text-[min(16vw,270px)]" : n <= 16 ? "text-[min(21.5vw,170px)] lg:text-[min(9.6vw,156px)]" : "text-[min(18vw,140px)] lg:text-[min(8.2vw,144px)]");
-
-function Top({ story, shots }: { story: Story; shots: Shot[] }) {
+/** The work: in a row, or in a strip that goes on past the edge once there are three wide frames. */
+function Pictures({ shots, label }: { shots: Shot[]; label: string }) {
+  if (shots.filter((s) => s.ratio).length > 2) return <FilmStrip shots={shots} label={label} track="story-frame" eager />;
   return (
-    <header data-track-section="hero" className="relative overflow-hidden">
-      <HeroDust />
-      <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 items-end gap-x-8 gap-y-6 px-5 pt-28 md:px-10 md:pt-32 lg:grid-cols-12">
-        <CutLink href="/work" data-track="story-back" className="enter-rise mono underline-draw justify-self-start lg:col-span-12">
-          &larr; All the work
-        </CutLink>
-        <h1 className={cn("display lg:col-span-8", NAME(story.client.length))}>
-          <span className="-mb-[0.26em] block overflow-hidden">
-            <span className="enter-mask block pb-[0.26em]" style={{ animationDelay: "0.06s" }}>
-              {story.client}
-            </span>
-          </span>
-        </h1>
-        <p className="enter-rise max-w-[25ch] text-[clamp(22px,1.95vw,32px)] font-medium leading-[1.22] text-[color:var(--ink)] [text-wrap:balance] lg:col-span-4 lg:pb-[0.7vw]" style={{ animationDelay: "0.2s" }}>
-          {story.line}
-        </p>
-      </div>
-      <div className="enter-rise relative mt-9 md:mt-12" style={{ animationDelay: "0.3s" }}>
-        <Pictures shots={shots} label={"Films made with " + story.client} />
-      </div>
-    </header>
+    <div className="page-col">
+      <FrameRow shots={shots} sizes={shots.length === 1 ? "(max-width: 767px) 48vw, 80vw" : "(max-width: 767px) 48vw, 58vw"} label={label} track="story-frame" eager className="frame-row-low" />
+    </div>
   );
 }
 
-/** The work across the screen: in a row, each frame whole, or in a strip that goes on past the edge once there are three wide ones. */
-function Pictures({ shots, label }: { shots: Shot[]; label: string }) {
-  if (!shots.length) return null;
-  if (shots.filter((s) => s.ratio).length > 2) return <FilmStrip shots={shots} label={label} track="story-frame" eager />;
-  return <FrameRow shots={shots} sizes={shots.length === 1 ? "(max-width: 767px) 48vw, 100vw" : "(max-width: 767px) 48vw, 56vw"} label={label} track="story-frame" eager />;
-}
-
-/** The facts in a row, then who they are, where they started and what they wanted: side by side when there is more than the first. */
-function Account({ story, film }: { story: Story; film?: Clip }) {
+/** The facts in a row, then who they are: with where they started and what they wanted, or with films of theirs. */
+function Account({ story, films }: { story: Story; films: Clip[] }) {
   const { situation, objective, role } = story;
   const facts = (
     [
@@ -99,12 +82,12 @@ function Account({ story, film }: { story: Story; film?: Clip }) {
     ] as const
   ).filter(([, v]) => v);
   return (
-    <div className="mx-auto max-w-[1600px] px-5 pb-20 pt-10 md:px-10 md:pb-32 md:pt-14">
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-7 md:gap-x-8 lg:grid-cols-12">
+    <div className="page-col pb-[var(--band)] pt-9 md:pt-10">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:gap-x-12 lg:grid-cols-12">
         {facts.map(([k, v]) => (
           <div key={k} className={k === "With" || k === "What we did" ? "max-lg:col-span-2 lg:col-span-4" : "lg:col-span-2"}>
             <dt className="mono">{k}</dt>
-            <dd className="mt-2.5 text-[17px] leading-[1.4] text-[color:var(--ink)] [text-wrap:balance] md:text-[19px]">{v}</dd>
+            <dd className="mt-2 text-[17px] leading-[1.4] text-[color:var(--ink)] [text-wrap:balance]">{v}</dd>
             {k === "What we did" && role?.waiting && (
               <dd className="mt-3">
                 <Held note={role.waiting} />
@@ -114,7 +97,7 @@ function Account({ story, film }: { story: Story; film?: Clip }) {
         ))}
       </dl>
       {situation || objective ? (
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 border-t border-[color:var(--rule)] pt-12 md:mt-20 md:pt-20 lg:grid-cols-12">
+        <div className="mt-9 grid grid-cols-1 gap-x-12 gap-y-9 border-t border-[color:var(--rule)] pt-9 md:mt-10 md:pt-10 lg:grid-cols-3">
           <Told title="The client">
             <Text line={{ text: story.context }} />
           </Told>
@@ -130,16 +113,16 @@ function Account({ story, film }: { story: Story; film?: Clip }) {
           )}
         </div>
       ) : (
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 border-t border-[color:var(--rule)] pt-12 md:mt-20 md:grid-cols-12 md:pt-20">
-          <Reveal kind="rise" className={film ? "md:col-span-7" : "md:col-span-12"}>
+        <div className="mt-9 grid grid-cols-1 gap-x-12 gap-y-10 border-t border-[color:var(--rule)] pt-9 md:mt-10 md:pt-10 lg:grid-cols-12">
+          <Reveal kind="rise" className={films.length > 1 ? "lg:col-span-5" : "lg:col-span-8"}>
             <h2 className="mono">The client</h2>
-            <p className={cn("mt-6 text-[clamp(27px,3.7vw,64px)] font-medium leading-[1.14] text-[color:var(--ink)] [text-wrap:pretty]", film ? "max-w-[19ch]" : "max-w-[31ch]")}>{story.context}</p>
+            <p className="mt-4 max-w-[34ch] text-[clamp(21px,1.75vw,29px)] font-medium leading-[1.32] text-[color:var(--ink)] [text-wrap:pretty]">{story.context}</p>
+            <InLibrary story={story} className="mt-7" />
           </Reveal>
-          {film && (
-            <Reveal kind="rise" delay={0.08} className="md:col-span-4 md:col-start-9 lg:col-span-3 lg:col-start-10">
-              {/* on a phone its title stands beside it */}
-              <ClipCard clip={film} dated sizes="(max-width: 767px) 28vw, 24vw" track="story-clip" className="max-md:grid max-md:grid-cols-[minmax(0,50vw)_minmax(0,1fr)] max-md:items-end max-md:gap-4 max-md:[&>figcaption]:mt-0" />
-            </Reveal>
+          {films.length > 0 && (
+            <div data-track-section="story-films" className={films.length > 1 ? "lg:col-span-7" : "lg:col-span-3 lg:col-start-10"}>
+              <Uprights clips={films} />
+            </div>
           )}
         </div>
       )}
@@ -147,90 +130,76 @@ function Account({ story, film }: { story: Story; film?: Clip }) {
   );
 }
 
-function Band({ children }: { children: ReactNode }) {
-  return <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-14 px-5 py-20 md:px-10 md:py-32 lg:grid-cols-12">{children}</div>;
-}
-
 function Told({ title, delay = 0, children }: { title: string; delay?: number; children: ReactNode }) {
   return (
-    <Reveal as="section" kind="rise" delay={delay} className="lg:col-span-4">
-      <h2 className="face text-[clamp(30px,2.6vw,44px)] leading-[0.95] text-[color:var(--ink)]">{title}</h2>
-      <div className="mt-5 md:mt-6">{children}</div>
+    <Reveal as="section" kind="rise" delay={delay}>
+      <h2 className="face text-[clamp(26px,1.9vw,32px)] leading-[0.98] text-[color:var(--ink)]">{title}</h2>
+      <div className="mt-3.5">{children}</div>
     </Reveal>
   );
 }
 
-/** The idea in a sentence, as large as a heading, what followed from it beside that, and the films it became. */
-function Idea({ lines, films, story }: { lines: Line[]; films: Clip[]; story: Story }) {
+/** The idea in a sentence and what followed from it, beside the film that shows it best, and under them the films it became. */
+function Idea({ lines, feature, films, story }: { lines: Line[]; feature?: Shot; films: Clip[]; story: Story }) {
   const [first, ...rest] = lines;
   const [, idea, after] = /^(.+?[.?!])(?:\s+([\s\S]+))?$/.exec(first.text) ?? [null, first.text, ""];
   return (
-    <section data-track-section="story-idea">
-      <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
-        <Reveal kind="rise">
-          <h2 className="mono">The idea</h2>
-        </Reveal>
-        <div className="mt-6 grid grid-cols-1 items-end gap-x-8 gap-y-8 lg:grid-cols-12">
-          <Reveal kind="rise" className="lg:col-span-8">
-            <p className="max-w-[19ch] text-[clamp(36px,5.2vw,92px)]/[1.04] font-medium tracking-[-0.012em] text-[color:var(--ink)] [text-wrap:balance]">{idea}</p>
+    <section data-track-section="story-idea" className="page-col pb-[var(--band)]">
+      <div className="grid grid-cols-1 items-center gap-x-[clamp(36px,4.2vw,76px)] gap-y-8 lg:grid-cols-12">
+        {feature && (
+          <Reveal kind="wipe" className="lg:order-2 lg:col-span-7">
+            <ShotCard shot={feature} sizes="(max-width: 767px) 48vw, (max-width: 1023px) 92vw, 46vw" track="story-feature" />
           </Reveal>
-          <Reveal kind="rise" delay={0.08} className="flex flex-col gap-5 lg:col-span-4 lg:pb-3">
+        )}
+        <Reveal kind="rise" delay={0.06} className={feature ? "lg:col-span-5" : "lg:col-span-8"}>
+          <h2 className="mono">The idea</h2>
+          <p className="mt-4 text-[clamp(27px,2.6vw,44px)] font-medium leading-[1.12] tracking-[-0.01em] text-[color:var(--ink)] [text-wrap:balance]">{idea}</p>
+          <div className="mt-5 flex flex-col gap-4">
             {after && <Text line={{ text: after }} />}
             <Held note={first.waiting} />
             {rest.map((l) => (
               <Text key={l.text} line={l} />
             ))}
-          </Reveal>
-        </div>
-        {films.length > 0 && (
-          <div className="mt-16 md:mt-28">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-              <h2 className="mono">What it became</h2>
-              <InLibrary story={story} />
-            </div>
-            <Uprights clips={films} className="mt-6 md:mt-8 md:grid-cols-4" />
           </div>
-        )}
+        </Reveal>
       </div>
-    </section>
-  );
-}
-
-/** Films, where nobody has written the idea behind them yet. */
-function Films({ clips, story }: { clips: Clip[]; story: Story }) {
-  return (
-    <section data-track-section="story-films">
-      <Band>
-        <div className="flex flex-col items-start justify-between gap-6 lg:col-span-3">
-          <Reveal as="h2" kind="rise" className="display text-[clamp(60px,7vw,124px)]">
-            More <span className="em-serif">films.</span>
+      {films.length > 0 && (
+        <div className="mt-14 grid grid-cols-1 gap-x-12 gap-y-6 md:mt-16 lg:grid-cols-12">
+          <Reveal kind="rise" className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 lg:col-span-3 lg:flex-col lg:justify-start lg:gap-y-5">
+            <h2 className="display text-[length:var(--t-name)]">
+              <LastWord text="What it became." />
+            </h2>
+            <InLibrary story={story} />
           </Reveal>
-          <InLibrary story={story} />
+          <div className="lg:col-span-9">
+            <Uprights clips={films} across={4} />
+          </div>
         </div>
-        <Uprights clips={clips} className="md:grid-cols-3 lg:col-span-9" />
-      </Band>
+      )}
     </section>
   );
 }
 
-/** Films as they went out, side by side; on a phone, a row to swipe. */
-function Uprights({ clips, className }: { clips: Clip[]; className?: string }) {
+/** Films as they went out, side by side; on a phone, a row to swipe (globals.css, "the film row"). */
+function Uprights({ clips, across = clips.length }: { clips: Clip[]; across?: number }) {
+  // one by itself has a caption beside it on a phone
+  if (clips.length === 1) return <ClipCard clip={clips[0]} dated small sizes="(max-width: 767px) 28vw, 20vw" track="story-clip" className="max-lg:grid max-lg:max-w-[460px] max-lg:grid-cols-[minmax(0,44%)_minmax(0,1fr)] max-lg:items-end max-lg:gap-4" />;
   return (
-    <ul className={cn("flex snap-x snap-mandatory gap-3.5 max-md:-mx-5 max-md:overflow-x-auto max-md:px-5 max-md:pb-3 max-md:[scrollbar-width:none] md:grid md:gap-6 lg:gap-8 max-md:[&::-webkit-scrollbar]:hidden", className)}>
-      {clips.map((c) => (
-        <li key={c.url} className="max-md:w-[64vw] max-md:max-w-[280px] max-md:shrink-0 max-md:snap-center">
-          <ClipCard clip={c} dated sizes="(max-width: 767px) 28vw, 24vw" track="story-clip" />
-        </li>
+    <ul className="film-row" style={{ ["--n" as string]: across }}>
+      {clips.map((c, i) => (
+        <Reveal key={c.url} as="li" kind="rise" delay={i * 0.06}>
+          <ClipCard clip={c} dated small sizes="(max-width: 767px) 28vw, 20vw" track="story-clip" />
+        </Reveal>
       ))}
     </ul>
   );
 }
 
 /** On to the library, with this client chosen. */
-function InLibrary({ story }: { story: Story }) {
+function InLibrary({ story, className }: { story: Story; className?: string }) {
   if (!inLibrary(story)) return null;
   return (
-    <CutLink href={`/work?client=${story.slug}#library`} label="Work" data-track="story-library" className="slate-link text-[13px]">
+    <CutLink href={`/work?client=${story.slug}#library`} label="Work" data-track="story-library" className={cn("slate-link inline-block text-[13px]", className)}>
       More of their films
     </CutLink>
   );
@@ -240,47 +209,36 @@ function InLibrary({ story }: { story: Story }) {
 function Results({ story }: { story: Story }) {
   return (
     <section data-track-section="story-results" className="lit">
-      <Band>
-        <Reveal as="h2" kind="rise" className="display text-[clamp(44px,4.4vw,78px)] lg:col-span-3">
+      <div className="page-col grid grid-cols-1 gap-x-12 gap-y-9 py-[var(--band)] lg:grid-cols-12">
+        <Reveal as="h2" kind="rise" className="display text-[length:var(--t-title)] lg:col-span-4">
           The <span className="em-serif">results.</span>
         </Reveal>
-        <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:col-span-9">
+        <ul className="grid grid-cols-1 gap-x-12 gap-y-9 sm:grid-cols-2 lg:col-span-8">
           {story.results.map((r, i) => (
             <Reveal key={r.label} as="li" kind="rise" delay={i * 0.06}>
-              <p className="display text-[clamp(104px,13.4vw,240px)]">{r.value}</p>
-              <p className="mt-3 text-[20px] font-medium text-[color:var(--ink)] md:text-[24px]">{r.label}</p>
+              <p className="display text-[clamp(64px,5.6vw,96px)]">{r.value}</p>
+              <p className="mt-2 text-[18px] font-medium text-[color:var(--ink)] md:text-[20px]">{r.label}</p>
               {(r.detail || r.source) && (
-                <p className="mt-1.5 max-w-[34ch] text-[16px] leading-[1.5] md:text-[17px]">
+                <p className="mt-1 max-w-[34ch] text-[16px] leading-[1.5]">
                   {r.detail} {r.source && <From source={r.source} />}
                 </p>
               )}
-              <Held note={r.waiting} className="mt-5" />
+              <Held note={r.waiting} className="mt-4" />
             </Reveal>
           ))}
         </ul>
-      </Band>
+      </div>
     </section>
   );
 }
 
 /** What the client says. Until there is something to quote, the draft keeps its place in one line. */
 function Said({ line }: { line: Line }) {
-  if (!line.text)
-    return (
-      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-8 gap-y-4 px-5 pt-12 md:px-10 md:pt-16">
-        <h2 className="mono">In their words</h2>
-        <Held note={line.waiting} />
-      </div>
-    );
   return (
-    <section>
-      <Band>
-        <Reveal kind="rise" className="lg:col-span-10">
-          <h2 className="mono">In their words</h2>
-          <blockquote className="mt-6 text-[clamp(30px,4vw,68px)] font-medium leading-[1.14] text-[color:var(--ink)] [text-wrap:balance]">&ldquo;{line.text}&rdquo;</blockquote>
-          <Held note={line.waiting} className="mt-6" />
-        </Reveal>
-      </Band>
+    <section className={cn("page-col", line.text ? "pt-[var(--band)]" : "flex flex-wrap items-center gap-x-8 gap-y-4 pt-10")}>
+      <h2 className="mono">In their words</h2>
+      {line.text && <blockquote className="mt-4 max-w-[36ch] text-[clamp(23px,2.2vw,36px)] font-medium leading-[1.24] text-[color:var(--ink)] [text-wrap:pretty]">&ldquo;{line.text}&rdquo;</blockquote>}
+      <Held note={line.waiting} className={line.text ? "mt-5" : undefined} />
     </section>
   );
 }
@@ -288,43 +246,43 @@ function Said({ line }: { line: Line }) {
 /** The one thing asked of whoever has read this far, before the next story. `films`: whether the page has any to point at. */
 function Ask({ note, films }: { note?: string; films: boolean }) {
   return (
-    <section data-track-section="story-ask">
-      <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
-        {note && <Held note={note} className="mb-12 max-w-none md:mb-16" />}
-        <div className="grid grid-cols-1 items-end gap-x-8 gap-y-8 lg:grid-cols-12">
-          <Reveal as="h2" kind="rise" className="display text-[clamp(68px,9.8vw,176px)] lg:col-span-8">
-            <LastWord text={films ? "Want films like these?" : "Want films of your own?"} />
-          </Reveal>
-          <Reveal kind="rise" delay={0.08} className="lg:col-span-4 lg:pb-3">
-            <p className="max-w-[30ch] text-[18px] leading-[1.5] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[21px]">{CLOSING.body}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-6">
-              <CallButton from="story" />
-              <CutLink href="/work" data-track="story-all-work" className="slate-link text-[13px]">
-                See all the work
-              </CutLink>
-            </div>
-          </Reveal>
-        </div>
+    <section data-track-section="story-ask" className="page-col py-[var(--band)]">
+      {note && <Held note={note} className="mb-9 max-w-none" />}
+      <div className="grid grid-cols-1 items-end gap-x-12 gap-y-6 lg:grid-cols-12">
+        <Reveal as="h2" kind="rise" className="display text-[length:var(--t-title)] lg:col-span-7">
+          <LastWord text={films ? "Want films like these?" : "Want films of your own?"} />
+        </Reveal>
+        <Reveal kind="rise" delay={0.08} className="lg:col-span-5">
+          <p className="max-w-[40ch] text-[17px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[18px]">{CLOSING.body}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <CallButton from="story" />
+            <CutLink href="/work" data-track="story-all-work" className="slate-link text-[13px]">
+              See all the work
+            </CutLink>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-/** The next client's name, over their frame off the showreel. */
+/** The next client: their name, their line and a frame of theirs. */
 function Next({ story }: { story: Story }) {
-  const frame = wideFace(story);
+  const [face] = story.face;
   return (
-    <CutLink href={"/film/" + story.slug} label={story.client} data-track="story-next" data-face={frame ? "" : undefined} className="group next-story">
-      {frame && (
-        <span aria-hidden="true" className="next-story-face">
-          <span className="drift">
-            <Image src={frame.src} alt="" fill sizes="(max-width: 767px) 48vw, 100vw" style={{ objectPosition: frame.keep }} className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
-          </span>
+    <CutLink href={"/film/" + story.slug} label={story.client} data-track="story-next" className="group block bg-[color:var(--stage-lift)]">
+      <span className="page-col grid grid-cols-1 items-center gap-x-12 gap-y-7 py-[calc(var(--band)*0.7)] md:grid-cols-12">
+        <span className="block md:col-span-7">
+          <span className="mono block text-[color:var(--ink-soft)]">Next story</span>
+          <span className="display mt-4 block text-[length:var(--t-title)]">{story.client}</span>
+          <span className="mt-3.5 block max-w-[38ch] text-[17px] leading-[1.45] text-[color:var(--ink-soft)] [text-wrap:pretty]">{story.line}</span>
+          <Go />
         </span>
-      )}
-      <span className="next-story-words">
-        <span className="mono block text-[color:var(--ink-soft)]">Next story</span>
-        <span className={cn("display mt-4 block md:mt-5", NAME(story.client.length))}>{story.client}</span>
+        {face && (
+          <span className="block md:col-span-4 md:col-start-9">
+            <Frames shots={[face]} sizes="(max-width: 767px) 48vw, 28vw" />
+          </span>
+        )}
       </span>
     </CutLink>
   );
@@ -333,10 +291,10 @@ function Next({ story }: { story: Story }) {
 function Text({ line }: { line: Line }) {
   return (
     <div>
-      <p className="max-w-[46ch] text-[17px] leading-[1.6] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[19px]">
+      <p className="max-w-[46ch] text-[17px] leading-[1.58] text-[color:var(--ink-soft)] [text-wrap:pretty]">
         {line.text} {line.source && <From source={line.source} />}
       </p>
-      <Held note={line.waiting} className="mt-4" />
+      <Held note={line.waiting} className="mt-3.5" />
     </div>
   );
 }

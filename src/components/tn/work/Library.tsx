@@ -10,8 +10,10 @@ import type { LibraryFilm } from "@/lib/tn-data";
 import { cn } from "@/lib/utils";
 
 const ALL = "All clients";
-/** How many at first, and how many more each time: whole rows on a wide screen. */
-const PAGE = { tall: 18, wide: 9 };
+/** How many at first, and how many more each time: whole rows on a wide screen. A phone starts with fewer. */
+const FIRST = { tall: 12, wide: 6 };
+const MORE = { tall: 24, wide: 12 };
+const ON_A_PHONE = { tall: 8, wide: 4 };
 
 /** As the player takes it. */
 const filmOf = (f: LibraryFilm): Film | undefined =>
@@ -43,25 +45,28 @@ export function Library({ films }: { films: LibraryFilm[] }) {
   // a client with nothing in the other shape gives way to all of them
   const whose = clients.some(([name]) => name === client) ? client : ALL;
   const list = whose === ALL ? inShape : inShape.filter((f) => f.client === whose);
-  const page = wide ? PAGE.wide : PAGE.tall;
-  const visible = list.slice(0, pages * page);
+  const shape = wide ? "wide" : "tall";
+  const visible = list.slice(0, FIRST[shape] + (pages - 1) * MORE[shape]);
+  const left = visible.length < list.length;
+  // the first ones are fewer on a phone, so there can be more to show there alone
+  const leftOnPhone = pages === 1 && visible.length > ON_A_PHONE[shape];
 
   return (
     <section id="library" data-track-section="library" className="scroll-mt-3 border-t border-[color:var(--rule)]">
-      <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
-        <div className="grid grid-cols-1 items-end gap-x-8 gap-y-6 lg:grid-cols-12">
+      <div className="page-col py-[var(--band)]">
+        <div className="grid grid-cols-1 items-end gap-x-12 gap-y-5 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Kicker>Client by client</Kicker>
-            <h2 className="display mt-7 text-[clamp(56px,7.6vw,136px)]">
+            <h2 className="display mt-5 text-[length:var(--t-title)]">
               <LastWord text="The library." />
             </h2>
           </div>
-          <p className="max-w-[36ch] text-[18px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[20px] lg:col-span-4 lg:col-start-9 lg:pb-3">
+          <p className="max-w-[46ch] text-[17px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[18px] lg:col-span-5">
             Films we have published for clients, each one listed once. Choose a client, or press a film to watch it.
           </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 md:mt-14 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+        <div className="mt-8 flex flex-col gap-4 md:mt-10 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <Choices
             label="Filter by client"
             track="library-filter"
@@ -88,7 +93,7 @@ export function Library({ films }: { films: LibraryFilm[] }) {
           Showing {visible.length} of {list.length} films
         </p>
 
-        <ul className={cn("mt-9 grid gap-x-3 gap-y-8 md:mt-12 md:gap-x-5 md:gap-y-12", wide ? "sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6", pages === 1 && (wide ? "max-sm:[&>li:nth-child(n+6)]:hidden" : "max-sm:[&>li:nth-child(n+11)]:hidden"))}>
+        <ul className={cn("mt-8 grid gap-x-3 gap-y-8 md:mt-10 md:gap-x-5 md:gap-y-10", wide ? "sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6", pages === 1 && (wide ? "max-sm:[&>li:nth-child(n+5)]:hidden" : "max-sm:[&>li:nth-child(n+9)]:hidden"))}>
           {visible.map((f) => (
             <li key={f.id}>
               <Tile
@@ -103,8 +108,8 @@ export function Library({ films }: { films: LibraryFilm[] }) {
           ))}
         </ul>
 
-        {visible.length < list.length && (
-          <div className="mt-12 flex justify-center md:mt-16">
+        {(left || leftOnPhone) && (
+          <div className={cn("mt-11 flex justify-center md:mt-12", !left && "sm:hidden")}>
             <button type="button" onClick={() => setPages((n) => n + 1)} data-track="library-more" className="pill pill-outline px-7 py-4">
               Show more films
             </button>
@@ -175,7 +180,7 @@ function Thumb({ film }: { film: LibraryFilm }) {
       alt=""
       fill
       onError={() => setDead(true)}
-      sizes={film.wide ? "(max-width: 767px) 48vw, 31vw" : "(max-width: 767px) 28vw, (max-width: 1023px) 32vw, 16vw"}
+      sizes={film.wide ? "(max-width: 767px) 48vw, (max-width: 1023px) 45vw, 26vw" : "(max-width: 767px) 28vw, (max-width: 1023px) 29vw, 13vw"}
       className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
     />
   );

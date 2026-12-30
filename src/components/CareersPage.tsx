@@ -106,9 +106,9 @@ function ApplicationForm({ role, onRoleChange }: { role: string; onRoleChange: (
           initial={lifted(16, reduced)}
           animate={SETTLED}
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-          className="border-t border-[color:var(--rule)] py-14"
+          className="py-2"
         >
-          <h3 className="display text-[clamp(36px,4.5vw,64px)]">
+          <h3 className="display text-[length:var(--t-name)]">
             {handedOff ? (
               <span>
                 Almost <span className="em-serif">there.</span>
@@ -130,7 +130,7 @@ function ApplicationForm({ role, onRoleChange }: { role: string; onRoleChange: (
           key="form"
           onSubmit={onSubmit}
           initial={false}
-          className="grid grid-cols-1 gap-x-10 gap-y-7 border-t border-[color:var(--rule)] pt-12 md:grid-cols-2"
+          className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2"
         >
           <Honeypot />
           <div>
@@ -203,11 +203,11 @@ function RoleRow({ role, index, onApply }: { role: Role; index: number; onApply:
           aria-expanded={open}
           aria-controls={"role-panel-" + index}
           id={"role-trigger-" + index}
-          className="group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-6 py-7 text-left md:gap-x-12 md:py-9"
+          className="group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-6 py-5 text-left md:gap-x-10 md:py-6"
         >
           <span className="mono pl-1">{String(index + 1).padStart(2, "0")}</span>
           <span>
-            <span className="display block text-[clamp(28px,3.5vw,56px)]">{role.title}</span>
+            <span className="display block text-[clamp(27px,2.3vw,38px)]">{role.title}</span>
             <span className="mono mt-2 block">
               {role.location} <span aria-hidden="true" className="text-[color:var(--ink-faint)]">/</span> {role.type}
             </span>
@@ -239,7 +239,7 @@ function RoleRow({ role, index, onApply }: { role: Role; index: number; onApply:
             &nbsp;&nbsp;
           </span>
           <div>
-            <p className="max-w-[62ch] text-[15px] leading-relaxed text-[color:var(--ink-mid)]">{role.description}</p>
+            <p className="max-w-[62ch] text-[16px] leading-[1.58] text-[color:var(--ink-soft)]">{role.description}</p>
             <p className="mono mt-4">{role.requirements.join(" / ")}</p>
             <button type="button" onClick={() => onApply(role.title)} className="slate-link mt-6 text-[13px] text-[color:var(--ink)]">
               Apply for this role &darr;
@@ -264,41 +264,38 @@ export function CareersPage() {
 
   return (
     <div>
-      <section className="py-16 md:py-24">
-        <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <h2 className="mono">Life here</h2>
-          <div className="mt-8 grid grid-cols-1 gap-x-16 md:mt-10 md:grid-cols-2">
-            {perks.map((perk, i) => (
-              <Reveal key={perk.title} kind="rise" delay={0.04 * i} className="border-t border-[color:var(--rule)] py-8 md:py-10">
-                <h3 className="face text-[clamp(28px,2.4vw,40px)] leading-[0.98] text-[color:var(--ink)]">{perk.title}</h3>
-                <p className="mt-4 max-w-[48ch] text-[17px] leading-[1.55] text-[color:var(--ink-soft)] md:text-[18px]">{perk.description}</p>
-              </Reveal>
-            ))}
-          </div>
+      <section className="page-col py-[calc(var(--band)*0.85)]">
+        <h2 className="mono">Life here</h2>
+        <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+          {perks.map((perk, i) => (
+            <Reveal key={perk.title} kind="rise" delay={0.04 * i} className="border-t border-[color:var(--rule-strong)] pt-4">
+              <h3 className="face text-[clamp(24px,1.8vw,30px)] leading-[1] text-[color:var(--ink)]">{perk.title}</h3>
+              <p className="mt-2.5 max-w-[44ch] text-[16px] leading-[1.52] text-[color:var(--ink-soft)]">{perk.description}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section id="roles" className="page-col scroll-mt-20 pb-[calc(var(--band)*0.85)]">
+        <h2 className="mono">Open roles</h2>
+        <div className="mt-6">
+          {roles.map((role, i) => (
+            <RoleRow key={role.title} role={role} index={i} onApply={applyFor} />
+          ))}
           <div className="border-t border-[color:var(--rule)]" />
         </div>
+        <p className="mt-6 text-[17px] text-[color:var(--ink-soft)]">Nothing that fits? Send an open application below anyway.</p>
       </section>
 
-      <section id="roles" className="py-16 md:py-24">
-        <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <h2 className="mono">Open roles</h2>
-          <div className="mt-8 md:mt-10">
-            {roles.map((role, i) => (
-              <RoleRow key={role.title} role={role} index={i} onApply={applyFor} />
-            ))}
-            <div className="border-t border-[color:var(--rule)]" />
+      <section id="apply" ref={applyRef} className="scroll-mt-16 border-t border-[color:var(--rule)]">
+        <div className="page-col grid grid-cols-1 gap-x-12 gap-y-9 py-[var(--band)] lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="mono">Apply</p>
+            <h2 className="display mt-5 max-w-[7em] text-[length:var(--t-title)]">
+              Send us your <span className="em-serif">reel.</span>
+            </h2>
           </div>
-          <p className="mt-8 text-[17px] text-[color:var(--ink-soft)]">Nothing that fits? Send an open application below anyway.</p>
-        </div>
-      </section>
-
-      <section id="apply" ref={applyRef} className="py-16 md:py-24">
-        <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <p className="mono">Apply</p>
-          <h2 className="display mb-12 mt-6 max-w-[14ch] text-[clamp(54px,8.6vw,134px)]">
-            Send us your <span className="em-serif">reel.</span>
-          </h2>
-          <Reveal kind="rise" className="max-w-[900px]">
+          <Reveal kind="rise" className="lg:col-span-8">
             <ApplicationForm role={selectedRole} onRoleChange={setSelectedRole} />
           </Reveal>
         </div>

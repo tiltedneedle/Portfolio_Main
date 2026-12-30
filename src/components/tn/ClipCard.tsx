@@ -69,8 +69,8 @@ export function ClipCard({
         </a>
       )}
       {(caption || clip.waiting) && (
-        <figcaption className="mt-5">
-          {caption && <span className="block max-w-[30ch] text-[16px] font-medium leading-snug text-[color:var(--ink)] [text-wrap:pretty] md:text-[17px]">{clip.title}</span>}
+        <figcaption className={small ? "mt-4" : "mt-5"}>
+          {caption && <span className={cn("block max-w-[30ch] text-[16px] font-medium leading-snug text-[color:var(--ink)] [text-wrap:pretty]", !small && "md:text-[17px]")}>{clip.title}</span>}
           {caption && clip.client && <span className="mono mt-2 block text-[11px]">{clip.client}</span>}
           {dated && (
             <span className="mono mt-2 block text-[11px]">

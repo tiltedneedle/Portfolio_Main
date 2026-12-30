@@ -18,8 +18,6 @@ export default function Work() {
   return (
     <>
       <PageHead
-        beside
-        titleClass="text-[clamp(84px,10.6vw,170px)]"
         kicker="Work"
         title={
           <>
@@ -33,7 +31,6 @@ export default function Work() {
         </a>
       </PageHead>
       <StoryIndex stories={stories} />
-      <div className="h-24 md:h-40" />
       <Library films={libraryFilms()} />
       <Closing />
     </>

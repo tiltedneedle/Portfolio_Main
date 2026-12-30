@@ -25,25 +25,30 @@ export default function About() {
   const { thinking, story, vision } = STUDIO;
   return (
     <>
-      <PageHead beside kicker={PLACES} title={<LastWord text={STUDIO.title} />} lede={WHO} />
+      <PageHead
+        kicker={PLACES}
+        title={<LastWord text={STUDIO.title} />}
+        lede={WHO}
+        picture={
+          <div className="relative aspect-[3/2] overflow-clip bg-[color:var(--stage-2)]">
+            <span className="drift">
+              <Image src={OPENING.src} alt={OPENING.alt} fill sizes="(max-width: 767px) 48vw, (max-width: 1023px) 92vw, 56vw" loading="eager" style={{ objectPosition: OPENING.keep }} className="object-cover" />
+            </span>
+          </div>
+        }
+      />
 
-      <div className="enter-rise relative aspect-[4/3] overflow-clip bg-[color:var(--stage-2)] sm:aspect-video lg:aspect-auto lg:h-[clamp(520px,min(52vw,86svh),1040px)]" style={{ animationDelay: "0.3s" }}>
-        <span className="drift">
-          <Image src={OPENING.src} alt={OPENING.alt} fill sizes="(max-width: 767px) 48vw, 100vw" loading="eager" style={{ objectPosition: OPENING.keep }} className="object-cover" />
-        </span>
-      </div>
-
-      <section data-track-section="about-story" className="overflow-hidden pb-20 md:pb-32">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-end gap-x-8 gap-y-8 px-5 pb-14 pt-20 md:px-10 md:pb-20 md:pt-32 lg:grid-cols-12">
+      <section data-track-section="about-story" className="page-col py-[var(--band)]">
+        <div className="mb-9 grid grid-cols-1 items-end gap-x-12 gap-y-5 md:mb-11 lg:grid-cols-12">
           <Reveal kind="rise" className="lg:col-span-7">
             <Kicker>{story.label}</Kicker>
-            <h2 className="display mt-7 text-[clamp(56px,7.6vw,136px)]">
+            <h2 className="display mt-5 max-w-[8em] text-[length:var(--t-title)]">
               <LastWord text={story.title} />
             </h2>
           </Reveal>
-          <Reveal kind="rise" delay={0.08} className="lg:col-span-4 lg:col-start-9 lg:pb-3">
-            <p className="text-[18px] leading-[1.58] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[20px]">{story.body}</p>
-            <p className="mono mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Reveal kind="rise" delay={0.08} className="lg:col-span-5">
+            <p className="max-w-[48ch] text-[17px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[18px]">{story.body}</p>
+            <p className="mono mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="lamp-on" aria-hidden="true" />
               The studios now
               <StudioClocks className="text-[12px]" />
@@ -54,33 +59,33 @@ export default function About() {
       </section>
 
       <section data-track-section="about-thinking" className="lit">
-        <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
+        <div className="page-col py-[var(--band)]">
           <Reveal kind="rise">
             <Kicker>{thinking.label}</Kicker>
           </Reveal>
-          <div className="mt-9 flex flex-col gap-16 md:mt-12 md:gap-24">
+          <div className="mt-6 grid grid-cols-1 gap-x-[clamp(48px,6vw,110px)] gap-y-12 lg:grid-cols-2">
             <Thought title={thinking.first.title} body={thinking.first.body} />
-            <Thought title={thinking.second.title} body={thinking.second.body.slice(0, -1)} />
-            <Reveal kind="rise" className="border-t border-[color:var(--rule-strong)] pt-8 md:pt-12">
-              <p className="max-w-[33ch] text-[clamp(27px,3.7vw,62px)] font-medium leading-[1.14] text-[color:var(--ink)] [text-wrap:pretty]">{thinking.second.body.at(-1)}</p>
-            </Reveal>
+            <Thought title={thinking.second.title} body={thinking.second.body.slice(0, -1)} delay={0.08} />
           </div>
+          <Reveal kind="rise" className="mt-10 border-t border-[color:var(--rule-strong)] pt-8 md:mt-12 md:pt-9">
+            <p className="max-w-[52ch] text-[clamp(21px,1.9vw,30px)] font-medium leading-[1.32] text-[color:var(--ink)] [text-wrap:pretty]">{thinking.second.body.at(-1)}</p>
+          </Reveal>
         </div>
       </section>
 
       <People more={false} shots={AT_WORK.about} />
 
       <section data-track-section="about-vision" className="border-t border-[color:var(--rule)]">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-10 px-5 py-20 md:px-10 md:py-32 lg:grid-cols-12">
+        <div className="page-col grid grid-cols-1 gap-x-12 gap-y-6 py-[var(--band)] lg:grid-cols-12">
           <Reveal kind="rise" className="lg:col-span-7">
             <Kicker>{vision.label}</Kicker>
-            <h2 className="display mt-7 text-[clamp(56px,7.6vw,136px)]">
+            <h2 className="display mt-5 max-w-[8em] text-[length:var(--t-title)]">
               <LastWord text={vision.title} />
             </h2>
           </Reveal>
-          <Reveal kind="rise" delay={0.08} className="self-end lg:col-span-4 lg:col-start-9 lg:pb-3">
-            <p className="text-[19px] leading-[1.5] text-[color:var(--ink)] [text-wrap:pretty] md:text-[21px]">{vision.body}</p>
-            <CutLink href="/careers" data-track="about-careers" className="slate-link mt-8 inline-block text-[13px]">
+          <Reveal kind="rise" delay={0.08} className="self-end lg:col-span-5">
+            <p className="max-w-[48ch] text-[17px] leading-[1.55] text-[color:var(--ink)] [text-wrap:pretty] md:text-[18px]">{vision.body}</p>
+            <CutLink href="/careers" data-track="about-careers" className="slate-link mt-6 inline-block text-[13px]">
               Work at the studio
             </CutLink>
           </Reveal>
@@ -92,21 +97,19 @@ export default function About() {
   );
 }
 
-function Thought({ title, body }: { title: string; body: readonly string[] }) {
+function Thought({ title, body, delay = 0 }: { title: string; body: readonly string[]; delay?: number }) {
   return (
-    <div className="grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-12">
-      <Reveal kind="rise" className="lg:col-span-7">
-        <h2 className="display text-[12.2vw] md:text-[clamp(56px,7.6vw,136px)]">
-          <LastWord text={title} />
-        </h2>
-      </Reveal>
-      <Reveal kind="rise" delay={0.08} className="flex max-w-[50ch] flex-col gap-5 lg:col-span-4 lg:col-start-9 lg:pt-3">
+    <Reveal kind="rise" delay={delay}>
+      <h2 className="display max-w-[9em] text-[length:var(--t-name)] lg:min-h-[1.8em]">
+        <LastWord text={title} />
+      </h2>
+      <div className="mt-5 flex max-w-[52ch] flex-col gap-3.5">
         {body.map((p, i) => (
-          <p key={p} className={i === 0 ? "text-[21px] font-medium leading-[1.4] text-[color:var(--ink)] md:text-[23px]" : "text-[17px] leading-[1.62] md:text-[18px]"}>
+          <p key={p} className={i === 0 ? "text-[19px] font-medium leading-[1.4] text-[color:var(--ink)]" : "text-[17px] leading-[1.58]"}>
             {p}
           </p>
         ))}
-      </Reveal>
-    </div>
+      </div>
+    </Reveal>
   );
 }

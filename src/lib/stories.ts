@@ -42,9 +42,9 @@ export type Story = {
   context: string;
   /** Frames from the work, for the story's own page. */
   shots?: Shot[];
-  /** The one that has the width of that page to itself, and plays. */
+  /** The one that stands beside the idea on that page, and plays. */
   feature?: Shot;
-  /** The frames it is listed by: `home` on the home page, `face` everywhere else. */
+  /** What it is listed by: the first frame of `home` on the home page, and of `face` everywhere else. */
   home: Shot[];
   face: Shot[];
   /** Where the client was at the start. */
@@ -584,37 +584,8 @@ export function filmShots(n: number): Shot[] {
   return [0, 1].flatMap((turn) => each.flatMap((shots) => shots[turn] ?? [])).slice(0, n);
 }
 
-/** A frame on the home page's showreel, with whose film it is out of. */
-export type ReelFrame = Shot & { slug: string; client: string; where: string };
-
-/**
- * The showreel, in the order it is cut: a frame from each client, and what to
- * keep of it. The screen is wider than the frames on a computer and nearer
- * square on a phone, so the first figure is for the phone and the second for
- * the computer.
- */
-const REEL: [slug: string, name: string, keep: string][] = [
-  ["the-jet-broker", "jets-apron", "50% 100%"],
-  ["aviation-hypercars", "naran-blue", "24% 0%"],
-  ["luxury-beauty-brand", "youmi-set", "35% 100%"],
-  ["healthcare-performance", "euroeyes-theatre", "40% 100%"],
-  ["luxury-watch-dealer", "trilogy-table", "15% 100%"],
-  ["restaurant-revival", "gauthier-croissants", "50% 40%"],
-  ["high-end-interior-design", "set-yacht", "55% 100%"],
-  ["e-commerce-scale", "rastah-jacket", "50% 60%"],
-];
-
-export const showreel: ReelFrame[] = REEL.flatMap(([slug, name, keep]) => {
-  const s = stories.find((x) => x.slug === slug);
-  const shot = s?.shots?.find((x) => x.src === `/work/${name}.jpg`);
-  return s && shot ? [{ ...shot, keep, slug, client: s.client, where: [s.field, s.place].filter(Boolean).join(" · ") }] : [];
-});
-
 /** One frame by its name, out of whichever story it belongs to, with its film and whose it is. */
 export const frame = (name: string): Shot | undefined => stories.flatMap((s) => s.shots ?? []).find((x) => x.src === `/work/${name}.jpg`);
-
-/** The frame a story is shown by when it has the width of the screen: its one on the showreel. */
-export const wideFace = (s: Story): Shot | undefined => showreel.find((f) => f.slug === s.slug) ?? s.face[0];
 
 /** A film in the home page's row, and whose it is. */
 export type RowFilm = { clip: Clip; client: string; field: string };

@@ -51,7 +51,17 @@ export const SETS: Shot[] = [
 
 /* -------------------------------------------------------------- strategy */
 
-/** Things people ask, and the film that answers each: three for the home page, four for the services page, each from another client. */
+/** In both lists: nothing else a restaurant has published is a question. */
+const WINE: Clip = {
+  url: "https://www.instagram.com/p/DbG5edkxkum/",
+  platform: "Instagram",
+  title: "Have you ever tried Georgian wine?",
+  client: "Entree",
+  posted: "2026-07-23",
+  still: "https://tkmvuxjnfzbdpditvdbo.supabase.co/storage/v1/object/public/post-thumbnails/d2826780-f656-4b97-9fe2-e72b8f947d32.jpg",
+};
+
+/** Things people ask, and the film that answers each: four for the home page and four for the services page, each from another client. */
 export const ASKED: { label: string; home: Clip[]; services: Clip[] } = {
   label: "Questions we turned into films",
   home: [
@@ -83,6 +93,7 @@ export const ASKED: { label: string; home: Clip[]; services: Clip[] } = {
       still: "https://i.ytimg.com/vi/IFp82Ev3JDw/maxresdefault.jpg",
       shape: "wide",
     },
+    WINE,
   ],
   services: [
     {
@@ -111,14 +122,7 @@ export const ASKED: { label: string; home: Clip[]; services: Clip[] } = {
       posted: "2026-07-23",
       still: "https://tkmvuxjnfzbdpditvdbo.supabase.co/storage/v1/object/public/post-thumbnails/0ea57658-cd65-4c60-be73-14c01cf8e1f7.jpg",
     },
-    {
-      url: "https://www.instagram.com/p/DbG5edkxkum/",
-      platform: "Instagram",
-      title: "Have you ever tried Georgian wine?",
-      client: "Entree",
-      posted: "2026-07-23",
-      still: "https://tkmvuxjnfzbdpditvdbo.supabase.co/storage/v1/object/public/post-thumbnails/d2826780-f656-4b97-9fe2-e72b8f947d32.jpg",
-    },
+    WINE,
   ],
 };
 
@@ -127,7 +131,7 @@ export const ASKED: { label: string; home: Clip[]; services: Clip[] } = {
 /** One film, and everywhere it went out that day. */
 export const ONE_FILM = {
   client: "EuroEyes",
-  label: "One film, three platforms, the same day",
+  label: "One film, three platforms, one day",
   clip: {
     id: "z0Ez8jiNbj0",
     url: "https://www.youtube.com/watch?v=z0Ez8jiNbj0",

@@ -16,8 +16,8 @@ export default function Careers() {
   return (
     <>
       <PageHead
-        wide
-        titleClass="max-w-[15ch] text-[clamp(58px,10.4vw,188px)]"
+        titleClass="max-w-[15ch] text-[clamp(58px,7.4vw,134px)]"
+        below={<FilmStrip shots={STUDIO_SHOTS} label="Films from the studio's own channel" track="careers-clip" eager />}
         kicker="Crew call · London · Dubai"
         title="The team behind the views."
         lede="A social-media production company working with world-class brands and creators. If your bar is as high as ours, we should talk."
@@ -31,9 +31,6 @@ export default function Careers() {
           </a>
         </div>
       </PageHead>
-      <div className="pb-20 md:pb-28">
-        <FilmStrip shots={STUDIO_SHOTS} label="Films from the studio's own channel" track="careers-clip" />
-      </div>
       <CareersPage />
     </>
   );

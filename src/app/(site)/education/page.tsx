@@ -33,7 +33,7 @@ export default function Education() {
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(ask.subject)}`;
   return (
     <>
-      <PageHead kicker={EDUCATION.label} title={<LastWord text={EDUCATION.title} />} titleClass="max-w-[12ch] text-[clamp(72px,12vw,210px)]" lede={EDUCATION.lede}>
+      <PageHead kicker={EDUCATION.label} title={<LastWord text={EDUCATION.title} />} lede={EDUCATION.lede}>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
           <a href={mail} data-track="education-ask" className="pill pill-solid px-7 py-[17px]">
             {ask.label}
@@ -43,37 +43,37 @@ export default function Education() {
       </PageHead>
 
       <section data-track-section="education-split" className="border-t border-[color:var(--rule)]">
-        <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
+        <div className="page-col py-[var(--band)]">
           <Reveal kind="rise">
-            <h2 id="two-ways" className="display text-[clamp(52px,7.4vw,130px)]">
+            <h2 id="two-ways" className="display text-[length:var(--t-title)]">
               Two ways to work <span className="em-serif">with us.</span>
             </h2>
           </Reveal>
-          <table aria-labelledby="two-ways" className="mt-12 w-full border-collapse text-left md:mt-20">
+          <table aria-labelledby="two-ways" className="mt-8 w-full border-collapse text-left md:mt-11">
             <thead className="max-md:sr-only">
               <tr className="align-baseline">
                 <th scope="col" className="w-[22%] pb-5">
                   <span className="sr-only">Part of the work</span>
                 </th>
-                <th scope="col" className="face w-[39%] pb-5 pr-8 text-[clamp(28px,2.6vw,42px)] font-normal text-[color:var(--ink-mid)]">
+                <th scope="col" className="face w-[39%] pb-4 pr-8 text-[clamp(26px,1.9vw,32px)] font-normal text-[color:var(--ink-mid)]">
                   Agency
                 </th>
-                <th scope="col" className="face w-[39%] pb-5 text-[clamp(28px,2.6vw,42px)] font-normal text-[color:var(--ink)]">
+                <th scope="col" className="face w-[39%] pb-4 text-[clamp(26px,1.9vw,32px)] font-normal text-[color:var(--ink)]">
                   Education
                 </th>
               </tr>
             </thead>
             <tbody>
               {split.rows.map((r) => (
-                <tr key={r.part} className="border-t border-[color:var(--rule)] align-baseline max-md:grid max-md:grid-cols-[6.4rem_1fr] max-md:gap-y-2 max-md:py-6 md:[&>*]:py-6">
+                <tr key={r.part} className="border-t border-[color:var(--rule)] align-baseline max-md:grid max-md:grid-cols-[6.4rem_1fr] max-md:gap-y-2 max-md:py-5 md:[&>*]:py-[18px]">
                   <th scope="row" className="mono text-[color:var(--ink)] max-md:col-span-2 max-md:pb-1">
                     {r.part}
                   </th>
-                  <td className="text-[17px] leading-[1.5] text-[color:var(--ink-mid)] max-md:col-span-2 md:pr-8 md:text-[19px]">
+                  <td className="text-[17px] leading-[1.5] text-[color:var(--ink-mid)] max-md:col-span-2 md:pr-8">
                     <span className="mr-3 text-[color:var(--ink-soft)] md:hidden">Agency:</span>
                     {r.agency}
                   </td>
-                  <td className="text-[17px] leading-[1.5] text-[color:var(--ink)] max-md:col-span-2 md:text-[19px]">
+                  <td className="text-[17px] leading-[1.5] text-[color:var(--ink)] max-md:col-span-2">
                     <span className="mr-3 text-[color:var(--ink-soft)] md:hidden">Education:</span>
                     {r.education}
                   </td>
@@ -85,14 +85,14 @@ export default function Education() {
       </section>
 
       <section data-track-section="education-offer" className="border-t border-[color:var(--rule)] bg-[color:var(--stage-2)]">
-        <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-10 md:py-32">
-          <h2 className="display text-[clamp(52px,6.4vw,112px)]">
+        <div className="page-col grid grid-cols-1 gap-x-12 gap-y-7 py-[var(--band)] lg:grid-cols-12">
+          <h2 className="display text-[length:var(--t-title)] lg:col-span-4">
             The <span className="em-serif">offer.</span>
           </h2>
-          <ul className="mt-10 border-b border-[color:var(--rule)] md:mt-16">
+          <ul className="border-b border-[color:var(--rule)] lg:col-span-8">
             {offer.map((o) => (
-              <li key={o.title} className="grid grid-cols-1 items-baseline gap-x-8 gap-y-4 border-t border-[color:var(--rule)] py-7 md:grid-cols-12 md:py-9">
-                <h3 className="face text-[clamp(30px,3vw,48px)] leading-none text-[color:var(--ink)] md:col-span-5">{o.title}</h3>
+              <li key={o.title} className="grid grid-cols-1 items-baseline gap-x-8 gap-y-4 border-t border-[color:var(--rule)] py-5 md:grid-cols-12 md:py-6">
+                <h3 className="face text-[clamp(26px,1.9vw,32px)] leading-none text-[color:var(--ink)] md:col-span-5">{o.title}</h3>
                 <div className="md:col-span-7">
                   <Held note={o.waiting} />
                 </div>
@@ -103,13 +103,13 @@ export default function Education() {
       </section>
 
       <section data-track-section="education-duty" className="border-t border-[color:var(--rule)]">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-9 px-5 py-24 md:px-10 md:py-40 lg:grid-cols-12">
-          <h2 className="display text-[clamp(60px,8vw,142px)] lg:col-span-5">
+        <div className="page-col grid grid-cols-1 gap-x-12 gap-y-6 py-[var(--band)] lg:grid-cols-12">
+          <h2 className="display text-[length:var(--t-title)] lg:col-span-4">
             <LastWord text={duty.title} />
           </h2>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-[clamp(21px,2vw,31px)] leading-[1.42] text-[color:var(--ink)] [text-wrap:pretty]">{duty.body}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <div className="lg:col-span-8">
+            <p className="max-w-[56ch] text-[clamp(19px,1.5vw,24px)] leading-[1.45] text-[color:var(--ink)] [text-wrap:pretty]">{duty.body}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
               <a href={mail} data-track="education-ask-end" className="pill pill-solid px-7 py-[17px]">
                 {ask.label}
               </a>

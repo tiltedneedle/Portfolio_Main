@@ -18,7 +18,6 @@ export default function Services() {
   return (
     <>
       <PageHead
-        beside
         kicker="Services"
         title={
           <>

@@ -35,15 +35,17 @@ booking page that asks a few questions before the calendar; `/story`,
   share cards and the site's description no longer carry totals.
 - **The CRM**: `LEAD_WEBHOOK_URL` posts each sales enquiry as JSON, beside the
   email. Not set anywhere yet.
-- **The work leads.** Every page opens on frames from the films, shown large
-  (README, Case studies and The look), and some bands are lit.
-- **The showreel** (2026-12-29) comes straight after the home page's opening:
-  one screen that holds still while scrolling cuts from client to client, with
-  the needle running along a strip of their frames (`REEL` in
-  `src/lib/stories.ts`). It is the only screen on the site that holds still.
+- **The work leads.** Every page opens on frames from the films (README, Case
+  studies and The look), and some bands are lit.
+- **Calmer below the headline** (2026-12-30). Everything after the opening was
+  too big. Now only the headline is: the rest stands in one column on one short
+  scale of sizes (README, The look, 7), and the home page went from 21 screens
+  to under 11. The showreel, a screen that held still while it cut from client
+  to client, went with it; a row of five films stands there. What the studio
+  does is one spread in three scenes (`home/WhatWeDo.tsx`).
 - **One player** (`Screening`, 2026-12-29): it opens on the film's own frame,
   counts the films it was opened among and goes on to the next. Each case
-  study also has one film the width of the screen (`feature`).
+  study also has one film beside its idea (`feature`).
 - **Movement** (2026-12-29): pictures open like a shutter as they come up and
   drift a little in their frames, all on the compositor and all still with
   less motion asked for. A box that hides what runs past it must be
@@ -60,9 +62,8 @@ booking page that asks a few questions before the calendar; `/story`,
 - **The library** went through the same: 53 upright films had been filed as
   landscape, its first films are picked by eye, and titles lose their emoji,
   hashtags and handles.
-- **Weight**, on a phone read to the end: the home page 1.5 MB (2.7 in the
-  first draft, and the showreel is new), Work 1.0 (1.9), The Jet Business
-  0.8 (1.2).
+- **Weight**, on a phone read to the end: the home page 0.9 MB (2.7 in the
+  first draft), Work 0.8 (1.9), The Jet Business 0.7 (1.2).
 - Everything below this section describes the site as it was before, and the
   parts it names (the slate, the sequence, the films' data) are gone from this
   branch. They are still on `main`.

@@ -83,7 +83,7 @@ export function FilmStrip({
       <ul ref={row} aria-label={label} tabIndex={films.length ? undefined : 0} className={cn("strip", className)}>
         {shots.map((s, i) => (
           <li key={s.src} style={{ ["--ratio" as string]: ratioOf(s) }}>
-            <ShotCard shot={s} sizes={s.ratio ? "(max-width: 640px) 48vw, (max-width: 1100px) 80vw, 60vw" : "(max-width: 640px) 28vw, (max-width: 1100px) 32vw, 24vw"} track={track} eager={eager && i < 2} />
+            <ShotCard shot={s} sizes={s.ratio ? "(max-width: 767px) 48vw, 44vw" : "(max-width: 767px) 28vw, 17vw"} track={track} eager={eager && i < 2} />
           </li>
         ))}
       </ul>

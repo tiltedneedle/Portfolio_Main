@@ -30,11 +30,11 @@ export default function BookACall() {
   return (
     <section data-track-section="hero" className="relative">
       <HeroDust />
-      <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-14 px-5 pb-28 pt-28 md:px-10 md:pb-44 md:pt-40 lg:grid-cols-12">
+      <div className="page-col relative grid grid-cols-1 gap-x-12 gap-y-12 pb-24 pt-28 md:pb-32 md:pt-32 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[128px]">
             <Kicker className="enter-rise">Book a call</Kicker>
-            <h1 className="display mt-7 text-[clamp(72px,8.2vw,146px)]">
+            <h1 className="display mt-5 text-[clamp(60px,5.8vw,104px)]">
               <span className="-mb-[0.26em] block overflow-hidden">
                 <span className="enter-mask block pb-[0.26em]" style={{ animationDelay: "0.06s" }}>
                   Book a strategy <span className="em-serif">call.</span>
@@ -44,12 +44,12 @@ export default function BookACall() {
             <p className="enter-rise lede mt-6 max-w-[38ch]" style={{ animationDelay: "0.18s" }}>
               A few questions first, so the call is about you and not the basics. Then choose a time.
             </p>
-            <div className="enter-rise mt-12 max-w-[460px] max-lg:hidden" style={{ animationDelay: "0.26s" }}>
+            <div className="enter-rise mt-9 max-w-[440px] max-lg:hidden" style={{ animationDelay: "0.26s" }}>
               <Covers />
             </div>
           </div>
         </div>
-        <div className="enter-rise lg:col-span-6 lg:col-start-7" style={{ animationDelay: "0.22s" }}>
+        <div className="enter-rise lg:col-span-7 lg:pt-2" style={{ animationDelay: "0.22s" }}>
           <CallFlow options={enquiryOptions()} />
           <noscript>
             <p className="mt-10 text-[17px] leading-[1.6] text-[color:var(--ink)]">

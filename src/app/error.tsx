@@ -17,11 +17,11 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
   return (
     <main className="flex min-h-screen items-center bg-[color:var(--stage)]">
       <title>Something went wrong | Tilted Needle</title>
-      <div className="mx-auto w-full max-w-[1600px] px-6 py-32 md:px-14">
+      <div className="page-col py-32">
         <p className="mono mb-8">
           Error <span className="text-[color:var(--ink-faint)]">/</span> Cut short
         </p>
-        <h1 className="display max-w-[10ch] text-[clamp(76px,13.2vw,212px)]">
+        <h1 className="display max-w-[10ch] text-[length:var(--t-page)]">
           This take <span className="em-serif">broke.</span>
         </h1>
         <p className="mt-8 max-w-[44ch] text-[17px] leading-relaxed text-[color:var(--ink-mid)]">

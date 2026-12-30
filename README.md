@@ -94,14 +94,10 @@ whose frames are still `waiting` is listed in words alone. Frames that belong
 to no story are in `examples.ts` (the three capabilities, the crew on set) and
 `people.ts` (the studio's own films).
 
-Two of them are shown larger than that, so each is named with what to keep
-of it when the screen's shape cuts it (an `object-position`: a figure for the
-phone, one for the computer):
-
-- `feature`, in a story's own entry, is the film with the width of its page.
-- `REEL`, at the end of `stories.ts`, is the home page's showreel: a frame a
-  client, in the order it is cut. The same frame is the way on to that client
-  at the end of the story before.
+One more is named on its own: `feature`, the film that stands beside the idea
+on a story's page, with what to keep of it if it has to be cut (an
+`object-position`). `ROW`, at the end of `stories.ts`, is the row of five films
+under the home page's headline, one a client.
 
 Under a story go its own `clips`, made up to three or four out of the library.
 `/work?client=<slug>#library` opens the library on that client.
@@ -171,13 +167,17 @@ something to show; `npm run simulate -- --clear` removes them.
 5. The room is dark, and a band of a page can be lit: `.lit` turns the same
    tokens round, dark on ivory. It marks a change of subject, so no two stand
    together. Write colours as tokens and a part works in both.
-6. Every page opens on the work, and the work is shown large, not in a grid of
-   cards: `FilmStrip` (frames that play, running on as the page is scrolled),
-   `FrameRow` and `Frames` (frames side by side, to play and to look at) and
-   `FilmWall` (what has been published, going by). They move only as the page is
-   scrolled, and not at all under reduced motion. The home page's `Showreel` is
-   the one screen that holds still while the page goes by; keep it the only one.
-7. One set of fields for every form: `.ask-label`, `.ask-hint`, `.ask-input`.
+6. Every page opens on the work: `FilmStrip` (frames that play, running on as
+   the page is scrolled), `FrameRow` and `Frames` (frames side by side, to play
+   and to look at) and `FilmWall` (what has been published, going by). They move
+   only as the page is scrolled, and not at all under reduced motion.
+7. Only the home page's headline is oversized. Everything under it stands in
+   one column (`.page-col`) and takes its size from one short scale at the top
+   of `globals.css` (`--t-page`, `--t-title`, `--t-name`, `--t-figure`,
+   `--band`). No picture fills the window after the opening. Smaller is not
+   plainer: the light bands, the pictures with words set into them and the
+   lean of the needle (`.spread`) are what keep it from being a page of cards.
+8. One set of fields for every form: `.ask-label`, `.ask-hint`, `.ask-input`.
    The landing page at `/apply` keeps its own (`.wwu-*`).
 
 Tokens: `--stage` / `--stage-2` / `--stage-3` for the ground, `--ink` /

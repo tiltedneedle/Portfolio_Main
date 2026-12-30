@@ -157,7 +157,7 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
         heads.current[i] = el;
       }}
       tabIndex={-1}
-      className="display text-[clamp(38px,3.8vw,62px)] outline-none"
+      className="display text-[clamp(32px,2.7vw,46px)] outline-none"
     >
       <span className="sr-only">Step {i + 1} of 3: </span>
       {text}
