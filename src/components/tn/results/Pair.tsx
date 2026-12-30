@@ -17,7 +17,7 @@ export function Pair({ pair, from, className }: { pair: Two; from: string; class
   const time = took(pair);
   return (
     <div className={cn("ba", className)}>
-      <Reveal kind="rise" className="ba-then">
+      <Reveal kind="rise" className={cn("ba-then", before?.shot && "ba-then-shot")}>
         <div className="ba-says">
           <p className="mono">Before</p>
           <p className="ba-count display">{before ? before.count : "?"}</p>
@@ -108,7 +108,7 @@ export function PairLine({ pair }: { pair: Two }) {
   const { before, after, counted } = pair;
   if (!before) return null;
   return (
-    <figure>
+    <figure className="ba-line-room">
       <div className="ba-line">
         <p className="ba-line-then">
           <span className="sr-only">Before: </span>

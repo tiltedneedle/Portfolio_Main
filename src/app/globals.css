@@ -854,6 +854,12 @@ select.ask-input option {
     padding-block: 13px;
   }
 }
+/* a page there is a picture of gets the whole width of the dark side, under its
+   count; on a tablet, which has the room, it stands beside it */
+.ba-then-shot {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+}
 /* on a phone the page's other counts stand beside its first one, not under it */
 @media (max-width: 639px) {
   .ba-now .ba-says {
@@ -884,6 +890,9 @@ select.ask-input option {
     justify-self: end;
     width: min(100%, 250px);
   }
+  .ba-then-shot .ba-page {
+    width: 100%;
+  }
 }
 @media (min-width: 1024px) {
   .ba {
@@ -895,6 +904,13 @@ select.ask-input option {
     margin-right: calc(var(--lean) * -0.5 + 2.5px);
     padding: 30px calc(var(--lean) + 20px) 28px 34px;
     clip-path: polygon(0 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%);
+  }
+  .ba-then-shot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ba-then-shot .ba-page {
+    justify-self: start;
+    width: min(100%, 400px);
   }
   .ba-then .ba-says {
     align-self: start;
@@ -924,6 +940,9 @@ select.ask-input option {
 }
 
 /* the two counts in a line */
+.ba-line-room {
+  container-type: inline-size;
+}
 .ba-line {
   --lean: 22px;
   display: grid;
@@ -938,7 +957,7 @@ select.ask-input option {
 }
 .ba-line-then {
   margin-right: calc(var(--lean) * -0.5 + 1.5px);
-  padding: 0 calc(var(--lean) + 18px) 0 22px;
+  padding: 10px calc(var(--lean) + 18px) 10px 22px;
   background: var(--stage-lift);
   color: var(--ink-mid);
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%);
@@ -946,7 +965,7 @@ select.ask-input option {
 .ba-line-now {
   gap: 18px;
   margin-left: calc(var(--lean) * -0.5 + 1.5px);
-  padding: 0 18px 0 calc(var(--lean) + 16px);
+  padding: 10px 18px 10px calc(var(--lean) + 16px);
   color: var(--ink);
   clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%);
 }
@@ -958,6 +977,24 @@ select.ask-input option {
 @media (min-width: 640px) {
   .ba-line-what {
     font-size: 15px;
+  }
+}
+/* where it is narrow, on a phone or in a laptop's column, two long counts and
+   their words still stand in one line */
+@container (max-width: 439px) {
+  .ba-line {
+    --lean: 16px;
+    font-size: 32px;
+  }
+  .ba-line-then {
+    padding-inline: 14px calc(var(--lean) + 10px);
+  }
+  .ba-line-now {
+    gap: 11px;
+    padding-inline: calc(var(--lean) + 9px) 8px;
+  }
+  .ba-line-what {
+    font-size: 13px;
   }
 }
 

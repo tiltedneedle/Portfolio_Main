@@ -335,7 +335,7 @@ function From({ source }: { source: Source }) {
       target="_blank"
       rel="noopener noreferrer"
       data-track="story-source"
-      className="text-[0.84em] text-[color:var(--ink-mid)] underline sm:whitespace-nowrap decoration-[color:var(--rule-strong)] underline-offset-4 transition-colors hover:text-[color:var(--ink)]"
+      className="text-[0.84em] text-[color:var(--ink-mid)] underline sm:whitespace-nowrap decoration-[color:var(--rule-strong)] underline-offset-4 transition-colors hover:text-[color:var(--ink)] pointer-coarse:-my-[13px] pointer-coarse:inline-block pointer-coarse:py-[13px]"
     >
       {source.label} <span aria-hidden="true">&#8599;</span>
       <span className="sr-only">(opens in a new tab)</span>

@@ -11,7 +11,8 @@ import { DRAFT, shown, type Pending } from "@/lib/draft";
  * is a real screenshot of that page: take a new one with a new date in its
  * name, put it in public/results and run scripts/display-copies.mjs. Where
  * there was no account yet, `before` has no picture and the site draws an
- * empty page in its place.
+ * empty page in its place. Where nobody kept a screenshot, the Internet
+ * Archive may have a dated copy of the page (web.archive.org).
  *
  * To put one out, take its `waiting` line away once the studio has confirmed
  * the day the work began and the client is happy to have it shown. The page
@@ -48,6 +49,35 @@ export type Pair = Pending & {
 
 const PAIRS: Pair[] = [
   {
+    client: "The Jet Business",
+    story: "the-jet-broker",
+    counted: "YouTube subscribers",
+    line: "Questions about private jets, answered on film by someone who sells them.",
+    before: {
+      count: "1.68K",
+      on: "2023-09-06",
+      says: "The earliest saved copy of the page",
+      shot: {
+        src: "/results/jet-youtube-2023-09-06.png",
+        alt: "The Jet Business's page on YouTube on 6 September 2023, as the Internet Archive saved it: 1.68K subscribers and 77 videos",
+        ratio: 1629 / 492,
+      },
+      source: { label: "Saved by the Internet Archive", url: "https://web.archive.org/web/20230906192517/https://www.youtube.com/@TheJetBusiness" },
+    },
+    after: {
+      count: "1.3M",
+      on: "2026-12-30",
+      shot: {
+        src: "/results/jet-youtube-2026-12-30.png",
+        alt: "The Jet Business's page on YouTube on 30 December 2026: 1.3M subscribers and 694 videos",
+        ratio: 1170 / 612,
+      },
+      source: { label: "youtube.com/@TheJetBusiness", url: "https://www.youtube.com/@TheJetBusiness" },
+    },
+    also: [{ value: "694", label: "Videos" }],
+    waiting: "The month we started, and the client's yes",
+  },
+  {
     client: "Youmi",
     story: "luxury-beauty-brand",
     counted: "YouTube subscribers",
@@ -73,24 +103,6 @@ const PAIRS: Pair[] = [
       { value: "49M", label: "Views" },
     ],
     waiting: "Start date to confirm, and Youmi's yes",
-  },
-  {
-    client: "The Jet Business",
-    story: "the-jet-broker",
-    counted: "YouTube subscribers",
-    line: "Questions about private jets, answered on film by someone who sells them.",
-    after: {
-      count: "1.3M",
-      on: "2026-12-30",
-      shot: {
-        src: "/results/jet-youtube-2026-12-30.png",
-        alt: "The Jet Business's page on YouTube on 30 December 2026: 1.3M subscribers and 694 videos",
-        ratio: 1170 / 612,
-      },
-      source: { label: "youtube.com/@TheJetBusiness", url: "https://www.youtube.com/@TheJetBusiness" },
-    },
-    also: [{ value: "694", label: "Videos" }],
-    waiting: "The count from the month we started, a screenshot of it, and the client's yes",
   },
 ];
 

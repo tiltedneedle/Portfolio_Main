@@ -115,7 +115,8 @@ To add one:
 
 1. Take a screenshot of the top of the account's page today, cropped to the
    name, the picture and the counts (a phone's width reads best). Find one from
-   the month the work began. An account that did not exist yet needs none: it
+   the month the work began; if nobody kept one, web.archive.org may have a
+   dated copy of the page. An account that did not exist yet needs none: it
    starts at 0, on the day it was opened.
 2. Put them in `public/results` as `<client>-<platform>-<date>.png` and run
    `npm run copies`.

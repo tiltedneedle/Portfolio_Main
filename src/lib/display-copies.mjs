@@ -55,6 +55,16 @@ const copies = {
       1280
     ]
   },
+  "/results/jet-youtube-2023-09-06.png": {
+    "base": "/display/results/jet-youtube-2023-09-06-28b57853",
+    "widths": [
+      128,
+      384,
+      640,
+      1280,
+      1920
+    ]
+  },
   "/results/jet-youtube-2026-12-30.png": {
     "base": "/display/results/jet-youtube-2026-12-30-b820f38f",
     "widths": [
