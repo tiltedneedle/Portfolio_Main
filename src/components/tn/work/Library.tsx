@@ -6,6 +6,7 @@ import { Kicker, LastWord } from "@/components/tn/Needle";
 import { PlayMark } from "@/components/tn/PlayMark";
 import { usePlay } from "@/components/tn/Screening";
 import { bill, longDate, type Film } from "@/lib/clip";
+import { onPhone, onScreen } from "@/lib/sizes";
 import type { LibraryFilm } from "@/lib/tn-data";
 import { cn } from "@/lib/utils";
 
@@ -180,7 +181,7 @@ function Thumb({ film }: { film: LibraryFilm }) {
       alt=""
       fill
       onError={() => setDead(true)}
-      sizes={film.wide ? "(max-width: 767px) 48vw, (max-width: 1023px) 45vw, 26vw" : "(max-width: 767px) 28vw, (max-width: 1023px) 29vw, 13vw"}
+      sizes={film.wide ? onPhone(90) + ", (max-width: 1023px) 45vw, " + onScreen(26) : onPhone(43) + ", (max-width: 1023px) 29vw, " + onScreen(13)}
       className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
     />
   );

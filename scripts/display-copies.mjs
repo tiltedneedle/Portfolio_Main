@@ -10,15 +10,15 @@
 //
 // So src/lib/image-loader.mjs serves every picture from copies made here, once:
 //
-// - A picture under public/ over 16 KB (the logos, drawn 24 to 48 pixels
-//   tall, and the service photographs): WebP, 128, 384, 640, 1280 and 1920
-//   wide, no wider than the picture, named for its content so a changed
-//   picture gets new names, listed in src/lib/display-copies.mjs. Smaller ones
-//   are served as they are.
-// - Every film still named anywhere in src/ (YouTube's oardefault and
-//   mqdefault, the studio's post-thumbnails in Supabase): fetched once, WebP
-//   256, 384 and 768 wide, under public/display/stills/, named for the video
-//   or file (src/lib/still-copy.mjs). The originals run 60 to 390 KB.
+// - A picture under public/ over 16 KB (the frames from the films, and the
+//   logos): WebP, 128, 384, 640, 960, 1280, 1920 and 2560 wide, no wider than
+//   the picture, named for its content so a changed picture gets new names,
+//   listed in src/lib/display-copies.mjs. Smaller ones are served as they are.
+// - Every film still named anywhere in src/ (YouTube's oardefault,
+//   maxresdefault and sddefault, the studio's post-thumbnails in Supabase):
+//   fetched once, WebP 256, 384 and 768 wide, under public/display/stills/,
+//   named for the video or file (src/lib/still-copy.mjs). The originals run 60
+//   to 390 KB.
 //
 //   node scripts/display-copies.mjs           make what is missing, drop what is stale
 //   node scripts/display-copies.mjs --check   change nothing, fetch nothing; fail if
@@ -43,7 +43,7 @@ const OUT = join(PUBLIC, "display");
 const SRC = join(root, "src");
 const MANIFEST = join(SRC, "lib", "display-copies.mjs");
 const HEAVY = 16 * 1024;
-const TIERS = [128, 384, 640, 1280, 1920];
+const TIERS = [128, 384, 640, 960, 1280, 1920, 2560];
 const RASTER = /\.(png|jpe?g|webp)$/i;
 // Every width next/image can ask a loader for (the default device and image
 // sizes; next.config.ts sets neither).
@@ -65,7 +65,8 @@ const wanted = new Set();
 let made = 0;
 
 // Pictures under public/.
-const previous = existsSync(MANIFEST) ? await import(pathToFileURL(MANIFEST).href) : {};
+// (asked for under another address, so that the loader reads the new list below)
+const previous = existsSync(MANIFEST) ? await import(pathToFileURL(MANIFEST).href + "?before") : {};
 const before = previous.default ?? {};
 const wasGone = new Set(previous.gone ?? []);
 const manifest = {};
@@ -93,7 +94,7 @@ for (const file of walk(PUBLIC)) {
     made++;
     if (check) continue;
     mkdirSync(dirname(out), { recursive: true });
-    await sharp(buf).resize({ width: w, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out);
+    await sharp(buf).resize({ width: w, withoutEnlargement: true }).webp({ quality: 84, smartSubsample: true, effort: 5 }).toFile(out);
   }
 }
 
@@ -156,6 +157,8 @@ if (check) {
         (status === 404 ? gone : failed).push(t.url);
         continue;
       }
+      // a wide film's sddefault is 640 by 480: the picture between two dark bands
+      if (t.url.endsWith("/sddefault.jpg")) buf = await sharp(buf).extract({ left: 0, top: 60, width: 640, height: 360 }).toBuffer();
       for (const w of t.missing) {
         const out = fileOf(t.base + "-" + w + ".webp");
         mkdirSync(dirname(out), { recursive: true });

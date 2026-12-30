@@ -3,6 +3,7 @@ import { Kicker, LastWord } from "@/components/tn/Needle";
 import { Reveal } from "@/components/tn/Reveal";
 import { ShotCard } from "@/components/tn/ShotCard";
 import { ALSO, AUDIENCES } from "@/lib/services-copy";
+import { onPhone, onScreen } from "@/lib/sizes";
 import { frame } from "@/lib/stories";
 
 /** What the studio also does, when the goal calls for it. Second to the three chapters, and quieter. */
@@ -50,7 +51,7 @@ export function WhoFor() {
         </Reveal>
         {face && (
           <Reveal kind="wipe" className="who-face">
-            <ShotCard shot={face} sizes="(max-width: 767px) 48vw, (max-width: 1023px) 92vw, 52vw" track="services-who-clip" />
+            <ShotCard shot={face} sizes={onPhone(90) + ", (max-width: 1023px) 92vw, " + onScreen(72)} track="services-who-clip" />
           </Reveal>
         )}
         <ul className="border-b border-[color:var(--rule)]">

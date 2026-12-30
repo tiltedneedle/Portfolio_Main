@@ -4,6 +4,7 @@ import { Reveal } from "@/components/tn/Reveal";
 import { Together } from "@/components/tn/Screening";
 import { bill, filmOfClip } from "@/lib/clip";
 import { FILMS } from "@/lib/home-copy";
+import { onPhone, onScreen } from "@/lib/sizes";
 import type { RowFilm } from "@/lib/stories";
 
 /**
@@ -25,7 +26,7 @@ export function Films({ films }: { films: RowFilm[] }) {
         <ul className="film-row">
           {films.map((f, i) => (
             <Reveal key={f.clip.url} as="li" kind="rise" delay={i * 0.06}>
-              <ClipCard clip={f.clip} caption={false} small sizes="(max-width: 767px) 28vw, (max-width: 1023px) 18vw, 13vw" track="film-row" />
+              <ClipCard clip={f.clip} caption={false} small sizes={onPhone(41) + ", (max-width: 1023px) 18vw, " + onScreen(13)} track="film-row" />
               <p className="mt-4 text-[16px] font-medium leading-[1.25] text-[color:var(--ink)]">{f.client}</p>
               <p className="mono mt-1.5 text-[11px]">{f.field}</p>
             </Reveal>

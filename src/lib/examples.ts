@@ -24,10 +24,10 @@ export const DOORS_TO: Record<Capability["key"], Shot> = {
 
 /** A crew at work: production, on the home page and on the studio's own. */
 export const CREW: Shot = {
-  src: "/work/set-park.jpg",
+  src: "/work/set-crew.jpg",
   ratio: FULL,
-  alt: "A film crew in a park: a camera operator, a boom microphone and a monitor, and the person they are filming",
-  keep: "62% 40%",
+  alt: "A film crew at work in a city square: a camera operator between a colleague with a phone and another holding up the microphone",
+  keep: "50% 40%",
 };
 
 /** On the services page: days on set, and the studio's own film of each where there is one to watch. */

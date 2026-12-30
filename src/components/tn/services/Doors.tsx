@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { DOORS_TO } from "@/lib/examples";
 import { CAPABILITIES } from "@/lib/home-copy";
+import { onScreen } from "@/lib/sizes";
 
 /**
  * The three things the studio does, as three pictures in a row, each the way
@@ -15,7 +16,7 @@ export function Doors() {
           <li key={c.key}>
             <a href={"#" + c.key} data-track={"services-jump-" + c.key} className="group">
               <span className="doors-face">
-                <Image src={DOORS_TO[c.key].src} alt="" fill sizes="(max-width: 767px) 28vw, 28vw" loading="eager" style={{ objectPosition: DOORS_TO[c.key].keep }} className="object-cover" />
+                <Image src={DOORS_TO[c.key].src} alt="" fill sizes={"(max-width: 767px) 28vw, " + onScreen(32)} loading="eager" style={{ objectPosition: DOORS_TO[c.key].keep }} className="object-cover" />
               </span>
               <span className="doors-words">
                 <span className="face block">{c.title}</span>

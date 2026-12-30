@@ -1217,10 +1217,6 @@ select.ask-input option {
   overflow: hidden;
   overflow: clip;
 }
-/* the picture from the crew across: whoever stands at its left edge is only half in it */
-.spread-face .drift {
-  left: -19%;
-}
 .spread-foot {
   display: grid;
   gap: 16px;
@@ -1247,7 +1243,7 @@ select.ask-input option {
     content: "";
     position: absolute;
     inset: 0 -2px -2px;
-    background: linear-gradient(to top, rgba(11, 11, 12, 0.94) 0%, rgba(11, 11, 12, 0.88) 18%, rgba(11, 11, 12, 0.7) 33%, rgba(11, 11, 12, 0.34) 45%, rgba(11, 11, 12, 0.1) 56%, rgba(11, 11, 12, 0) 66%);
+    background: linear-gradient(to top, rgba(11, 11, 12, 0.97) 0%, rgba(11, 11, 12, 0.95) 20%, rgba(11, 11, 12, 0.78) 34%, rgba(11, 11, 12, 0.38) 46%, rgba(11, 11, 12, 0.1) 57%, rgba(11, 11, 12, 0) 66%);
   }
   .spread-foot {
     position: absolute;

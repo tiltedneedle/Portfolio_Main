@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Together } from "@/components/tn/Screening";
 import { ShotCard } from "@/components/tn/ShotCard";
 import { bill, filmOfShot, ratioOf, type Shot } from "@/lib/clip";
+import { onPhone, onScreen } from "@/lib/sizes";
 import { cn } from "@/lib/utils";
 
 /**
@@ -83,7 +84,7 @@ export function FilmStrip({
       <ul ref={row} aria-label={label} tabIndex={films.length ? undefined : 0} className={cn("strip", className)}>
         {shots.map((s, i) => (
           <li key={s.src} style={{ ["--ratio" as string]: ratioOf(s) }}>
-            <ShotCard shot={s} sizes={s.ratio ? "(max-width: 767px) 48vw, 44vw" : "(max-width: 767px) 28vw, 17vw"} track={track} eager={eager && i < 2} />
+            <ShotCard shot={s} sizes={onPhone(57 * ratioOf(s)) + ", " + onScreen(23 * ratioOf(s))} track={track} eager={eager && i < 2} />
           </li>
         ))}
       </ul>

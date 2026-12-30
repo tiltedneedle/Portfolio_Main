@@ -1,5 +1,4 @@
 import { CUT, FULL, type Shot } from "@/lib/clip";
-import { CREW } from "@/lib/examples";
 
 /** The people behind the work, as a team: the line about it, and frames of it at work. */
 export const TEAM = {
@@ -12,7 +11,6 @@ const LOBBY: Shot = {
   src: "/work/set-lobby.jpg",
   ratio: FULL,
   alt: "On set: a camera operator films a person across the lobby of a building",
-  film: { id: "ltzwxUFDov8", title: "Day in the life of a content agency", wide: true },
 };
 const HANDSHAKE: Shot = {
   src: "/work/studio-handshake.jpg",
@@ -38,7 +36,7 @@ const KITCHEN: Shot = {
 /** The team at work, in a row: on the home page and on the studio's own. */
 export const AT_WORK = {
   home: [LOBBY, HANDSHAKE, OFFICE],
-  about: [CREW, KITCHEN],
+  about: [OFFICE, KITCHEN],
 } satisfies Record<string, Shot[]>;
 
 /** The studio on its own channel: a frame from each film, and the film behind it. */

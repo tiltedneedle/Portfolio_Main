@@ -88,10 +88,18 @@ shows large (`clip.ts` has the shapes). They are in `public/work`; run
 `npm run copies` after adding one. Three rules:
 
 - **Wide, and clear of the captions.** Most films are upright with words
-  across the middle, so a frame is the top of one, above its words: 1080 by
-  720, `ratio: CUT`. A widescreen film gives a whole frame, 1280 by 720,
-  `ratio: FULL`. Nothing is painted out. An upright frame (no `ratio`) is
-  1080 by 1920.
+  across the middle, so a frame is the top of one, above its words:
+  `ratio: CUT`. A widescreen film gives a whole frame, `ratio: FULL`. Nothing
+  is painted out.
+- **From the film, not from its cover.** YouTube's covers are small and
+  heavily compressed, and look it when they are drawn large. A frame is taken
+  at the film's full size, and one out of an upright film (1080 wide) is put
+  together from the dozen or so either side of it, which takes the compression
+  out and gives it 2160 by 1440. A widescreen film in 4K is kept 2560 wide,
+  and an upright frame (no `ratio`) is 1080 by 1920. Four are still covers,
+  1280 by 720, the only size those pictures are published in: `naran-blue`,
+  `naran-cockpit`, `set-lobby` and `studio-office`. The films as they came out
+  of the camera would give a better one of every frame here.
 - **Whole.** Frames stand in a row at one height, each at its own shape, so
   none is trimmed. With three wide ones or more the story opens on a strip of
   them that runs on past the edge (`FilmStrip`), with fewer on a row
@@ -271,17 +279,19 @@ account ran out: every size not already cached came back 402. So
 `next/image` uses `src/lib/image-loader.mjs`, which serves copies made in
 the repo by `node scripts/display-copies.mjs` (`npm run copies`):
 
-- every picture under `public/` over 16 KB: WebP, 128 to 1920 wide, named for
+- every picture under `public/` over 16 KB: WebP, 128 to 2560 wide, named for
   its content, listed in `src/lib/display-copies.mjs`;
 - every film still named in `src/` (YouTube's oardefault, maxresdefault and
-  mqdefault, the studio's post-thumbnails): fetched once, WebP 256, 384 and
+  sddefault, the studio's post-thumbnails): fetched once, WebP 256, 384 and
   768 wide under `public/display/stills/`, named for the video or file
   (`src/lib/still-copy.mjs`), so the loader carries no list of them.
 
-On a phone no frame asks for more than `48vw` in its `sizes`, and no still for
-more than `28vw` (the library's landscape tiles, `48vw`), however wide it is
-drawn: that is the 640 and the 384 copy on every phone, still over two dots to
-the point, and about half the weight of the next one up.
+A picture's `sizes` says how wide it is drawn, and has to be right: too small a
+number and the browser takes a copy that is stretched. Write it with
+`src/lib/sizes.ts`, which bends it twice. A phone is asked for two dots to the
+point, not three, which looks the same there at about half the weight. A
+monitor with few dots to the point is asked for a quarter more than is drawn,
+because it shows what the compression did to a copy that only just fits.
 
 `npm run build` checks first (prebuild) that every address the loader can give
 is a file, and stops if not. A still its host answers 404 for (a deleted or

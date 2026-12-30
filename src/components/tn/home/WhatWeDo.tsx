@@ -5,6 +5,7 @@ import { Kicker, LastWord } from "@/components/tn/Needle";
 import { Reveal } from "@/components/tn/Reveal";
 import { CREW } from "@/lib/examples";
 import { CAPABILITIES, type Capability } from "@/lib/home-copy";
+import { onPhone, onScreen } from "@/lib/sizes";
 import { cn } from "@/lib/utils";
 
 const [strategy, production, distribution] = CAPABILITIES;
@@ -47,7 +48,7 @@ export function WhatWeDo() {
           <article className="spread-picture">
             <Reveal kind="wipe" className="spread-face">
               <span className="drift">
-                <Image src={CREW.src} alt={CREW.alt} fill sizes="(max-width: 767px) 48vw, (max-width: 1023px) 92vw, 50vw" style={{ objectPosition: "50% 78%" }} className="object-cover" />
+                <Image src={CREW.src} alt={CREW.alt} fill sizes={onPhone(107) + ", (max-width: 1023px) 92vw, " + onScreen(50)} style={{ objectPosition: CREW.keep }} className="object-cover" />
               </span>
             </Reveal>
             <Reveal kind="rise" delay={0.12} className="spread-foot">

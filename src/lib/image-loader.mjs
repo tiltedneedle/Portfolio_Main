@@ -13,7 +13,7 @@ import { stillCopies } from "./still-copy.mjs";
  * scripts/display-copies.mjs has the story and makes the copies.
  *
  * - A picture under public/ over 16 KB: the smallest of its WebP copies (128,
- *   384, 640, 1280, 1920 wide) that covers the size drawn.
+ *   384, 640, 960, 1280, 1920, 2560 wide) that covers the size drawn.
  * - A film still from YouTube or the studio's Supabase bucket: its 256, 384 or
  *   768 copy, named for the video or file (src/lib/still-copy.mjs).
  * - Anything else is served as it is. The width goes on as a query the file

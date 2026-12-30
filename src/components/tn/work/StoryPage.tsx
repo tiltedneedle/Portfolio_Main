@@ -17,6 +17,7 @@ import { Go } from "@/components/tn/work/StoryIndex";
 import { bill, filmOfClip, filmOfShot, type Clip, type Shot } from "@/lib/clip";
 import { CLOSING, RESULTS_COPY } from "@/lib/home-copy";
 import { pairOf } from "@/lib/results";
+import { onPhone, onScreen } from "@/lib/sizes";
 import type { Line, Story } from "@/lib/stories";
 import { inLibrary, storyFilms } from "@/lib/tn-data";
 import { cn } from "@/lib/utils";
@@ -70,7 +71,7 @@ function Pictures({ shots, label }: { shots: Shot[]; label: string }) {
   if (shots.filter((s) => s.ratio).length > 2) return <FilmStrip shots={shots} label={label} track="story-frame" eager />;
   return (
     <div className="page-col">
-      <FrameRow shots={shots} sizes={shots.length === 1 ? "(max-width: 767px) 48vw, 80vw" : "(max-width: 767px) 48vw, 58vw"} label={label} track="story-frame" eager className="frame-row-low" />
+      <FrameRow shots={shots} label={label} track="story-frame" eager className="frame-row-low" />
     </div>
   );
 }
@@ -153,7 +154,7 @@ function Idea({ lines, feature, films, story }: { lines: Line[]; feature?: Shot;
       <div className="grid grid-cols-1 items-center gap-x-[clamp(36px,4.2vw,76px)] gap-y-8 lg:grid-cols-12">
         {feature && (
           <Reveal kind="wipe" className="lg:order-2 lg:col-span-7">
-            <ShotCard shot={feature} sizes="(max-width: 767px) 48vw, (max-width: 1023px) 92vw, 46vw" track="story-feature" />
+            <ShotCard shot={feature} sizes={onPhone(90) + ", (max-width: 1023px) 92vw, " + onScreen(47)} track="story-feature" />
           </Reveal>
         )}
         <Reveal kind="rise" delay={0.06} className={feature ? "lg:col-span-5" : "lg:col-span-8"}>
@@ -188,12 +189,12 @@ function Idea({ lines, feature, films, story }: { lines: Line[]; feature?: Shot;
 /** Films as they went out, side by side; on a phone, a row to swipe (globals.css, "the film row"). */
 function Uprights({ clips, across = clips.length }: { clips: Clip[]; across?: number }) {
   // one by itself keeps the size it would have in a row, with its caption beside it on a phone
-  if (clips.length === 1) return <ClipCard clip={clips[0]} dated small sizes="(max-width: 767px) 28vw, 20vw" track="story-clip" className="lg:max-w-[270px] max-lg:grid max-lg:max-w-[460px] max-lg:grid-cols-[minmax(0,44%)_minmax(0,1fr)] max-lg:items-end max-lg:gap-4" />;
+  if (clips.length === 1) return <ClipCard clip={clips[0]} dated small sizes={onPhone(41) + ", " + onScreen(20)} track="story-clip" className="lg:max-w-[270px] max-lg:grid max-lg:max-w-[460px] max-lg:grid-cols-[minmax(0,44%)_minmax(0,1fr)] max-lg:items-end max-lg:gap-4" />;
   return (
     <ul className="film-row" style={{ ["--n" as string]: across }}>
       {clips.map((c, i) => (
         <Reveal key={c.url} as="li" kind="rise" delay={i * 0.06}>
-          <ClipCard clip={c} dated small sizes="(max-width: 767px) 28vw, 20vw" track="story-clip" />
+          <ClipCard clip={c} dated small sizes={onPhone(41) + ", " + onScreen(20)} track="story-clip" />
         </Reveal>
       ))}
     </ul>
@@ -313,7 +314,7 @@ function Next({ story }: { story: Story }) {
         </span>
         {face && (
           <span className="block md:col-span-4 md:col-start-9">
-            <Frames shots={[face]} sizes="(max-width: 767px) 48vw, 28vw" />
+            <Frames shots={[face]} sizes={onPhone(90) + ", " + onScreen(28)} />
           </span>
         )}
       </span>

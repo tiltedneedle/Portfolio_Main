@@ -137,9 +137,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // stills for the published work: YouTube's, and the studio's own cache
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/*/oardefault.jpg", search: "" },
-      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/*/mqdefault.jpg", search: "" },
       // what scripts/published.mjs falls back to for long-form videos
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/*/maxresdefault.jpg", search: "" },
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/*/sddefault.jpg", search: "" },
       {
         protocol: "https",
         hostname: "tkmvuxjnfzbdpditvdbo.supabase.co",

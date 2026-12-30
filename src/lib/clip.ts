@@ -41,7 +41,7 @@ export type Clip = Pending & {
  *
  * Most are wide. A wide frame is the top of an upright film, cut above the
  * words the film carries across its middle, or the whole of a widescreen one.
- * Both are 720 tall, so a row of them stands at one height with nothing
+ * A row of them stands at one height, each at its own shape, with nothing
  * trimmed off any of them.
  */
 export type Shot = Pending & {
@@ -55,9 +55,9 @@ export type Shot = Pending & {
   keep?: string;
 };
 
-/** A wide frame cut from an upright film: 1080 by 720. */
+/** A wide frame cut from an upright film. */
 export const CUT = 3 / 2;
-/** A frame of a widescreen film, whole: 1280 by 720. */
+/** A frame of a widescreen film, whole. */
 export const FULL = 16 / 9;
 
 /** The shape a frame is drawn in. */

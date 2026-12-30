@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { m, useScroll, useTransform } from "framer-motion";
+import { ofColumn } from "@/lib/sizes";
 import { useReduced } from "@/lib/use-reduced";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ export function FilmWall({ stills, className }: { stills: string[]; className?: 
         <m.div key={r} className="film-wall-row" style={{ x: reduced ? "-6%" : r ? back : on }}>
           {row.map((src) => (
             <span key={src}>
-              <Image src={src} alt="" fill sizes="(max-width: 767px) 28vw, 12vw" className="object-cover" />
+              <Image src={src} alt="" fill sizes={"(max-width: 767px) 28vw, " + ofColumn(0.106)} className="object-cover" />
             </span>
           ))}
         </m.div>

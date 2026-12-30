@@ -12,6 +12,7 @@ import { OPENING, STUDIO } from "@/lib/about-copy";
 import { WHO } from "@/lib/home-copy";
 import { pageMeta } from "@/lib/page-meta";
 import { AT_WORK } from "@/lib/people";
+import { onPhone, onScreen } from "@/lib/sizes";
 import { PLACES } from "@/lib/tn";
 
 export const metadata: Metadata = pageMeta({
@@ -32,7 +33,7 @@ export default function About() {
         picture={
           <div className="relative aspect-[3/2] overflow-clip bg-[color:var(--stage-2)]">
             <span className="drift">
-              <Image src={OPENING.src} alt={OPENING.alt} fill sizes="(max-width: 767px) 48vw, (max-width: 1023px) 92vw, 56vw" loading="eager" style={{ objectPosition: OPENING.keep }} className="object-cover" />
+              <Image src={OPENING.src} alt={OPENING.alt} fill sizes={onPhone(107) + ", (max-width: 1023px) 92vw, " + onScreen(54)} loading="eager" style={{ objectPosition: OPENING.keep }} className="object-cover" />
             </span>
           </div>
         }

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { m, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Reveal } from "@/components/tn/Reveal";
 import { TIMELINE } from "@/lib/about-copy";
+import { onPhone, onScreen } from "@/lib/sizes";
 import { useReduced } from "@/lib/use-reduced";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ export function Timeline() {
         {TIMELINE.map((s, k) => (
           <li key={s.year}>
             <Reveal as="span" kind="wipe" delay={k * 0.16} className="places-face">
-              <Image src={s.shot.src} alt={s.shot.alt} fill sizes="(max-width: 767px) 32vw, 28vw" loading="lazy" style={{ objectPosition: s.shot.keep }} className="object-cover" />
+              <Image src={s.shot.src} alt={s.shot.alt} fill sizes={onPhone(51) + ", " + onScreen(28)} loading="lazy" style={{ objectPosition: s.shot.keep }} className="object-cover" />
             </Reveal>
             <Stop k={k} n={TIMELINE.length} year={s.year} place={s.place} progress={progress} />
           </li>

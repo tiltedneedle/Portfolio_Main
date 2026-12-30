@@ -78,7 +78,7 @@ const STORIES: Entry[] = [
     line: "The questions people ask about private jets, answered by someone who sells them.",
     context:
       "A corporate jet brokerage with a showroom in London, founded by Steve Varsano in 2011. Flexjet bought the company in June 2026.",
-    home: ["jets-hangar", "jets-wall", "jets-steps"],
+    home: ["jets-hangar", "jets-showroom", "jets-steps"],
     face: ["jets-nose", "jets-lobby"],
     feature: ["jets-apron", "50% 100%"],
     shots: [
@@ -89,9 +89,9 @@ const STORIES: Entry[] = [
         film: { id: "qj-bCVEaxko", title: "Sharing some insights on negotiation tactics used when selling corporate jets." },
       },
       {
-        src: "/work/jets-wall.jpg",
+        src: "/work/jets-showroom.jpg",
         ratio: CUT,
-        alt: "In the showroom: a person points to a jet's cabin, drawn at full size across a wall of screens",
+        alt: "In the showroom: a person in an armchair, and behind them the side of a jet with the company's name on it",
         film: { id: "D_ubro-OuZ0", title: "How the video wall works." },
       },
       {
@@ -246,14 +246,21 @@ const STORIES: Entry[] = [
     lead: true,
     line: "A founder's week, from private jets to hypercars.",
     context: "The founder of Vimana Private Jets, a private jet broker, and of Naran Automotive.",
-    home: ["naran-cabin"],
-    face: ["naran-cabin"],
+    home: ["naran-apron"],
+    face: ["naran-apron"],
     feature: ["naran-helmet", "50% 36%"],
     shots: [
       {
+        src: "/work/naran-apron.jpg",
+        ratio: CUT,
+        alt: "A person in a dark coat walks past a white sports car and a silver saloon, a private jet behind them",
+        film: { id: "riXOCdL-BFw", title: "A 20+ Koenigsegg Hypercar Rally - The 2025 Koenigsegg Ghost Tour", wide: true },
+      },
+      {
         src: "/work/naran-cabin.jpg",
         ratio: FULL,
-        alt: "A person in a dark suit stands with folded arms in the cabin of a private jet",
+        alt: "A person in a striped shirt talks to camera from the seat of a jet, a round window beside them",
+        keep: "58% 50%",
         film: { id: "-0Q2mEIYrtQ", title: "The Struggle That Forged My Entrepreneurial Empire", wide: true },
       },
       {
@@ -464,7 +471,7 @@ const STORIES: Entry[] = [
         src: "/work/trilogy-table.jpg",
         ratio: FULL,
         alt: "Two people in suits at a long table with a tray of watches between them",
-        keep: "50% 100%",
+        keep: "50% 42%",
         film: { id: "x1ODHrsOAjw", title: "Watches & Wonders 2026: Frankie & Antoni Break Down Every Major Drop", wide: true },
       },
     ],
@@ -486,7 +493,7 @@ const STORIES: Entry[] = [
         platform: "YouTube",
         title: "Watches & Wonders 2026: Frankie & Antoni Break Down Every Major Drop",
         posted: "2026-07-28",
-        still: "https://i.ytimg.com/vi/x1ODHrsOAjw/mqdefault.jpg",
+        still: "https://i.ytimg.com/vi/x1ODHrsOAjw/sddefault.jpg",
         shape: "wide",
       },
     ],
@@ -542,10 +549,10 @@ const STORIES: Entry[] = [
       {
         src: "/work/rastah-jacket.jpg",
         ratio: CUT,
-        alt: "A person in sunglasses, a tall cap and a patterned jacket waves, drawings of clothes pinned up behind",
+        alt: "A person in sunglasses, a tall cap and a patterned jacket raises a hand, drawings of clothes pinned up behind",
         film: { id: "8XqZkt7fI4E", title: "The Archive Delivery; Live Now on our website" },
       },
-      { src: "/work/rastah-coat.jpg", ratio: CUT, alt: "A person in a hood, sunglasses and a black coat holds up a phone in the same studio" },
+      { src: "/work/rastah-coat.jpg", ratio: CUT, alt: "A person in a hood, sunglasses and a black coat leans in with a smile in the same studio" },
     ],
     situation: { text: "The clothes carry a lot of history, and a product photograph does not tell it." },
     objective: { text: "Give each release its story." },

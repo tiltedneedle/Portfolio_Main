@@ -3,6 +3,7 @@ import { Frames } from "@/components/tn/Frames";
 import { Held } from "@/components/tn/Held";
 import { Reveal } from "@/components/tn/Reveal";
 import { ratioOf } from "@/lib/clip";
+import { onPhone, onScreen } from "@/lib/sizes";
 import type { Story } from "@/lib/stories";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +36,7 @@ function Entry({ story, eager, delay }: { story: Story; eager: boolean; delay: n
     <CutLink href={"/film/" + story.slug} label={story.client} data-track="story-open" className="group block">
       {face ? (
         <Reveal as="span" kind="wipe" delay={delay} className="relative block">
-          <Frames shots={[face]} sizes={story.lead ? "(max-width: 767px) 48vw, 40vw" : "(max-width: 767px) 48vw, (max-width: 1023px) 42vw, 28vw"} eager={eager} />
+          <Frames shots={[face]} sizes={onPhone(90) + ", " + (story.lead ? onScreen(40) : "(max-width: 1023px) 44vw, " + onScreen(28))} eager={eager} />
           {face.waiting && (
             <span aria-hidden="true" className="absolute left-3 right-3 top-3">
               <Held note={face.waiting} className="bg-[rgba(11,11,12,0.84)]" />

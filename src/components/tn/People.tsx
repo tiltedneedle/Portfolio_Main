@@ -30,7 +30,7 @@ export function People({ more = true, shots }: { more?: boolean; shots: Shot[] }
           </Reveal>
         </div>
 
-        <FrameRow shots={shots} sizes="(max-width: 767px) 48vw, 32vw" label="The team at work" track="people-clip" className="mt-10 md:mt-12" />
+        <FrameRow shots={shots} label="The team at work" track="people-clip" className="mt-10 md:mt-12" />
       </div>
     </section>
   );

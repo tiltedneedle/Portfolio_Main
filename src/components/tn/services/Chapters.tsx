@@ -8,6 +8,7 @@ import { Together } from "@/components/tn/Screening";
 import { bill, filmOfClip } from "@/lib/clip";
 import { ASKED, SETS } from "@/lib/examples";
 import { CAPABILITIES, type Capability } from "@/lib/home-copy";
+import { onPhone, onScreen } from "@/lib/sizes";
 import { credited } from "@/lib/stories";
 import { cn } from "@/lib/utils";
 
@@ -77,7 +78,7 @@ function Asked() {
           <ul className="film-row" style={{ ["--n" as string]: 4 }}>
             {clips.map((c) => (
               <li key={c.url}>
-                <ClipCard clip={c} small sizes="(max-width: 767px) 28vw, 18vw" track="services-strategy-clip" />
+                <ClipCard clip={c} small sizes={onPhone(41) + ", (max-width: 1023px) 18vw, " + onScreen(13)} track="services-strategy-clip" />
               </li>
             ))}
           </ul>

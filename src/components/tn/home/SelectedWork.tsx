@@ -6,6 +6,7 @@ import { Reveal } from "@/components/tn/Reveal";
 import { Together } from "@/components/tn/Screening";
 import { ShotCard } from "@/components/tn/ShotCard";
 import { bill, filmOfClip, filmOfShot } from "@/lib/clip";
+import { onPhone, onScreen } from "@/lib/sizes";
 import type { Story } from "@/lib/stories";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +52,7 @@ function Preview({ story, flip }: { story: Story; flip?: boolean }) {
     <article aria-labelledby={id} className="grid grid-cols-1 items-center gap-x-[clamp(36px,4.2vw,76px)] gap-y-7 lg:grid-cols-12">
       {picture && (
         <Reveal kind="wipe" className={cn("preview-picture lg:col-span-7", flip && "lg:order-2")}>
-          <ShotCard shot={picture} sizes="(max-width: 767px) 48vw, (max-width: 1023px) 92vw, 46vw" track="selected-clip" />
+          <ShotCard shot={picture} sizes={onPhone(94) + ", (max-width: 1023px) 92vw, " + onScreen(46)} track="selected-clip" />
         </Reveal>
       )}
       <Reveal kind="rise" delay={0.06} className={cn("lg:col-span-5", flip && "lg:order-1")}>

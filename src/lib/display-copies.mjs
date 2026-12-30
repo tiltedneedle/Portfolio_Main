@@ -120,155 +120,216 @@ const copies = {
     ]
   },
   "/work/celine-car.jpg": {
-    "base": "/display/work/celine-car-0b1eb9b1",
+    "base": "/display/work/celine-car-fdf85045",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/client-on-film.jpg": {
-    "base": "/display/work/client-on-film-9a93130a",
+    "base": "/display/work/client-on-film-601c7809",
     "widths": [
       128,
       384,
-      640
+      640,
+      960,
+      1280
     ]
   },
   "/work/euroeyes-clinic.jpg": {
-    "base": "/display/work/euroeyes-clinic-0c7aa106",
+    "base": "/display/work/euroeyes-clinic-712052c2",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/euroeyes-icl.jpg": {
-    "base": "/display/work/euroeyes-icl-0685b515",
+    "base": "/display/work/euroeyes-icl-45b471c4",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/euroeyes-scope.jpg": {
-    "base": "/display/work/euroeyes-scope-731d18e8",
+    "base": "/display/work/euroeyes-scope-99f4df4a",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/euroeyes-screen.jpg": {
-    "base": "/display/work/euroeyes-screen-6e3382a0",
+    "base": "/display/work/euroeyes-screen-e56aa517",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/euroeyes-theatre.jpg": {
-    "base": "/display/work/euroeyes-theatre-3fcac652",
+    "base": "/display/work/euroeyes-theatre-28091bfd",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/gauthier-chef.jpg": {
-    "base": "/display/work/gauthier-chef-fb86e998",
+    "base": "/display/work/gauthier-chef-6a748199",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/gauthier-croissants.jpg": {
-    "base": "/display/work/gauthier-croissants-266c1a90",
+    "base": "/display/work/gauthier-croissants-4fdc7933",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/jets-apron.jpg": {
-    "base": "/display/work/jets-apron-35c467b5",
+    "base": "/display/work/jets-apron-e722409e",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/jets-hangar.jpg": {
-    "base": "/display/work/jets-hangar-e6282b1e",
+    "base": "/display/work/jets-hangar-423cd063",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/jets-interview.jpg": {
-    "base": "/display/work/jets-interview-cb2ef63a",
+    "base": "/display/work/jets-interview-53144b2a",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920
     ]
   },
   "/work/jets-lobby.jpg": {
-    "base": "/display/work/jets-lobby-7a158ac4",
+    "base": "/display/work/jets-lobby-1d5ddb37",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/jets-nose.jpg": {
-    "base": "/display/work/jets-nose-f264eb51",
+    "base": "/display/work/jets-nose-a8c4c662",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "/work/jets-showroom.jpg": {
+    "base": "/display/work/jets-showroom-bc6a3e15",
+    "widths": [
+      128,
+      384,
+      640,
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/jets-steps.jpg": {
-    "base": "/display/work/jets-steps-d319c238",
+    "base": "/display/work/jets-steps-415e9adf",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/jets-street.jpg": {
-    "base": "/display/work/jets-street-7eb9a2e5",
+    "base": "/display/work/jets-street-31e654d3",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
-  "/work/jets-wall.jpg": {
-    "base": "/display/work/jets-wall-fe8c7687",
+  "/work/naran-apron.jpg": {
+    "base": "/display/work/naran-apron-6f9a003f",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/naran-blue.jpg": {
@@ -281,12 +342,15 @@ const copies = {
     ]
   },
   "/work/naran-cabin.jpg": {
-    "base": "/display/work/naran-cabin-a7b53577",
+    "base": "/display/work/naran-cabin-a736f8c3",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/naran-cockpit.jpg": {
@@ -299,102 +363,146 @@ const copies = {
     ]
   },
   "/work/naran-dusk.jpg": {
-    "base": "/display/work/naran-dusk-94650c15",
+    "base": "/display/work/naran-dusk-3654422f",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/naran-helmet.jpg": {
-    "base": "/display/work/naran-helmet-4c6ec4b0",
+    "base": "/display/work/naran-helmet-d013c762",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/naran-street.jpg": {
-    "base": "/display/work/naran-street-10bbb64d",
+    "base": "/display/work/naran-street-90dc6dfd",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/naran-suit.jpg": {
-    "base": "/display/work/naran-suit-2495aa98",
+    "base": "/display/work/naran-suit-1156cc16",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/naran-tails.jpg": {
-    "base": "/display/work/naran-tails-89f0786e",
+    "base": "/display/work/naran-tails-82e87e85",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/naran-window.jpg": {
-    "base": "/display/work/naran-window-b1972b8f",
+    "base": "/display/work/naran-window-72e42bfa",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/rastah-coat.jpg": {
-    "base": "/display/work/rastah-coat-9695085a",
+    "base": "/display/work/rastah-coat-ebf2a84f",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/rastah-jacket.jpg": {
-    "base": "/display/work/rastah-jacket-b5c4dd32",
+    "base": "/display/work/rastah-jacket-f76d10d7",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/set-cars.jpg": {
-    "base": "/display/work/set-cars-2f3797d7",
+    "base": "/display/work/set-cars-2e45edfc",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "/work/set-crew.jpg": {
+    "base": "/display/work/set-crew-ee0ee879",
+    "widths": [
+      128,
+      384,
+      640,
+      960,
+      1280,
+      1920
     ]
   },
   "/work/set-jets.jpg": {
-    "base": "/display/work/set-jets-497dbd06",
+    "base": "/display/work/set-jets-ba90b56a",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/set-kitchen.jpg": {
-    "base": "/display/work/set-kitchen-d936854b",
+    "base": "/display/work/set-kitchen-a762a991",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/set-lobby.jpg": {
@@ -406,49 +514,52 @@ const copies = {
       1280
     ]
   },
-  "/work/set-park.jpg": {
-    "base": "/display/work/set-park-3ec8232c",
-    "widths": [
-      128,
-      384,
-      640,
-      1280
-    ]
-  },
   "/work/set-wall.jpg": {
-    "base": "/display/work/set-wall-2382dc57",
+    "base": "/display/work/set-wall-d6152c31",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/set-yacht.jpg": {
-    "base": "/display/work/set-yacht-142b9ef6",
+    "base": "/display/work/set-yacht-6963469a",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/studio-handshake.jpg": {
-    "base": "/display/work/studio-handshake-1625b245",
+    "base": "/display/work/studio-handshake-86bc6dd0",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/studio-jet.jpg": {
-    "base": "/display/work/studio-jet-014f186d",
+    "base": "/display/work/studio-jet-3a37a5df",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/studio-office.jpg": {
@@ -461,30 +572,39 @@ const copies = {
     ]
   },
   "/work/studio-skyline.jpg": {
-    "base": "/display/work/studio-skyline-500f08ea",
+    "base": "/display/work/studio-skyline-0d6342c5",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/studio-table.jpg": {
-    "base": "/display/work/studio-table-0168cc6a",
+    "base": "/display/work/studio-table-3dd79933",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/trilogy-table.jpg": {
-    "base": "/display/work/trilogy-table-9a631997",
+    "base": "/display/work/trilogy-table-45cd83ef",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/trilogy-watch.jpg": {
@@ -497,30 +617,37 @@ const copies = {
     ]
   },
   "/work/youmi-cabin.jpg": {
-    "base": "/display/work/youmi-cabin-7500aeb2",
+    "base": "/display/work/youmi-cabin-ba34c092",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   },
   "/work/youmi-portrait.jpg": {
-    "base": "/display/work/youmi-portrait-d644759e",
+    "base": "/display/work/youmi-portrait-febc6432",
     "widths": [
       128,
       384,
       640,
+      960,
       1280
     ]
   },
   "/work/youmi-set.jpg": {
-    "base": "/display/work/youmi-set-b2f1daaf",
+    "base": "/display/work/youmi-set-a89d0603",
     "widths": [
       128,
       384,
       640,
-      1280
+      960,
+      1280,
+      1920,
+      2560
     ]
   }
 };

@@ -1,4 +1,5 @@
-import { CUT, FULL, type Shot } from "@/lib/clip";
+import { CUT, type Shot } from "@/lib/clip";
+import { CREW } from "@/lib/examples";
 
 /**
  * The about page's words, from the studio's own account of itself (December
@@ -42,12 +43,7 @@ export const STUDIO = {
 } as const;
 
 /** What the page opens on. */
-export const OPENING: Shot = {
-  src: "/work/studio-office.jpg",
-  ratio: FULL,
-  alt: "Two people talk at the glass door of an office, one of them holding a camera",
-  keep: "50% 30%",
-};
+export const OPENING: Shot = CREW;
 
 /** The years and places the story names, and a frame from a film made in each. */
 export const TIMELINE: { year: string; place: string; shot: Shot }[] = [

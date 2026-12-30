@@ -85,7 +85,9 @@ for (const i of items) {
 // the film's own shape (oardefault), and its 16:9 one is the film between two
 // dark sides. A wide film has only 16:9 ones, the sharpest of them
 // maxresdefault, which not every film has. That one also stands in for a
-// Short with no upright still: a tile shows the middle of it.
+// Short with no upright still: a tile shows the middle of it. A wide film
+// without it has sddefault, half as wide, between two dark bands that
+// scripts/display-copies.mjs takes off.
 const answers = (u) => fetch(u, { method: "HEAD", signal: AbortSignal.timeout(15000) }).then((r) => r.ok, () => false);
 const onYouTube = out.filter((p) => p.videoId);
 await Promise.all(
@@ -94,6 +96,7 @@ await Promise.all(
       const at = "https://i.ytimg.com/vi/" + p.videoId + "/";
       if (await answers(at + "oardefault.jpg")) Object.assign(p, { vertical: true, thumb: at + "oardefault.jpg" });
       else if (await answers(at + "maxresdefault.jpg")) p.thumb = at + "maxresdefault.jpg";
+      else if (await answers(at + "sddefault.jpg")) p.thumb = at + "sddefault.jpg";
     }
   })
 );

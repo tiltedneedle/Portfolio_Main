@@ -73,7 +73,7 @@ function Said({ by }: { by: Testimonial }) {
           film={{ id: by.video.id, title: by.name + " on working with Tilted Needle", still: by.video.still, story: by.story, out: wentOut(by.video.id) }}
           runs={by.video.runs}
         >
-          <Image src={by.video.still} alt="" fill sizes="(max-width: 767px) 64vw, 260px" className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]" />
+          <Image src={by.video.still} alt="" fill sizes="(max-width: 767px) 64vw, 270px" className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]" />
         </TestimonialVideo>
       )}
       <div>
