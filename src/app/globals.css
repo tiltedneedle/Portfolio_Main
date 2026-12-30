@@ -643,6 +643,11 @@ select.ask-input option {
   background: var(--stage-2);
   color: var(--ink);
 }
+/* The dialling codes: the closed box shows the code, laid over it, where the
+   country's name would not fit (tn/call/Phone). */
+select.ask-code {
+  color: transparent;
+}
 .ask-input::placeholder {
   color: var(--ink-mid);
 }

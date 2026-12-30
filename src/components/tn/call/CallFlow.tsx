@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Honeypot } from "@/components/Honeypot";
-import { Calendar, type Booking } from "@/components/tn/call/Calendar";
+import { Calendar, letterTo } from "@/components/tn/call/Calendar";
+import { Phone } from "@/components/tn/call/Phone";
 import { Held } from "@/components/tn/Held";
-import { CALENDLY, loadCalendar } from "@/lib/calendly";
+import { CALENDAR, CARRIES_ANSWERS, loadCalendar, type Visitor } from "@/lib/calendar";
 import type { EnquiryOptions } from "@/lib/enquiry";
 import { HONEYPOT } from "@/lib/honeypot";
+import { toE164 } from "@/lib/phone";
 import { sourceLine, visitSource } from "@/lib/source";
 import { EMAIL } from "@/lib/tn";
 import { trackEvent } from "@/lib/track/client";
@@ -23,10 +25,10 @@ type Sent = "no" | "sending" | "yes" | "unconfirmed";
 
 /**
  * Booking a call: who you are, what you need, then a time. The answers go to
- * the studio as the calendar opens, and into the calendar's own question, so
- * they arrive with the booking whatever happens to the first. The page says
- * the answers have arrived, and that a call is booked, only when the system
- * concerned has said so.
+ * the studio as the calendar opens, and into the calendar's own question if it
+ * has one, so they arrive with the booking whatever happens to the first. The
+ * page says the answers have arrived, and that a call is booked, only when the
+ * system concerned has said so.
  *
  * All three steps stay in the page, so going back keeps what was typed. If the
  * page's script has not arrived, the form's own address takes the visitor to
@@ -39,10 +41,11 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
   const [step, setStep] = useState<Step>(0);
   const [wrong, setWrong] = useState<Record<string, string>>({});
   const [sent, setSent] = useState<Sent>("no");
-  const [who, setWho] = useState<Booking | null>(null);
+  const [who, setWho] = useState<Visitor | null>(null);
   const [booked, setBooked] = useState(false);
   const started = useRef(false);
   const moved = useRef(false);
+  const last = useRef("");
 
   // A new step starts at its own heading, for a screen reader and the eye.
   useEffect(() => {
@@ -60,7 +63,7 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
   const read = () => {
     const d = new FormData(form.current!);
     const one = (k: string) => String(d.get(k) ?? "").trim();
-    return { name: one("name"), email: one("email"), profile: one("profile"), help: d.getAll("help").map(String), objective: one("objective"), timing: one("timing"), budget: one("budget"), note: one("note"), trap: one(HONEYPOT) };
+    return { name: one("name"), email: one("email"), code: one("code"), phone: one("phone"), profile: one("profile"), help: d.getAll("help").map(String), objective: one("objective"), timing: one("timing"), budget: one("budget"), note: one("note"), trap: one(HONEYPOT) };
   };
 
   /** Shows what is missing beside each question, and goes to the first. */
@@ -76,7 +79,8 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
       started.current = true;
       trackEvent("call-form-started");
     }
-    const name = (e.target as HTMLInputElement).name;
+    const field = (e.target as HTMLInputElement).name;
+    const name = field === "code" ? "phone" : field;
     if (wrong[name]) setWrong((was) => Object.fromEntries(Object.entries(was).filter(([k]) => k !== name)));
   }
 
@@ -85,6 +89,7 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
     const problems: Record<string, string> = {};
     if (!a.name) problems.name = "Please tell us your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email)) problems.email = "Please enter an email address we can reply to.";
+    if (a.phone && !toE164(a.code, a.phone)) problems.phone = "Please check this number, or leave it empty.";
     if (refuse(problems)) return;
     trackEvent("call-form-about-you");
     go(1);
@@ -101,12 +106,17 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
     if (refuse(problems)) return;
 
     const source = sourceLine(visitSource());
+    const phone = toE164(a.code, a.phone) ?? "";
+    const body = JSON.stringify({ type: "call", name: a.name, email: a.email, phone, profile: a.profile, help: a.help.join(", "), objective: a.objective, timing: a.timing, budget: a.budget, message: a.note, source, trap: a.trap });
+    // Back from the calendar with nothing changed: the studio has this one.
+    if (sent === "yes" && body === last.current) return go(2);
+    last.current = body;
     setSent("sending");
     trackEvent("call-form-finished");
     const told = fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "call", name: a.name, email: a.email, profile: a.profile, help: a.help.join(", "), objective: a.objective, timing: a.timing, budget: a.budget, message: a.note, source, trap: a.trap }),
+      body,
       keepalive: true,
     })
       .then((r) => r.json())
@@ -122,6 +132,7 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
     if (first !== "yes") told.then(setSent); // a slow yes still counts
 
     const lines: [string, string][] = [
+      ["Phone", phone],
       ["Profile", a.profile],
       ["Help needed", a.help.join(", ")],
       ["Main objective", a.objective],
@@ -134,7 +145,7 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
       .filter(([, v]) => v)
       .map(([k, v]) => k + ": " + v)
       .join("\n");
-    setWho({ name: a.name, email: a.email, answer });
+    setWho({ name: a.name, email: a.email, phone, answer });
     go(2);
   }
 
@@ -166,17 +177,22 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
   const err = (name: string) => (wrong[name] ? id + name + "-wrong" : undefined);
 
   return (
-    <form ref={form} method="get" action={CALENDLY} noValidate onSubmit={onSubmit} onInput={onInput} className="scroll-mt-8" data-track-section="call-form" aria-label="Book a strategy call">
+    <form ref={form} method="get" action={CALENDAR} noValidate onSubmit={onSubmit} onInput={onInput} className="scroll-mt-8" data-track-section="call-form" aria-label="Book a strategy call">
       <Progress at={booked ? 3 : step} />
 
       <div hidden={step !== 0} className="mt-10 md:mt-12">
         {head(0, "First, about you")}
         <div className="mt-8 flex flex-col gap-7">
-          <Field id={id + "name"} label="Name" wrong={wrong.name} wrongId={err("name")}>
-            <input id={id + "name"} name="name" type="text" autoComplete="name" maxLength={100} required aria-invalid={!!wrong.name || undefined} aria-describedby={err("name")} className="ask-input" />
-          </Field>
-          <Field id={id + "email"} label="Business email" wrong={wrong.email} wrongId={err("email")}>
-            <input id={id + "email"} name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck={false} maxLength={254} required aria-invalid={!!wrong.email || undefined} aria-describedby={err("email")} className="ask-input" />
+          <div className="grid gap-x-5 gap-y-7 xl:grid-cols-2">
+            <Field id={id + "name"} label="Name" wrong={wrong.name} wrongId={err("name")}>
+              <input id={id + "name"} name="name" type="text" autoComplete="name" maxLength={100} required aria-invalid={!!wrong.name || undefined} aria-describedby={err("name")} className="ask-input" />
+            </Field>
+            <Field id={id + "email"} label="Business email" wrong={wrong.email} wrongId={err("email")}>
+              <input id={id + "email"} name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck={false} maxLength={254} required aria-invalid={!!wrong.email || undefined} aria-describedby={err("email")} className="ask-input" />
+            </Field>
+          </div>
+          <Field id={id + "phone"} label="Phone number" optional hint="If you are happy for us to call or message you about this." wrong={wrong.phone} wrongId={err("phone")}>
+            <Phone id={id + "phone"} wrong={!!wrong.phone} describedBy={[id + "phone-hint", err("phone")].filter(Boolean).join(" ")} />
           </Field>
           <Field id={id + "profile"} label="Business or social profile" optional hint="Anything that shows us who you are: Instagram, LinkedIn, a website. No website yet is fine.">
             <input id={id + "profile"} name="profile" type="text" autoCapitalize="off" spellCheck={false} maxLength={300} aria-describedby={id + "profile-hint"} className="ask-input" />
@@ -230,8 +246,16 @@ export function CallFlow({ options }: { options: EnquiryOptions }) {
             </>
           ) : sent === "yes" ? (
             "We have your answers. Pick a time that suits you, and that is it."
-          ) : (
+          ) : CARRIES_ANSWERS || !who ? (
             "Your answers are filled in below, and reach us when you book. Pick a time that suits you."
+          ) : (
+            <>
+              Pick a time that suits you. We cannot tell whether your answers reached us, so please{" "}
+              <a href={letterTo(who)} className="text-[color:var(--ink)] underline underline-offset-4">
+                send them by email
+              </a>{" "}
+              too.
+            </>
           )}
         </p>
         <div className="mt-8">{who && <Calendar who={who} onBooked={onBooked} />}</div>

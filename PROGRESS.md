@@ -33,8 +33,10 @@ booking page that asks a few questions before the calendar; `/story`,
   (`src/lib/draft.ts`; README, Draft and live). Test both builds.
 - **Figures** are shown with a date and what was counted, or not at all. The
   share cards and the site's description no longer carry totals.
-- **The CRM**: `LEAD_WEBHOOK_URL` posts each sales enquiry as JSON, beside the
-  email. Not set anywhere yet.
+- **The CRM** (2026-12-30): sales enquiries go to GoHighLevel, beside the
+  email, once two variables are set (README, GoHighLevel). Not set anywhere
+  yet. The booking form asks for a phone number, optional. The calendar is
+  still Calendly's; a GoHighLevel one works too, by changing one address.
 - **The work leads.** Every page opens on frames from the films (README, Case
   studies and The look), and some bands are lit.
 - **Calmer below the headline** (2026-12-30). Everything after the opening was

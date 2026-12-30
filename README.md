@@ -148,32 +148,77 @@ was published.
 
 ## Booking a call
 
-`/book-a-call` asks two short steps of questions, then opens the calendar
-(Calendly, `src/lib/calendly.ts`) with the name, email and answers filled in.
-The answers go to `/api/contact` as the calendar opens. The page says they
-have arrived, or that a call is booked, only once the system concerned says
-so. If the calendar does not open, it offers the calendar in its own tab and
-an email with the answers in it.
+`/book-a-call` asks two short steps of questions, then opens the calendar with
+the visitor's details filled in. The answers go to `/api/contact` as the
+calendar opens. The page says they have arrived, or that a call is booked,
+only once the system concerned says so. If the calendar does not open, it
+offers the calendar in its own tab and an email with the answers in it.
+
+**The calendar** is one address, `CALENDAR` in `src/lib/calendar.ts` (or
+`NEXT_PUBLIC_CALENDAR`, for trying another). A Calendly link and a GoHighLevel
+one (`https://api.leadconnectorhq.com/widget/booking/...`) both work. Calendly
+also takes the answers, in its one question; GoHighLevel's asks for a name, an
+email and a phone, and has the answers from the enquiry. A GoHighLevel
+calendar must end on a thank-you message: set to send people to another page,
+it takes the whole window with it.
+
+**A phone number** is optional, and goes out in the international form
+(`src/lib/phone.ts`). The list of codes starts on the country the visitor's
+clock is set to.
 
 `POST /api/contact` serves every form on the site. It sends an email through
-Resend and, for a sales enquiry, posts the same answers as JSON to a CRM:
+Resend and hands each sales enquiry to GoHighLevel:
 
 ```
 RESEND_API_KEY=...
 CONTACT_FROM=noreply@yourdomain.com
 CONTACT_TO=info@tiltedneedle.com   # optional, this is the default
-LEAD_WEBHOOK_URL=...               # optional: the CRM's inbound webhook
+GHL_TOKEN=...                      # optional: the GoHighLevel key
+GHL_SETUP=...                      # which pipeline, stage and fields (below)
 ```
 
-With neither set the route answers `{ fallback: true, to, subject }`, and the
-form says so rather than claiming delivery. Per-IP rate limit (5/min, in
-memory), 16 KB body cap, per-field caps, type checks, email validation, 8s
-upstream timeout. A post whose `Origin` is another site is refused (403), and
+The visitor goes on as soon as either has their words. With neither, the route
+answers `{ fallback: true, to, subject }`, and the form says so rather than
+claiming delivery. Per-IP rate limit (5/min, in memory), 16 KB body cap,
+per-field caps, type checks, email validation, 8s upstream timeout. A post whose `Origin` is another site is refused (403), and
 the forms carry a hidden honeypot field (`src/lib/honeypot.ts`): a submission
 with it filled is answered `{ ok: true }` and dropped.
 
 These variables belong to the Vercel project. Never test a form by sending:
 run a local server with them unset instead.
+
+### GoHighLevel
+
+`src/lib/ghl.ts` puts a sales enquiry (the strategy call, Work with us and the
+apply page) in the CRM, in this order:
+
+1. **The person.** Looked up by email, then by phone. Someone it knows keeps
+   everything they have and gets the new answers; anyone else is added.
+2. **A note** with everything they wrote.
+3. **A place in the pipeline**, unless they have an open one there already.
+4. **The tag** `website-enquiry`, last. Start the team's alert on this tag and
+   it finds the rest in place. On someone who has the tag already it comes off
+   and goes on again, so a second enquiry is noticed too.
+
+A step that fails is tried once more. Whatever still does not get there is
+emailed to the studio, to be added by hand; if those emails keep coming, the
+key has run out or been switched off.
+
+`GHL_TOKEN` is a private integration's key from the sub-account (Settings,
+Private Integrations) with view and edit for contacts, notes and
+opportunities, and nothing else. Mark it sensitive in Vercel. It never goes in
+the repo, and never under a name that starts with `NEXT_PUBLIC_`.
+
+`GHL_SETUP` holds IDs, which are not secret, on one line in any order:
+
+```
+pipeline=... stage=... help=... objective=... timing=... budget=... profile=... source=...
+```
+
+The last six are contact fields, single line of text. Without their IDs they
+are found by name (Website help needed, Website objective, Website timing,
+Website budget, Website profile, Website source). Without a pipeline, the
+third step is left out.
 
 ## The site's own visit figures
 
@@ -288,8 +333,8 @@ npm run seo      # against a local build on port 3400
 ```
 
 Visual checks run through Playwright against a local server, with screenshots
-kept out of the repo. Answer `/api/contact` and Calendly from the test itself,
-so nothing is ever sent.
+kept out of the repo. Answer `/api/contact`, the calendar and GoHighLevel from
+the test itself, so nothing is ever sent.
 
 ## Motion and reduced motion
 

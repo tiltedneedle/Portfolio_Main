@@ -21,7 +21,7 @@ export const privacySections: LegalSection[] = [
       "We only collect information that we need in order to communicate with you and deliver our services. The information we collect includes:",
     ],
     bullets: [
-      "**Information you provide directly**: when you complete a form or book a call, we collect your name, email address, any business or social profile you give us, and your answers, including the help you need, your objective, your timing and an indicative budget.",
+      "**Information you provide directly**: when you complete a form or book a call, we collect your name and email address, your phone number and any business or social profile if you give them, and your answers, including the help you need, your objective, your timing and an indicative budget.",
       "**Business and project information**: details you share with us about your brand, goals, and campaigns during the course of an enquiry or engagement.",
       "**Technical and usage data**: information collected automatically when you browse our website, such as your IP address, browser type, device information, referring pages, and how you interact with our content. When you send an enquiry, the page or campaign that brought you to our website is sent with it.",
       "**Cookies and analytics data**: see the Cookies & Tracking section below for more detail.",

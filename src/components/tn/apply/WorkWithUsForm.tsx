@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Honeypot } from "@/components/Honeypot";
-import { bookingUrl, CALENDLY } from "@/lib/calendly";
+import { bookingUrl, CALENDAR } from "@/lib/calendar";
 import { HONEYPOT } from "@/lib/honeypot";
 import { trackEvent } from "@/lib/track/client";
 import { EMAIL, LANDING } from "@/lib/work-with-us";
@@ -14,7 +14,7 @@ const WAIT_MS = 2000;
 
 /**
  * The Work with us panel (styled by .wwu-* in globals.css). Its button opens
- * the studio's Calendly with what was typed already filled in, so nobody
+ * the studio's calendar with what was typed already filled in, so nobody
  * types it twice and the company and message arrive with the booking. In the
  * same tab: people come here from Instagram and TikTok bios, whose browsers
  * block or lose a new one.
@@ -25,7 +25,7 @@ const WAIT_MS = 2000;
  * after the page has gone.
  *
  * Until the scripts load, or without them, the form itself goes to the same
- * calendar: `name`, `email` and `a1` are Calendly's names (lib/calendly).
+ * calendar: `name`, `email` and `a1` are Calendly's names (lib/calendar).
  */
 export function WorkWithUsForm() {
   const id = useId();
@@ -81,7 +81,7 @@ export function WorkWithUsForm() {
         </span>
       </div>
 
-      <form className="wwu-form" method="get" action={CALENDLY} aria-busy={busy || undefined} onInput={onInput} onSubmit={onSubmit}>
+      <form className="wwu-form" method="get" action={CALENDAR} aria-busy={busy || undefined} onInput={onInput} onSubmit={onSubmit}>
         <div className="wwu-field">
           <label htmlFor={id + "name"}>{F.name.label}</label>
           <input

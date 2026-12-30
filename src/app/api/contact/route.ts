@@ -1,11 +1,13 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { handOver, partsMissed, type Lead } from "@/lib/ghl";
+import { toE164 } from "@/lib/phone";
+
+/** Seconds. Long enough to finish telling the CRM after the visitor has had their answer. */
+export const maxDuration = 60;
 
 const CONTACT_TO = process.env.CONTACT_TO || "info@tiltedneedle.com";
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const CONTACT_FROM = process.env.CONTACT_FROM;
-// Optional: the inbound webhook of a CRM. With it set, every sales enquiry is
-// posted there as JSON as well as emailed.
-const LEAD_WEBHOOK_URL = process.env.LEAD_WEBHOOK_URL;
 
 const SUBJECTS: Record<string, string> = {
   contact: "New enquiry — Tilted Needle",
@@ -23,8 +25,9 @@ const SUBJECTS: Record<string, string> = {
   call: "New enquiry (strategy call) — Tilted Needle",
 };
 
-// The forms a sales lead comes from: what the CRM hears about.
-const LEADS = new Set(["call", "work", "enquiry"]);
+// The forms a sales lead comes from: what the CRM hears about, and the name
+// each goes by there.
+const LEADS: Record<string, string> = { call: "strategy call", work: "Work with us", enquiry: "apply page" };
 
 // Longest value we'll accept per field, and the overall body cap.
 const MAX_FIELD = { name: 200, email: 320, company: 200, role: 200, experience: 200, link: 2000, message: 5000, phone: 40, code: 8, handle: 100, profile: 300, help: 400, objective: 200, timing: 200, budget: 200, source: 800 };
@@ -86,7 +89,7 @@ type Payload = {
   role?: string;
   experience?: string;
   link?: string;
-  /** The apply funnel's phone: the dialling code and the number. */
+  /** A phone number, and the dialling code beside it unless it carries its own. */
   code?: string;
   phone?: string;
   /** The apply enquiry's Instagram handle. */
@@ -102,10 +105,17 @@ type Payload = {
   trap?: string;
 };
 
-function renderBody(payload: Payload) {
-  const rows: string[] = [];
+/** The number in the form a phone can dial from anywhere, or as it was typed if it cannot be read. */
+function phoneOf(payload: Payload) {
+  const [code = "", typed = ""] = [payload.code?.trim(), payload.phone?.trim()];
+  return typed && (toE164(code, typed) ?? `${code} ${typed}`.trim());
+}
+
+/** What someone sent, a line each: the studio's email and the note in the CRM say the same. */
+function linesOf(payload: Payload) {
+  const lines: Lead["lines"] = [];
   const add = (label: string, value?: string) => {
-    if (value && value.trim()) rows.push(`${label}: ${value.trim()}`);
+    if (value && value.trim()) lines.push([label, value.trim()]);
   };
 
   if (payload.type === "application") {
@@ -117,12 +127,13 @@ function renderBody(payload: Payload) {
   } else if (payload.type === "enquiry" || payload.type === "referral") {
     add("Name", payload.name);
     add("Email", payload.email);
-    add("Phone", [payload.code, payload.phone].filter((s) => s && s.trim()).join(" "));
+    add("Phone", phoneOf(payload));
     add("Instagram", payload.handle);
     add("Company or brand", payload.company);
   } else if (payload.type === "call") {
     add("Name", payload.name);
     add("Email", payload.email);
+    add("Phone", phoneOf(payload));
     add("Profile", payload.profile);
     add("Help needed", payload.help);
     add("Main objective", payload.objective);
@@ -136,11 +147,24 @@ function renderBody(payload: Payload) {
   }
   add("Message", payload.message);
 
-  return rows.join("\n");
+  return lines;
 }
 
-/** Sends the enquiry to the studio's inbox. True only once the mail service has taken it. */
-async function sendMail(payload: Payload, subject: string): Promise<boolean> {
+function leadOf(payload: Payload, type: string): Lead {
+  const said = (field: keyof typeof MAX_FIELD) => payload[field]?.trim() || undefined;
+  return {
+    form: LEADS[type],
+    name: said("name") ?? "",
+    email: (said("email") ?? "").toLowerCase(),
+    phone: toE164(said("code") ?? "", said("phone") ?? "") ?? undefined,
+    company: said("company"),
+    answers: { help: said("help"), objective: said("objective"), timing: said("timing"), budget: said("budget"), profile: said("profile") ?? said("handle"), source: said("source") },
+    lines: linesOf(payload),
+  };
+}
+
+/** Sends an email to the studio's inbox. True only once the mail service has taken it. */
+async function sendMail(subject: string, text: string, replyTo?: string): Promise<boolean> {
   if (!RESEND_API_KEY || !CONTACT_FROM) return false;
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -155,9 +179,9 @@ async function sendMail(payload: Payload, subject: string): Promise<boolean> {
       body: JSON.stringify({
         from: CONTACT_FROM,
         to: [CONTACT_TO],
-        reply_to: payload.email?.trim(),
+        reply_to: replyTo,
         subject,
-        text: renderBody(payload),
+        text,
       }),
     });
     return res.ok;
@@ -166,30 +190,12 @@ async function sendMail(payload: Payload, subject: string): Promise<boolean> {
   }
 }
 
-/** Hands a sales enquiry to the CRM. True only once the CRM has taken it. */
-async function sendLead(payload: Payload, type: string): Promise<boolean> {
-  if (!LEAD_WEBHOOK_URL || !LEADS.has(type)) return false;
-  // The forms' own fields and nothing else a request may have carried.
-  const lead: Record<string, string> = { form: type };
-  for (const field of Object.keys(MAX_FIELD) as Array<keyof typeof MAX_FIELD>) {
-    const value = payload[field]?.trim();
-    if (value) lead[field] = value;
-  }
-  try {
-    const res = await fetch(LEAD_WEBHOOK_URL, {
-      method: "POST",
-      signal: AbortSignal.timeout(8000),
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(lead),
-    });
-    // The status only: what someone wrote never goes into a log.
-    if (!res.ok) console.error("contact: the CRM webhook answered " + res.status);
-    return res.ok;
-  } catch {
-    console.error("contact: the CRM webhook did not answer");
-    return false;
-  }
-}
+/** True at the first yes; false once everyone has said no. */
+const anyYes = (asked: Array<Promise<boolean>>) =>
+  new Promise<boolean>((done) => {
+    for (const one of asked) one.then((yes) => yes && done(true));
+    Promise.all(asked).then(() => done(false));
+  });
 
 export async function POST(request: Request) {
   if (fromAnotherSite(request)) {
@@ -279,10 +285,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Please enter a phone number we can reach you on." }, { status: 400 });
   }
 
-  // Told to both at once; either one having it is enough to say it arrived.
+  // Told to both at once. The visitor goes on at the first yes, since the
+  // studio then has their words, and the rest finishes behind them.
+  const letter = linesOf(payload)
+    .map(([label, value]) => `${label}: ${value}`)
+    .join("\n");
+  const mail = sendMail(subject, letter, payload.email.trim());
+  const crm = LEADS[type] ? handOver(leadOf(payload, type)) : null;
+  after(async () => {
+    const [missed] = await Promise.all([crm?.missed ?? [], mail]);
+    // The team works from the CRM, so a lead that is not there is told to
+    // the inbox. Otherwise a key that has run out would go unnoticed.
+    if (missed.length)
+      await sendMail(
+        "Add to GoHighLevel by hand — Tilted Needle",
+        `The website could not put all of this enquiry into GoHighLevel. Missing:\n${partsMissed(missed)}\n\n${letter}\n\nIf this keeps happening, the website's key may have run out or been switched off. In GoHighLevel, look under Settings, Private Integrations.`
+      );
+  });
+
   // With neither, the client falls back to a mailto: link, so the enquiry
   // still reaches us rather than silently failing.
-  const [mailed, handed] = await Promise.all([sendMail(payload, subject), sendLead(payload, type)]);
-  if (mailed || handed) return NextResponse.json({ ok: true });
+  if (await anyYes([mail, crm?.saved ?? Promise.resolve(false)])) return NextResponse.json({ ok: true });
   return NextResponse.json({ ok: false, fallback: true, to: CONTACT_TO, subject });
 }
