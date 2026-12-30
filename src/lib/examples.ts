@@ -22,19 +22,13 @@ export const DOORS_TO: Record<Capability["key"], Shot> = {
 
 /* ------------------------------------------------------------ production */
 
-/** A crew at work: the picture production opens on. */
+/** A crew at work: production, on the home page and on the studio's own. */
 export const CREW: Shot = {
   src: "/work/set-park.jpg",
   ratio: FULL,
   alt: "A film crew in a park: a camera operator, a boom microphone and a monitor, and the person they are filming",
   keep: "62% 40%",
 };
-
-/** And the same thing in two other places. */
-export const ELSEWHERE: Shot[] = [
-  { src: "/work/set-jets.jpg", ratio: CUT, alt: "On set: a camera operator films a person in a dark coat in a showroom" },
-  { src: "/work/set-kitchen.jpg", ratio: CUT, alt: "On set: a crew member in a hairnet films people at work in a food kitchen" },
-];
 
 /** On the services page: days on set, and the studio's own film of each where there is one to watch. */
 export const SETS: Shot[] = [
@@ -57,7 +51,7 @@ export const SETS: Shot[] = [
 
 /* -------------------------------------------------------------- strategy */
 
-/** Things people ask, and the film that answers each: one from each of four clients. */
+/** Things people ask, and the film that answers each: three for the home page, four for the services page, each from another client. */
 export const ASKED: { label: string; home: Clip[]; services: Clip[] } = {
   label: "Questions we turned into films",
   home: [
@@ -88,14 +82,6 @@ export const ASKED: { label: string; home: Clip[]; services: Clip[] } = {
       posted: "2026-08-30",
       still: "https://i.ytimg.com/vi/IFp82Ev3JDw/maxresdefault.jpg",
       shape: "wide",
-    },
-    {
-      url: "https://www.instagram.com/p/DcCAcRfo-9V/",
-      platform: "Instagram",
-      title: "Will AI be able to replace bakers?!",
-      client: "Entree",
-      posted: "2026-08-14",
-      still: "https://tkmvuxjnfzbdpditvdbo.supabase.co/storage/v1/object/public/post-thumbnails/1512ba00-fd62-4f61-9173-b14880a35c76.jpg",
     },
   ],
   services: [

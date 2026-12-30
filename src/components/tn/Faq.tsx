@@ -31,13 +31,13 @@ export function Faq({ items, track = "faq" }: { items: { question: string; answe
                   setOpen(isOpen ? null : i);
                   if (!isOpen) trackEvent(track + "-open");
                 }}
-                className="group flex w-full items-center justify-between gap-6 py-6 text-left md:py-7"
+                className="group flex w-full items-center justify-between gap-6 py-[18px] text-left"
               >
-                <span className="text-[18px] font-medium leading-snug text-[color:var(--ink)] md:text-[22px]">{item.question}</span>
+                <span className="text-[17px] font-medium leading-snug text-[color:var(--ink)] md:text-[19px]">{item.question}</span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "grid h-10 w-10 shrink-0 place-items-center rounded-full border text-[20px] leading-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    "grid h-9 w-9 shrink-0 place-items-center rounded-full border text-[18px] leading-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
                     isOpen
                       ? "rotate-45 border-[color:var(--ink)] bg-[color:var(--ink)] text-[color:var(--stage)]"
                       : "border-[color:var(--rule-strong)] text-[color:var(--ink)] group-hover:border-[color:var(--ink)] group-hover:bg-[color:var(--stage-3)]"
@@ -56,9 +56,9 @@ export function Faq({ items, track = "faq" }: { items: { question: string; answe
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden"
             >
-              <p className="max-w-[60ch] text-[16px] leading-relaxed text-[color:var(--ink-soft)] md:text-[18px]">{item.answer}</p>
-              <Held note={item.waiting} className="mt-5" />
-              <div className="h-8" />
+              <p className="max-w-[60ch] text-[16px] leading-[1.6] text-[color:var(--ink-soft)] md:text-[17px]">{item.answer}</p>
+              <Held note={item.waiting} className="mt-4" />
+              <div className="h-6" />
             </m.section>
           </div>
         );

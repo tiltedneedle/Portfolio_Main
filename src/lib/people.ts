@@ -42,6 +42,13 @@ const HANDSHAKE: Shot = {
   film: { id: "YDtP0phrDkA", title: "What each client has taught me" },
 };
 
+const OFFICE: Shot = {
+  src: "/work/studio-office.jpg",
+  ratio: FULL,
+  alt: "Two people talk at the glass door of an office, one of them holding a camera",
+  film: { id: "3cwJauH3GM0", title: "How I make content for billionaires", wide: true },
+};
+
 const KITCHEN: Shot = {
   src: "/work/set-kitchen.jpg",
   ratio: CUT,
@@ -49,20 +56,15 @@ const KITCHEN: Shot = {
   film: { id: "RM_rZ11eO3k", title: "A day in my life making content for billionaires" },
 };
 
-/** The team at work: two frames that fill the screen between them, on the home page and on the studio's own. */
+/** The team at work, in a row: on the home page and on the studio's own. */
 export const AT_WORK = {
-  home: [LOBBY, HANDSHAKE],
+  home: [LOBBY, HANDSHAKE, OFFICE],
   about: [CREW, KITCHEN],
 } satisfies Record<string, Shot[]>;
 
 /** The studio on its own channel: a frame from each film, and the film behind it. */
 export const STUDIO_SHOTS: Shot[] = [
-  {
-    src: "/work/studio-office.jpg",
-    ratio: FULL,
-    alt: "Two people talk at the glass door of an office, one of them holding a camera",
-    film: { id: "3cwJauH3GM0", title: "How I make content for billionaires", wide: true },
-  },
+  OFFICE,
   HANDSHAKE,
   {
     src: "/work/studio-jet.jpg",

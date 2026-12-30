@@ -1,38 +1,57 @@
-import { Kicker, LastWord } from "@/components/tn/Needle";
+import { Kicker, LastWord, Needle } from "@/components/tn/Needle";
 import { Reveal } from "@/components/tn/Reveal";
-import { StepThread } from "@/components/tn/StepThread";
 import { WORKING } from "@/lib/home-copy";
 
 /**
- * How working together goes: the six steps, what the studio does at each and
- * what the client does. The heading, and the client's part in three lines,
- * stay beside the steps as they go by. In the light, so the thread is drawn
- * in ink.
+ * How working together goes: the six steps along a thread, three to a line,
+ * each with what the studio does at it and what the client does; and the
+ * client's part of it all in three lines (globals.css, "the steps").
  */
 export function Working() {
   return (
-    <section data-track-section="how-it-works" className="lit">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-16 px-5 py-20 md:px-10 md:py-32 lg:grid-cols-12">
-        <Reveal kind="rise" className="lg:col-span-5">
-          <div className="lg:sticky lg:top-[128px]">
+    <section data-track-section="how-it-works">
+      <div className="page-col py-[var(--band)]">
+        <div className="grid grid-cols-1 items-end gap-x-12 gap-y-5 lg:grid-cols-12">
+          <Reveal kind="rise" className="lg:col-span-7">
             <Kicker>{WORKING.label}</Kicker>
-            <h2 className="display mt-7 text-[clamp(56px,6.5vw,116px)]">
+            <h2 className="display mt-5 max-w-[12em] text-[length:var(--t-title)]">
               <LastWord text={WORKING.title} />
             </h2>
-            <p className="lede mt-8 max-w-[40ch]">{WORKING.body}</p>
-            <div className="mt-12 max-w-[420px] border-t border-[color:var(--rule-strong)] pt-6">
-              <h3 className="mono text-[color:var(--ink)]">{WORKING.part.label}</h3>
-              <ul className="mt-4 flex flex-col gap-2 text-[17px] leading-[1.45] text-[color:var(--ink)] md:text-[18px]">
-                {WORKING.part.items.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Reveal>
-        <div className="lg:col-span-7 xl:col-start-6">
-          <StepThread steps={WORKING.steps} />
+          </Reveal>
+          <Reveal kind="rise" delay={0.06} className="lg:col-span-5">
+            <p className="max-w-[46ch] text-[17px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[18px]">{WORKING.body}</p>
+          </Reveal>
         </div>
+
+        <ol className="steps mt-10 md:mt-14">
+          {WORKING.steps.map((s, i) => (
+            <Reveal key={s.title} as="li" kind="rise" delay={(i % 3) * 0.09}>
+              <span aria-hidden="true" className="step-knot">
+                {i + 1}
+              </span>
+              <h3 className="display text-[clamp(25px,1.85vw,31px)]">
+                <span className="sr-only">Step {i + 1}: </span>
+                {s.title}
+              </h3>
+              <dl className="mt-3.5 grid max-w-[42ch] grid-cols-[2.6rem_1fr] gap-y-2 text-[16px] leading-[1.5]">
+                <dt className="mono pt-[0.3em] text-[11px]">We</dt>
+                <dd className="text-[color:var(--ink-soft)]">{s.we}</dd>
+                <dt className="mono pt-[0.3em] text-[11px] text-[color:var(--ink)]">You</dt>
+                <dd className="text-[color:var(--ink)]">{s.you}</dd>
+              </dl>
+              {i === WORKING.steps.length - 1 && <Needle className="step-needle" />}
+            </Reveal>
+          ))}
+        </ol>
+
+        <Reveal kind="rise" className="mt-11 grid grid-cols-1 gap-x-8 gap-y-3 border-t border-[color:var(--rule)] pt-6 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:items-baseline">
+          <h3 className="mono text-[color:var(--ink)]">{WORKING.part.label}</h3>
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-[17px] leading-[1.45] text-[color:var(--ink)] lg:grid-cols-3">
+            {WORKING.part.items.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,89 +1,63 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
 import { CutLink } from "@/components/room/CutLink";
 import { Asked, OneFilm } from "@/components/tn/Examples";
 import { Kicker, LastWord } from "@/components/tn/Needle";
 import { Reveal } from "@/components/tn/Reveal";
-import { Sets } from "@/components/tn/Sets";
-import { CREW, ELSEWHERE } from "@/lib/examples";
+import { CREW } from "@/lib/examples";
 import { CAPABILITIES, type Capability } from "@/lib/home-copy";
 
 const [strategy, production, distribution] = CAPABILITIES;
 
 /**
- * What the studio does, in three bands the width of the page: strategy in the
- * light, with questions that became films; production with a crew at work
- * across the screen; distribution in the dark, with one film and everywhere
- * it went.
+ * What the studio does, in the light: three columns, each an example of the
+ * thing and then the thing. Strategy has questions that became films,
+ * production a crew at work, distribution one film and everywhere it went.
  */
 export function WhatWeDo() {
   return (
-    <section data-track-section="what-we-do" className="pt-24 md:pt-40">
-      <Reveal kind="rise" className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <Kicker>Services</Kicker>
-        <h2 className="display mt-7 text-[clamp(72px,10.4vw,184px)]">
-          <LastWord text="What we do." />
-        </h2>
-      </Reveal>
-
-      <div className="lit mt-14 md:mt-20">
-        <article className="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-12 px-5 py-16 md:px-10 md:py-28 lg:grid-cols-12">
-          <Reveal kind="rise" className="lg:col-span-6">
-            <Said of={strategy} />
-          </Reveal>
-          <Reveal kind="rise" delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <Asked />
-          </Reveal>
-        </article>
-      </div>
-
-      <Sets lead={CREW} others={ELSEWHERE}>
-        <article className="grid grid-cols-1 items-end gap-x-8 gap-y-6 lg:grid-cols-12">
-          <h3 className="display text-[clamp(56px,18vw,96px)] lg:col-span-7 lg:text-[clamp(96px,12.4vw,216px)]">{production.title}</h3>
-          <div className="lg:col-span-4 lg:col-start-9 lg:pb-3">
-            <Lines of={production} />
+    <section data-track-section="what-we-do" className="lit">
+      <div className="page-col py-[var(--band)]">
+        <Reveal kind="rise" className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <div>
+            <Kicker>Services</Kicker>
+            <h2 className="display mt-5 text-[length:var(--t-title)]">
+              <LastWord text="What we do." />
+            </h2>
           </div>
-        </article>
-      </Sets>
-
-      <div className="bg-[color:var(--stage-lift)]">
-        <article className="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-12 px-5 py-16 md:px-10 md:py-28 lg:grid-cols-12">
-          <div className="flex flex-col lg:col-span-6">
-            <Reveal kind="rise">
-              <Said of={distribution} />
-            </Reveal>
-            <CutLink href="/services" data-track="what-we-do-services" className="pill pill-outline mt-12 self-start px-6 py-4 max-lg:hidden lg:mt-auto">
-              The services in full
-              <span aria-hidden="true">&rarr;</span>
-            </CutLink>
-          </div>
-          <Reveal kind="rise" delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <OneFilm />
-          </Reveal>
-          <CutLink href="/services" data-track="what-we-do-services" className="pill pill-outline justify-self-start px-6 py-4 lg:hidden">
+          <CutLink href="/services" data-track="what-we-do-services" className="pill pill-outline px-6 py-[15px]">
             The services in full
             <span aria-hidden="true">&rarr;</span>
           </CutLink>
-        </article>
+        </Reveal>
+
+        <ul className="does mt-9 md:mt-12">
+          <Does of={strategy}>
+            <Asked />
+          </Does>
+          <Does of={production} delay={0.08}>
+            <span className="does-picture">
+              <Image src={CREW.src} alt={CREW.alt} fill sizes="(max-width: 767px) 48vw, (max-width: 1023px) 46vw, 27vw" style={{ objectPosition: "72% 40%" }} className="object-cover" />
+            </span>
+          </Does>
+          <Does of={distribution} delay={0.16}>
+            <OneFilm />
+          </Does>
+        </ul>
       </div>
     </section>
   );
 }
 
-function Said({ of }: { of: Capability }) {
+function Does({ of, delay, children }: { of: Capability; delay?: number; children: ReactNode }) {
   return (
-    <>
-      <h3 className="display text-[clamp(56px,18vw,84px)] lg:text-[clamp(84px,8.6vw,150px)]">{of.title}</h3>
-      <div className="mt-7 md:mt-9">
-        <Lines of={of} />
+    <Reveal as="li" kind="rise" delay={delay}>
+      <div className="does-box">{children}</div>
+      <div>
+        <h3 className="display text-[clamp(32px,2.7vw,44px)]">{of.title}</h3>
+        <p className="mt-3 max-w-[32ch] text-[18px] font-medium leading-[1.35] text-[color:var(--ink)] [text-wrap:pretty] md:text-[19px]">{of.line}</p>
+        <p className="mt-2.5 max-w-[46ch] text-[16px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty]">{of.body}</p>
       </div>
-    </>
-  );
-}
-
-function Lines({ of }: { of: Capability }) {
-  return (
-    <>
-      <p className="max-w-[26ch] text-[21px] font-medium leading-[1.32] text-[color:var(--ink)] [text-wrap:balance] md:text-[26px]">{of.line}</p>
-      <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[18px]">{of.body}</p>
-    </>
+    </Reveal>
   );
 }

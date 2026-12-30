@@ -9,9 +9,9 @@ const BUILD_YEAR = new Date().getFullYear();
 const [forClients, careers] = MORE;
 
 /**
- * The foot of every page: who the studio is, the pages, how to reach it and
- * where to follow it, and then its name, as wide as the page, which is also
- * the way home. The invitation above it is the page's own (Closing).
+ * The foot of every page: its name, which is also the way home, who the
+ * studio is, the pages, how to reach it and where to follow it. The
+ * invitation above it is the page's own (Closing).
  * Education is listed once its page is open. In a draft it also says what the
  * labels on the page mean.
  */
@@ -28,14 +28,17 @@ export function SiteFooter({ draft, education }: { draft?: boolean; education?: 
 
   return (
     <footer className="relative border-t border-[color:var(--rule)]" data-track-section="footer">
-      <div className="mx-auto max-w-[1600px] px-5 pt-14 md:px-10 md:pt-20">
+      <div className="page-col pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-12">
           <div className="col-span-2 md:col-span-5">
-            <p className="max-w-[36ch] text-[18px] leading-[1.55] text-[color:var(--ink)] [text-wrap:pretty] md:text-[20px]">{WHO}</p>
-            <a href={"mailto:" + EMAIL} className={link + " mt-6 inline-block"} data-track="footer-email">
+            <CutLink href="/" aria-label="Tilted Needle, home" className="face inline-block text-[34px] text-[color:var(--ink)]" data-track="footer-logo">
+              Tilted Needle
+            </CutLink>
+            <p className="mt-4 max-w-[38ch] text-[16px] leading-[1.55] text-[color:var(--ink-soft)] [text-wrap:pretty] md:text-[17px]">{WHO}</p>
+            <a href={"mailto:" + EMAIL} className={link + " mt-5 inline-block"} data-track="footer-email">
               {EMAIL}
             </a>
-            <p className="mono mt-6">{PLACES}</p>
+            <p className="mono mt-4">{PLACES}</p>
           </div>
 
           <nav aria-label="Footer" className="md:col-span-2 md:col-start-7">
@@ -78,13 +81,7 @@ export function SiteFooter({ draft, education }: { draft?: boolean; education?: 
           </div>
         </div>
 
-        <div className="mt-16 [container-type:inline-size] md:mt-24">
-          <CutLink href="/" aria-label="Tilted Needle, home" className="wordmark" data-track="footer-logo">
-            Tilted Needle
-          </CutLink>
-        </div>
-
-        <div className="mt-8 flex flex-col justify-between gap-4 border-t border-[color:var(--rule)] py-6 md:mt-10 md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[color:var(--rule)] py-6 md:mt-16 md:flex-row md:items-center">
           <p className="mono">&copy; {year} Tilted Needle</p>
           {draft && (
             <p className="held max-w-none">

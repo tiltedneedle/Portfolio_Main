@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { ClientMarks } from "@/components/tn/ClientMarks";
 import { Closing } from "@/components/tn/Closing";
+import { Films } from "@/components/tn/home/Films";
 import { Hero } from "@/components/tn/home/Hero";
 import { SelectedWork } from "@/components/tn/home/SelectedWork";
-import { Showreel } from "@/components/tn/home/Showreel";
 import { WhatWeDo } from "@/components/tn/home/WhatWeDo";
 import { People } from "@/components/tn/People";
 import { Questions } from "@/components/tn/Questions";
 import { Words } from "@/components/tn/Words";
 import { Working } from "@/components/tn/Working";
 import { AT_WORK } from "@/lib/people";
-import { leadStories, RESERVED, showreel } from "@/lib/stories";
+import { filmRow, leadStories, RESERVED } from "@/lib/stories";
 import { feedItems } from "@/lib/tn-data";
 
 export const metadata: Metadata = {
@@ -19,8 +19,9 @@ export const metadata: Metadata = {
 
 /**
  * The home page, in the order the studio asked for: the line and the clients,
- * selected work, what we do, how working with us feels, what clients say, the
- * people, the questions, and the invitation. The words are in lib/home-copy,
+ * with a row of their films under it, selected work, what we do, how working
+ * with us feels, what clients say, the people, the questions, and the
+ * invitation. The words are in lib/home-copy,
  * the stories in lib/stories; each section's own list says what it is still
  * waiting for, and the live site leaves that out (lib/draft).
  */
@@ -35,7 +36,7 @@ export default function Home() {
           </div>
         }
       />
-      <Showreel frames={showreel} />
+      <Films films={filmRow} />
       <SelectedWork stories={leadStories} reserved={RESERVED} />
       <WhatWeDo />
       <Working />

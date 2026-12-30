@@ -616,6 +616,14 @@ export const frame = (name: string): Shot | undefined => stories.flatMap((s) => 
 /** The frame a story is shown by when it has the width of the screen: its one on the showreel. */
 export const wideFace = (s: Story): Shot | undefined => showreel.find((f) => f.slug === s.slug) ?? s.face[0];
 
+/** A film in the home page's row, and whose it is. */
+export type RowFilm = { clip: Clip; client: string; field: string };
+
+/** The films in that row, one from each of five clients, by the end of their addresses. */
+const ROW = ["v=ealHy50xGIg", "v=VLc98MZRCqw", "v=SfmkLv9GNa8", "v=_Bnds7UrVWM", "/DbI4BNviXEj/"];
+
+export const filmRow: RowFilm[] = ROW.flatMap((end) => stories.flatMap((s) => s.clips.filter((c) => c.url.endsWith(end)).map((clip) => ({ clip, client: s.client, field: s.field }))));
+
 /** The third lead story's seat, held in the draft until there is one. */
 export const RESERVED: string | undefined = DRAFT ? "Client, footage and permission to be confirmed" : undefined;
 

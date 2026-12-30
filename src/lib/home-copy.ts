@@ -19,6 +19,9 @@ export const HERO = {
   second: { label: "See the work", href: "/work" },
 } as const;
 
+/** Over the row of films under the headline (which films: lib/stories, filmRow). */
+export const FILMS = { label: "The films", title: "Watch a few.", body: "One film each, from five of our clients." } as const;
+
 /** One sentence on who the studio is: the footer, llms.txt, search and share cards. */
 export const WHO =
   "Tilted Needle is a content and personal-branding agency in London and Dubai, working with founders, business owners and brands internationally.";

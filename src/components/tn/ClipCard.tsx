@@ -18,6 +18,7 @@ export function ClipCard({
   track,
   caption = true,
   dated,
+  small,
   className,
 }: {
   clip: Clip;
@@ -27,6 +28,8 @@ export function ClipCard({
   caption?: boolean;
   /** And where it went out, and when. */
   dated?: boolean;
+  /** A small one: its play mark to match. */
+  small?: boolean;
   className?: string;
 }) {
   const play = usePlay();
@@ -43,7 +46,7 @@ export function ClipCard({
         className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
       />
       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.55)] via-transparent to-transparent" />
-      <PlayMark away={!clip.id} className="absolute bottom-4 left-4 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.9)]" />
+      <PlayMark away={!clip.id} className={cn("absolute shadow-[0_10px_24px_-10px_rgba(0,0,0,0.9)]", small ? "bottom-3 left-3 h-10 w-10" : "bottom-4 left-4")} />
     </>
   );
   const box = cn("reel group block w-full text-left", wide && "!aspect-video");

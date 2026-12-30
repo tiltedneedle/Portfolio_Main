@@ -21,6 +21,7 @@ const KNOWN: Record<string, string> = {
   "call-bar": "Book a call · top bar",
   "call-hero": "Book a strategy call · top of the home page",
   "call-selected-work": "Book a strategy call · after the selected work",
+  "call-questions": "Book a strategy call · beside the questions",
   "call-closing": "Book a strategy call · end of the page",
   "call-story": "Book a strategy call · case study",
   "call-service": "Book a strategy call · service page",
@@ -37,9 +38,7 @@ const KNOWN: Record<string, string> = {
   "calendar-email": "Calendar · email instead",
 
   "hero-see-work": "Home · See the work",
-  "showreel-screen": "Home · showreel, the picture",
-  "showreel-story": "Home · showreel, Read the story",
-  "showreel-frame": "Home · showreel, a frame on the strip",
+  "film-row": "Home · play a film in the row",
   "selected-name": "Home · a case study's name",
   "selected-story": "Home · a case study's button",
   "selected-clip": "Home · play a case study's film",
@@ -51,7 +50,6 @@ const KNOWN: Record<string, string> = {
   "words-story": "Testimonial · read the case study",
   "questions-email": "Questions · email",
   "example-strategy": "Example · strategy",
-  "production-frame": "Example · production, from the frame",
   "example-distribution": "Example · distribution",
   "example-distribution-place": "Example · one film on each platform",
 
