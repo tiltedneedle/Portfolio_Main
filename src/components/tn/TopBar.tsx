@@ -50,6 +50,16 @@ export function TopBar({ feed, results }: { feed: FeedItem[]; results?: boolean 
     setOpen(false);
   }, [pathname]);
 
+  // So does coming Back from another site (the apply pages are one): the
+  // browser may show this page as it was left, with the menu still open.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setOpen(false);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
+
   return (
     <>
       <a href="#main" className="skip-link pill pill-solid h-11 px-5">
