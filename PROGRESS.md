@@ -20,7 +20,14 @@ on 3400 first, or the start fails with EADDRINUSE and you verify a stale
 build). Visual checks go through Playwright, screenshots into the session
 scratchpad, never into the repo.
 
-## New layout, wording and pages (2026-12-28, branch `redesign`)
+## New layout, wording and pages (2026-12-28; the live site since 2026-12-31)
+
+Built on the branch `redesign`, then pushed to `main`, together with Next.js
+16.5.3 (from 16.3.8: security). Every page was compared whole before and after
+that update, on a computer and on a phone, and nothing moved. Before a launch,
+build with Vercel's own settings (`VERCEL=1 VERCEL_ENV=production
+VERCEL_PROJECT_PRODUCTION_URL=www.tiltedneedle.com`): some things only differ
+there. `next dev` now writes an `AGENTS.md` by itself; it is not kept here.
 
 The room, the faces and the colours stay. The pages, their order and their
 words are new, and the README describes them as they are now: Work, Services,
