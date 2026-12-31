@@ -199,7 +199,8 @@ run a local server with them unset instead.
 started and finished, a call booked, a film played. It never reads what is
 typed, sets no cookie, and stays off for Do Not Track and Global Privacy
 Control. `/insights` shows the figures. It works on this computer only: on a
-deployment nothing is stored and the page is not there.
+deployment the tracker does not start (`src/lib/track/kept.ts`), so nothing is
+collected or sent, and the page is not there.
 
 `npm run simulate` makes pretend visits to a local site so the page has
 something to show; `npm run simulate -- --clear` removes them.

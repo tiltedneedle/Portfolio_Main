@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ReplayPlayer } from "@/components/insights/ReplayPlayer";
-import { replay, storeWritable } from "@/lib/track/store";
+import { storeWritable } from "@/lib/track/kept";
+import { replay } from "@/lib/track/store";
 
 export const dynamic = "force-dynamic";
 

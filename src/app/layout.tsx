@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { CutOverlay } from "@/components/room/CutOverlay";
 import { Tracker } from "@/components/track/Tracker";
+import { storeWritable } from "@/lib/track/kept";
 import { MotionProvider } from "@/components/MotionProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { WHO } from "@/lib/home-copy";
@@ -134,7 +135,7 @@ export default function RootLayout({
         <div className="paper" aria-hidden="true" />
         <MotionProvider>{children}</MotionProvider>
         <CutOverlay />
-        <Tracker />
+        <Tracker kept={storeWritable()} />
         <JsonLd data={[organizationSchema, websiteSchema]} />
       </body>
     </html>

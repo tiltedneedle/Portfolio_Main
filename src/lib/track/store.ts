@@ -8,16 +8,13 @@ import type { ClickEvent, LeaveEvent, Point, ScrollPoint, Stored, ViewEvent } fr
  *
  * Locally: one line of JSON per event in .data/events.ndjson (git-ignored).
  * On a Vercel deployment the file system is read-only, so nothing is
- * written there; a production store (a database table, or a hosted
- * analytics service) is a decision for later.
+ * written there and the tracker does not start (lib/track/kept.ts); a
+ * production store (a database table, or a hosted analytics service) is a
+ * decision for later.
  */
 
 const DIR = path.join(process.cwd(), ".data");
 const FILE = path.join(DIR, "events.ndjson");
-
-export function storeWritable() {
-  return !process.env.VERCEL;
-}
 
 export async function appendEvents(rows: Stored[]) {
   await fs.mkdir(DIR, { recursive: true });

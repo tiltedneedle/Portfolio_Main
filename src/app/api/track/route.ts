@@ -1,4 +1,5 @@
-import { appendEvents, storeWritable } from "@/lib/track/store";
+import { storeWritable } from "@/lib/track/kept";
+import { appendEvents } from "@/lib/track/store";
 import type { Batch, Stored, TrackEvent } from "@/lib/track/types";
 
 /**

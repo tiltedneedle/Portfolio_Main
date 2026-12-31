@@ -12,7 +12,8 @@ import { Sessions } from "@/components/insights/Sessions";
 import { Tiles } from "@/components/insights/Tiles";
 import { TrendChart } from "@/components/insights/TrendChart";
 import { fmtDur, fmtInt, fmtPct } from "@/lib/track/format";
-import { analyse, heatFor, storeWritable, type InsightOpts } from "@/lib/track/store";
+import { storeWritable } from "@/lib/track/kept";
+import { analyse, heatFor, type InsightOpts } from "@/lib/track/store";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
